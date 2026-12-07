@@ -1,16 +1,16 @@
-Fitter Status : Successful - Mon Dec  7 20:39:23 2026
+Fitter Status : Successful - Mon Dec  7 23:07:28 2026
 Quartus Prime Version : 22.1std.0 Build 915 10/25/2022 SC Lite Edition
 Revision Name : SAD
 Top-level Entity Name : SAD
 Family : Cyclone IV E
 Device : EP4CE115F29C7
 Timing Models : Final
-Total logic elements : 24,510 / 114,480 ( 21 % )
-    Total combinational functions : 22,734 / 114,480 ( 20 % )
-    Dedicated logic registers : 13,394 / 114,480 ( 12 % )
-Total registers : 13394
+Total logic elements : 24,651 / 114,480 ( 22 % )
+    Total combinational functions : 22,872 / 114,480 ( 20 % )
+    Dedicated logic registers : 13,418 / 114,480 ( 12 % )
+Total registers : 13418
 Total pins : 42 / 529 ( 8 % )
 Total virtual pins : 0
-Total memory bits : 1,090,368 / 3,981,312 ( 27 % )
+Total memory bits : 1,090,688 / 3,981,312 ( 27 % )
 Embedded Multiplier 9-bit elements : 0 / 532 ( 0 % )
 Total PLLs : 0 / 4 ( 0 % )

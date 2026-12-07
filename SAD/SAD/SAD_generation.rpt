@@ -1,3 +1,31 @@
+Info: Starting: Create block symbol file (.bsf)
+Info: qsys-generate C:\Users\USER\Documents\GitHub\HW_Accelerator\SAD\SAD.qsys --block-symbol-file --output-directory=C:\Users\USER\Documents\GitHub\HW_Accelerator\SAD\SAD --family="Cyclone IV E" --part=EP4CE115F29C7
+Progress: Loading SAD/SAD.qsys
+Progress: Reading input file
+Progress: Adding DEBUG [altera_avalon_jtag_uart 22.1]
+Progress: Parameterizing module DEBUG
+Progress: Adding Niosv [intel_niosv_m 1.0.0]
+Progress: Parameterizing module Niosv
+Progress: Adding Onchip_Memory [altera_avalon_onchip_memory2 22.1]
+Progress: Parameterizing module Onchip_Memory
+Progress: Adding clk_0 [clock_source 22.1]
+Progress: Parameterizing module clk_0
+Progress: Adding sram_0 [de2_115_sram 1.0]
+Progress: Parameterizing module sram_0
+Progress: Adding stereo_sad_accel_0 [stereo_sad_accel 1.0]
+Progress: Parameterizing module stereo_sad_accel_0
+Progress: Building connections
+Progress: Parameterizing connections
+Progress: Validating
+Progress: Done reading input file
+Info: SAD.DEBUG: JTAG UART IP input clock need to be at least double (2x) the operating frequency of JTAG TCK on board
+Warning: SAD.Niosv: Properties (associatedClock) have been set on interface reset - in composed mode these are ignored
+Warning: SAD.Niosv: Properties (associatedClock,associatedReset) have been set on interface instruction_manager - in composed mode these are ignored
+Warning: SAD.Niosv: Properties (associatedClock,associatedReset) have been set on interface data_manager - in composed mode these are ignored
+Warning: SAD.Niosv: Properties (associatedClock) have been set on interface ndm_reset_in - in composed mode these are ignored
+Info: qsys-generate succeeded.
+Info: Finished: Create block symbol file (.bsf)
+Info: 
 Info: Starting: Create HDL design files for synthesis
 Info: qsys-generate C:\Users\USER\Documents\GitHub\HW_Accelerator\SAD\SAD.qsys --synthesis=VERILOG --output-directory=C:\Users\USER\Documents\GitHub\HW_Accelerator\SAD\SAD\synthesis --family="Cyclone IV E" --part=EP4CE115F29C7
 Progress: Loading SAD/SAD.qsys
@@ -25,26 +53,12 @@ Warning: SAD.Niosv: Properties (associatedClock,associatedReset) have been set o
 Warning: SAD.Niosv: Properties (associatedClock) have been set on interface ndm_reset_in - in composed mode these are ignored
 Info: SAD: Generating SAD "SAD" for QUARTUS_SYNTH
 Info: DEBUG: Starting RTL generation for module 'SAD_DEBUG'
-Info: DEBUG:   Generation command is [exec C:/intelfpga_lite/22.1std/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/22.1std/quartus/bin64/perl/lib -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=SAD_DEBUG --dir=C:/Users/USER/AppData/Local/Temp/alt0794_6331675325006562677.dir/0002_DEBUG_gen/ --quartus_dir=C:/intelfpga_lite/22.1std/quartus --verilog --config=C:/Users/USER/AppData/Local/Temp/alt0794_6331675325006562677.dir/0002_DEBUG_gen//SAD_DEBUG_component_configuration.pl  --do_build_sim=0  ]
-Info: DEBUG: perl: warning: Setting locale failed.
-Info: DEBUG: perl: warning: Please check that your locale settings:
-Info: DEBUG: 	LC_ALL = "C.UTF-8",
-Info: DEBUG: 	LC_CTYPE = "C.UTF-8",
-Info: DEBUG: 	LANG = "C.UTF-8"
-Info: DEBUG:     are supported and installed on your system.
-Info: DEBUG: perl: warning: Falling back to the standard locale ("C").
+Info: DEBUG:   Generation command is [exec C:/intelfpga_lite/22.1std/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/22.1std/quartus/bin64/perl/lib -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=SAD_DEBUG --dir=C:/Users/USER/AppData/Local/Temp/alt0794_6300248495071671331.dir/0002_DEBUG_gen/ --quartus_dir=C:/intelfpga_lite/22.1std/quartus --verilog --config=C:/Users/USER/AppData/Local/Temp/alt0794_6300248495071671331.dir/0002_DEBUG_gen//SAD_DEBUG_component_configuration.pl  --do_build_sim=0  ]
 Info: DEBUG: Done RTL generation for module 'SAD_DEBUG'
 Info: DEBUG: "SAD" instantiated altera_avalon_jtag_uart "DEBUG"
 Info: Niosv: "SAD" instantiated intel_niosv_m "Niosv"
 Info: Onchip_Memory: Starting RTL generation for module 'SAD_Onchip_Memory'
-Info: Onchip_Memory:   Generation command is [exec C:/intelfpga_lite/22.1std/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/22.1std/quartus/bin64/perl/lib -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=SAD_Onchip_Memory --dir=C:/Users/USER/AppData/Local/Temp/alt0794_6331675325006562677.dir/0003_Onchip_Memory_gen/ --quartus_dir=C:/intelfpga_lite/22.1std/quartus --verilog --config=C:/Users/USER/AppData/Local/Temp/alt0794_6331675325006562677.dir/0003_Onchip_Memory_gen//SAD_Onchip_Memory_component_configuration.pl  --do_build_sim=0  ]
-Info: Onchip_Memory: perl: warning: Setting locale failed.
-Info: Onchip_Memory: perl: warning: Please check that your locale settings:
-Info: Onchip_Memory: 	LC_ALL = "C.UTF-8",
-Info: Onchip_Memory: 	LC_CTYPE = "C.UTF-8",
-Info: Onchip_Memory: 	LANG = "C.UTF-8"
-Info: Onchip_Memory:     are supported and installed on your system.
-Info: Onchip_Memory: perl: warning: Falling back to the standard locale ("C").
+Info: Onchip_Memory:   Generation command is [exec C:/intelfpga_lite/22.1std/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/22.1std/quartus/bin64/perl/lib -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=SAD_Onchip_Memory --dir=C:/Users/USER/AppData/Local/Temp/alt0794_6300248495071671331.dir/0003_Onchip_Memory_gen/ --quartus_dir=C:/intelfpga_lite/22.1std/quartus --verilog --config=C:/Users/USER/AppData/Local/Temp/alt0794_6300248495071671331.dir/0003_Onchip_Memory_gen//SAD_Onchip_Memory_component_configuration.pl  --do_build_sim=0  ]
 Info: Onchip_Memory: Done RTL generation for module 'SAD_Onchip_Memory'
 Info: Onchip_Memory: "SAD" instantiated altera_avalon_onchip_memory2 "Onchip_Memory"
 Info: sram_0: "SAD" instantiated de2_115_sram "sram_0"
@@ -107,6 +121,6 @@ Info: rsp_mux_004: "mm_interconnect_0" instantiated altera_merlin_multiplexer "r
 Info: Reusing file C:/Users/USER/Documents/GitHub/HW_Accelerator/SAD/SAD/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
 Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
-Info: SAD: Done "SAD" with 42 modules, 89 files
+Info: SAD: Done "SAD" with 42 modules, 90 files
 Info: qsys-generate succeeded.
 Info: Finished: Create HDL design files for synthesis

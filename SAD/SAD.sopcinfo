@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="SAD" kind="SAD" version="1.0" fabric="QSYS">
  <!-- Format version 22.1 915 (Future versions may contain additional information.) -->
- <!-- 2026.12.07.20:31:28 -->
+ <!-- 2026.12.07.23:03:23 -->
  <!-- A collection of modules and connections -->
  <parameter name="AUTO_GENERATION_ID">
   <type>java.lang.Integer</type>
-  <value>1796655687</value>
+  <value>1796664803</value>
   <derived>false</derived>
   <enabled>true</enabled>
   <visible>false</visible>
@@ -4451,6 +4451,14 @@ the requested settings for a module instance. -->
   <parameter name="LANES">
    <type>int</type>
    <value>40</value>
+   <derived>false</derived>
+   <enabled>true</enabled>
+   <visible>true</visible>
+   <valid>true</valid>
+  </parameter>
+  <parameter name="N">
+   <type>int</type>
+   <value>1</value>
    <derived>false</derived>
    <enabled>true</enabled>
    <visible>true</visible>

@@ -2,7 +2,7 @@ set_global_assignment -entity "SAD" -library "SAD" -name IP_TOOL_NAME "Qsys"
 set_global_assignment -entity "SAD" -library "SAD" -name IP_TOOL_VERSION "22.1"
 set_global_assignment -entity "SAD" -library "SAD" -name IP_TOOL_ENV "Qsys"
 set_global_assignment -library "SAD" -name SOPCINFO_FILE [file join $::quartus(qip_path) "../../SAD.sopcinfo"]
-set_global_assignment -entity "SAD" -library "SAD" -name SLD_INFO "QSYS_NAME SAD HAS_SOPCINFO 1 GENERATION_ID 1796655687"
+set_global_assignment -entity "SAD" -library "SAD" -name SLD_INFO "QSYS_NAME SAD HAS_SOPCINFO 1 GENERATION_ID 1796664803"
 set_global_assignment -library "SAD" -name MISC_FILE [file join $::quartus(qip_path) "../SAD.cmp"]
 set_global_assignment -library "SAD" -name SLD_FILE [file join $::quartus(qip_path) "SAD.regmap"]
 set_global_assignment -library "SAD" -name SLD_FILE [file join $::quartus(qip_path) "SAD.debuginfo"]
@@ -16,7 +16,7 @@ set_global_assignment -entity "SAD" -library "SAD" -name IP_COMPONENT_DISPLAY_NA
 set_global_assignment -entity "SAD" -library "SAD" -name IP_COMPONENT_REPORT_HIERARCHY "On"
 set_global_assignment -entity "SAD" -library "SAD" -name IP_COMPONENT_INTERNAL "Off"
 set_global_assignment -entity "SAD" -library "SAD" -name IP_COMPONENT_VERSION "MS4w"
-set_global_assignment -entity "SAD" -library "SAD" -name IP_COMPONENT_PARAMETER "QVVUT19HRU5FUkFUSU9OX0lE::MTc5NjY1NTY4Nw==::QXV0byBHRU5FUkFUSU9OX0lE"
+set_global_assignment -entity "SAD" -library "SAD" -name IP_COMPONENT_PARAMETER "QVVUT19HRU5FUkFUSU9OX0lE::MTc5NjY2NDgwMw==::QXV0byBHRU5FUkFUSU9OX0lE"
 set_global_assignment -entity "SAD" -library "SAD" -name IP_COMPONENT_PARAMETER "QVVUT19ERVZJQ0VfRkFNSUxZ::Q3ljbG9uZSBJViBF::QXV0byBERVZJQ0VfRkFNSUxZ"
 set_global_assignment -entity "SAD" -library "SAD" -name IP_COMPONENT_PARAMETER "QVVUT19ERVZJQ0U=::RVA0Q0UxMTVGMjlDNw==::QXV0byBERVZJQ0U="
 set_global_assignment -entity "SAD" -library "SAD" -name IP_COMPONENT_PARAMETER "QVVUT19ERVZJQ0VfU1BFRURHUkFERQ==::Nw==::QXV0byBERVZJQ0VfU1BFRURHUkFERQ=="
@@ -961,15 +961,16 @@ set_global_assignment -entity "altera_merlin_axi_translator" -library "SAD" -nam
 set_global_assignment -entity "altera_merlin_axi_translator" -library "SAD" -name IP_COMPONENT_PARAMETER "UkVBRF9BQ0NFUFRBTkNFX0NBUEFCSUxJVFk=::MTY=::UkVBRF9BQ0NFUFRBTkNFX0NBUEFCSUxJVFk="
 set_global_assignment -entity "altera_merlin_axi_translator" -library "SAD" -name IP_COMPONENT_PARAMETER "Q09NQklORURfQUNDRVBUQU5DRV9DQVBBQklMSVRZ::MTY=::Q09NQklORURfQUNDRVBUQU5DRV9DQVBBQklMSVRZ"
 set_global_assignment -entity "altera_merlin_axi_translator" -library "SAD" -name IP_COMPONENT_PARAMETER "UkVBRF9EQVRBX1JFT1JERVJJTkdfREVQVEg=::MQ==::UkVBRF9EQVRBX1JFT1JERVJJTkdfREVQVEg="
-set_global_assignment -entity "stereo_sad_accel" -library "SAD" -name IP_COMPONENT_NAME "c3RlcmVvX3NhZF9hY2NlbA=="
-set_global_assignment -entity "stereo_sad_accel" -library "SAD" -name IP_COMPONENT_DISPLAY_NAME "U3RlcmVvIFNBRCBhY2NlbGVyYXRvcg=="
-set_global_assignment -entity "stereo_sad_accel" -library "SAD" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
-set_global_assignment -entity "stereo_sad_accel" -library "SAD" -name IP_COMPONENT_INTERNAL "Off"
-set_global_assignment -entity "stereo_sad_accel" -library "SAD" -name IP_COMPONENT_VERSION "MS4w"
-set_global_assignment -entity "stereo_sad_accel" -library "SAD" -name IP_COMPONENT_PARAMETER "Sw==::NQ==::Sw=="
-set_global_assignment -entity "stereo_sad_accel" -library "SAD" -name IP_COMPONENT_PARAMETER "SU1HX1c=::Mzg0::SU1HX1c="
-set_global_assignment -entity "stereo_sad_accel" -library "SAD" -name IP_COMPONENT_PARAMETER "SU1HX0g=::Mjg4::SU1HX0g="
-set_global_assignment -entity "stereo_sad_accel" -library "SAD" -name IP_COMPONENT_PARAMETER "TEFORVM=::NDA=::TEFORVM="
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_NAME "c3RlcmVvX3NhZF9zdHJpcHM="
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_DISPLAY_NAME "U3RlcmVvIFNBRCBhY2NlbGVyYXRvcg=="
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_INTERNAL "Off"
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_VERSION "MS4w"
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_PARAMETER "Sw==::NQ==::Sw=="
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_PARAMETER "SU1HX1c=::Mzg0::SU1HX1c="
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_PARAMETER "SU1HX0g=::Mjg4::SU1HX0g="
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_PARAMETER "TEFORVM=::NDA=::TEFORVM="
+set_global_assignment -entity "stereo_sad_strips" -library "SAD" -name IP_COMPONENT_PARAMETER "Tg==::MQ==::Tg=="
 set_global_assignment -entity "de2_115_sram" -library "SAD" -name IP_COMPONENT_NAME "ZGUyXzExNV9zcmFt"
 set_global_assignment -entity "de2_115_sram" -library "SAD" -name IP_COMPONENT_DISPLAY_NAME "REUyLTExNSBhc3luY2hyb25vdXMgU1JBTSBjb250cm9sbGVy"
 set_global_assignment -entity "de2_115_sram" -library "SAD" -name IP_COMPONENT_REPORT_HIERARCHY "Off"
@@ -1155,6 +1156,7 @@ set_global_assignment -library "SAD" -name SYSTEMVERILOG_FILE [file join $::quar
 set_global_assignment -library "SAD" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "submodules/sad_search_backend.sv"]
 set_global_assignment -library "SAD" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "submodules/stereo_sad_datapath.sv"]
 set_global_assignment -library "SAD" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "submodules/stereo_sad_accel.sv"]
+set_global_assignment -library "SAD" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "submodules/stereo_sad_strips.sv"]
 set_global_assignment -library "SAD" -name SYSTEMVERILOG_FILE [file join $::quartus(qip_path) "submodules/de2_115_sram.sv"]
 set_global_assignment -library "SAD" -name SOURCE_FILE [file join $::quartus(qip_path) "submodules/SAD_Onchip_Memory.hex"]
 set_global_assignment -library "SAD" -name VERILOG_FILE [file join $::quartus(qip_path) "submodules/SAD_Onchip_Memory.v"]

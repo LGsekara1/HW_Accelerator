@@ -1,17 +1,27 @@
 
-State Machine - |SAD|stereo_sad_accel:stereo_sad_accel_0|state
-Name state.NEXT_ROW state.ROW_CLEAR state.WRITE_RESULT state.WAIT_WINNER state.SCAN state.RIGHT_RESP state.RIGHT_REQ state.LEFT_RESP state.LEFT_REQ state.FRAME_CLEAR state.IDLE 
-state.IDLE 0 0 0 0 0 0 0 0 0 0 0 
-state.FRAME_CLEAR 0 0 0 0 0 0 0 0 0 1 1 
-state.LEFT_REQ 0 0 0 0 0 0 0 0 1 0 1 
-state.LEFT_RESP 0 0 0 0 0 0 0 1 0 0 1 
-state.RIGHT_REQ 0 0 0 0 0 0 1 0 0 0 1 
-state.RIGHT_RESP 0 0 0 0 0 1 0 0 0 0 1 
-state.SCAN 0 0 0 0 1 0 0 0 0 0 1 
-state.WAIT_WINNER 0 0 0 1 0 0 0 0 0 0 1 
-state.WRITE_RESULT 0 0 1 0 0 0 0 0 0 0 1 
-state.ROW_CLEAR 0 1 0 0 0 0 0 0 0 0 1 
-state.NEXT_ROW 1 0 0 0 0 0 0 0 0 0 1 
+State Machine - |SAD|stereo_sad_strips:stereo_sad_accel_0|stereo_sad_accel:single.core|state
+Name state.NEXT_ROW state.ROW_CLEAR state.DRAIN state.SCAN state.RIGHT_RESP state.RIGHT_REQ state.LEFT_RESP state.LEFT_REQ state.FRAME_CLEAR state.IDLE 
+state.IDLE 0 0 0 0 0 0 0 0 0 0 
+state.FRAME_CLEAR 0 0 0 0 0 0 0 0 1 1 
+state.LEFT_REQ 0 0 0 0 0 0 0 1 0 1 
+state.LEFT_RESP 0 0 0 0 0 0 1 0 0 1 
+state.RIGHT_REQ 0 0 0 0 0 1 0 0 0 1 
+state.RIGHT_RESP 0 0 0 0 1 0 0 0 0 1 
+state.SCAN 0 0 0 1 0 0 0 0 0 1 
+state.DRAIN 0 0 1 0 0 0 0 0 0 1 
+state.ROW_CLEAR 0 1 0 0 0 0 0 0 0 1 
+state.NEXT_ROW 1 0 0 0 0 0 0 0 0 1 
+
+State Machine - |SAD|de2_115_sram:sram_0|state
+Name state.COMPLETE state.NEXT_HALF state.READ_SAMPLE state.READ_WAIT state.WRITE_HOLD state.WRITE_PULSE state.SETUP state.IDLE 
+state.IDLE 0 0 0 0 0 0 0 0 
+state.SETUP 0 0 0 0 0 0 1 1 
+state.WRITE_PULSE 0 0 0 0 0 1 0 1 
+state.WRITE_HOLD 0 0 0 0 1 0 0 1 
+state.READ_WAIT 0 0 0 1 0 0 0 1 
+state.READ_SAMPLE 0 0 1 0 0 0 0 1 
+state.NEXT_HALF 0 1 0 0 0 0 0 1 
+state.COMPLETE 1 0 0 0 0 0 0 1 
 
 State Machine - |SAD|SAD_Niosv:niosv|dm_top:dbg_mod|debug_module:dm_inst|dm_state
 Name dm_state.EXE_PNDG dm_state.RESUMING dm_state.CMD_EXE dm_state.HALTED dm_state.HALTREQ dm_state.IDLE 

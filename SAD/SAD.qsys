@@ -220,6 +220,7 @@
   <parameter name="IMG_W" value="384" />
   <parameter name="K" value="5" />
   <parameter name="LANES" value="40" />
+  <parameter name="N" value="1" />
  </module>
  <connection
    kind="avalon"

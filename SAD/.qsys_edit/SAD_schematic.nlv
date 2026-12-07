@@ -14,11 +14,11 @@ preplace inst SAD.DEBUG -pg 1 -lvl 3 -y 330
 preplace inst SAD.stereo_sad_accel_0 -pg 1 -lvl 3 -y 150
 preplace inst SAD.Niosv.dbg_mod -pg 1
 preplace netloc EXPORT<net_container>SAD</net_container>(SLAVE)sram_0.external_interface,(SLAVE)SAD.sram_0_external_interface) 1 0 3 NJ 80 NJ 80 NJ
-preplace netloc POINT_TO_POINT<net_container>SAD</net_container>(SLAVE)clk_0.clk_in_reset,(MASTER)Niosv.dbg_reset_out) 1 1 1 540
-preplace netloc FAN_OUT<net_container>SAD</net_container>(SLAVE)Onchip_Memory.reset1,(SLAVE)Niosv.reset,(SLAVE)Niosv.ndm_reset_in,(SLAVE)DEBUG.reset,(SLAVE)stereo_sad_accel_0.reset,(MASTER)clk_0.clk_reset,(SLAVE)sram_0.reset) 1 0 3 230 460 NJ 460 810
-preplace netloc FAN_OUT<net_container>SAD</net_container>(SLAVE)DEBUG.clk,(SLAVE)stereo_sad_accel_0.clock,(SLAVE)Niosv.clk,(MASTER)clk_0.clk,(SLAVE)Onchip_Memory.clk1,(SLAVE)sram_0.clk) 1 0 3 190 250 NJ 250 830
-preplace netloc EXPORT<net_container>SAD</net_container>(SLAVE)SAD.clk,(SLAVE)clk_0.clk_in) 1 0 2 NJ 170 NJ
-preplace netloc INTERCONNECT<net_container>SAD</net_container>(SLAVE)stereo_sad_accel_0.csr,(MASTER)Niosv.data_manager,(SLAVE)Niosv.dm_agent,(SLAVE)Onchip_Memory.s1,(SLAVE)Niosv.timer_sw_agent,(SLAVE)DEBUG.avalon_jtag_slave,(MASTER)Niosv.instruction_manager,(SLAVE)sram_0.avalon_sram_slave,(MASTER)stereo_sad_accel_0.memory) 1 0 4 210 270 560 340 850 140 1040
-preplace netloc POINT_TO_POINT<net_container>SAD</net_container>(MASTER)Niosv.platform_irq_rx,(SLAVE)DEBUG.irq) 1 1 2 NJ 380 NJ
+preplace netloc POINT_TO_POINT<net_container>SAD</net_container>(MASTER)Niosv.dbg_reset_out,(SLAVE)clk_0.clk_in_reset) 1 1 1 540
+preplace netloc POINT_TO_POINT<net_container>SAD</net_container>(SLAVE)DEBUG.irq,(MASTER)Niosv.platform_irq_rx) 1 1 2 NJ 380 N
+preplace netloc INTERCONNECT<net_container>SAD</net_container>(SLAVE)stereo_sad_accel_0.csr,(SLAVE)Onchip_Memory.s1,(SLAVE)sram_0.avalon_sram_slave,(SLAVE)DEBUG.avalon_jtag_slave,(MASTER)Niosv.data_manager,(MASTER)stereo_sad_accel_0.memory,(MASTER)Niosv.instruction_manager,(SLAVE)Niosv.timer_sw_agent,(SLAVE)Niosv.dm_agent) 1 0 4 230 270 560 340 850 140 1040
+preplace netloc FAN_OUT<net_container>SAD</net_container>(SLAVE)Niosv.ndm_reset_in,(SLAVE)Niosv.reset,(SLAVE)Onchip_Memory.reset1,(SLAVE)DEBUG.reset,(SLAVE)sram_0.reset,(SLAVE)stereo_sad_accel_0.reset,(MASTER)clk_0.clk_reset) 1 0 3 210 250 NJ 250 810
+preplace netloc EXPORT<net_container>SAD</net_container>(SLAVE)clk_0.clk_in,(SLAVE)SAD.clk) 1 0 2 NJ 170 NJ
+preplace netloc FAN_OUT<net_container>SAD</net_container>(SLAVE)Onchip_Memory.clk1,(SLAVE)Niosv.clk,(SLAVE)DEBUG.clk,(SLAVE)stereo_sad_accel_0.clock,(SLAVE)sram_0.clk,(MASTER)clk_0.clk) 1 0 3 190 230 NJ 230 830
 levelinfo -pg 1 0 160 1080
 levelinfo -hier SAD 170 340 650 900 1060

@@ -25,7 +25,7 @@ Warning: SAD.Niosv: Properties (associatedClock,associatedReset) have been set o
 Warning: SAD.Niosv: Properties (associatedClock) have been set on interface ndm_reset_in - in composed mode these are ignored
 Info: SAD: Generating SAD "SAD" for QUARTUS_SYNTH
 Info: DEBUG: Starting RTL generation for module 'SAD_DEBUG'
-Info: DEBUG:   Generation command is [exec C:/intelfpga_lite/22.1std/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/22.1std/quartus/bin64/perl/lib -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=SAD_DEBUG --dir=C:/Users/USER/AppData/Local/Temp/alt0794_585666354117273608.dir/0002_DEBUG_gen/ --quartus_dir=C:/intelfpga_lite/22.1std/quartus --verilog --config=C:/Users/USER/AppData/Local/Temp/alt0794_585666354117273608.dir/0002_DEBUG_gen//SAD_DEBUG_component_configuration.pl  --do_build_sim=0  ]
+Info: DEBUG:   Generation command is [exec C:/intelfpga_lite/22.1std/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/22.1std/quartus/bin64/perl/lib -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart -- C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_jtag_uart/generate_rtl.pl --name=SAD_DEBUG --dir=C:/Users/USER/AppData/Local/Temp/alt0794_6331675325006562677.dir/0002_DEBUG_gen/ --quartus_dir=C:/intelfpga_lite/22.1std/quartus --verilog --config=C:/Users/USER/AppData/Local/Temp/alt0794_6331675325006562677.dir/0002_DEBUG_gen//SAD_DEBUG_component_configuration.pl  --do_build_sim=0  ]
 Info: DEBUG: perl: warning: Setting locale failed.
 Info: DEBUG: perl: warning: Please check that your locale settings:
 Info: DEBUG: 	LC_ALL = "C.UTF-8",
@@ -37,7 +37,7 @@ Info: DEBUG: Done RTL generation for module 'SAD_DEBUG'
 Info: DEBUG: "SAD" instantiated altera_avalon_jtag_uart "DEBUG"
 Info: Niosv: "SAD" instantiated intel_niosv_m "Niosv"
 Info: Onchip_Memory: Starting RTL generation for module 'SAD_Onchip_Memory'
-Info: Onchip_Memory:   Generation command is [exec C:/intelfpga_lite/22.1std/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/22.1std/quartus/bin64/perl/lib -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=SAD_Onchip_Memory --dir=C:/Users/USER/AppData/Local/Temp/alt0794_585666354117273608.dir/0003_Onchip_Memory_gen/ --quartus_dir=C:/intelfpga_lite/22.1std/quartus --verilog --config=C:/Users/USER/AppData/Local/Temp/alt0794_585666354117273608.dir/0003_Onchip_Memory_gen//SAD_Onchip_Memory_component_configuration.pl  --do_build_sim=0  ]
+Info: Onchip_Memory:   Generation command is [exec C:/intelfpga_lite/22.1std/quartus/bin64/perl/bin/perl.exe -I C:/intelfpga_lite/22.1std/quartus/bin64/perl/lib -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin/europa -I C:/intelfpga_lite/22.1std/quartus/sopc_builder/bin -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/common -I C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2 -- C:/intelfpga_lite/22.1std/quartus/../ip/altera/sopc_builder_ip/altera_avalon_onchip_memory2/generate_rtl.pl --name=SAD_Onchip_Memory --dir=C:/Users/USER/AppData/Local/Temp/alt0794_6331675325006562677.dir/0003_Onchip_Memory_gen/ --quartus_dir=C:/intelfpga_lite/22.1std/quartus --verilog --config=C:/Users/USER/AppData/Local/Temp/alt0794_6331675325006562677.dir/0003_Onchip_Memory_gen//SAD_Onchip_Memory_component_configuration.pl  --do_build_sim=0  ]
 Info: Onchip_Memory: perl: warning: Setting locale failed.
 Info: Onchip_Memory: perl: warning: Please check that your locale settings:
 Info: Onchip_Memory: 	LC_ALL = "C.UTF-8",
@@ -105,13 +105,8 @@ Info: rsp_mux_002: "mm_interconnect_0" instantiated altera_merlin_multiplexer "r
 Info: Reusing file C:/Users/USER/Documents/GitHub/HW_Accelerator/SAD/SAD/synthesis/submodules/altera_merlin_arbitrator.sv
 Info: rsp_mux_004: "mm_interconnect_0" instantiated altera_merlin_multiplexer "rsp_mux_004"
 Info: Reusing file C:/Users/USER/Documents/GitHub/HW_Accelerator/SAD/SAD/synthesis/submodules/altera_merlin_arbitrator.sv
-Info: sram_0_avalon_sram_slave_rsp_width_adapter: "mm_interconnect_0" instantiated altera_merlin_width_adapter "sram_0_avalon_sram_slave_rsp_width_adapter"
-Info: Reusing file C:/Users/USER/Documents/GitHub/HW_Accelerator/SAD/SAD/synthesis/submodules/altera_merlin_address_alignment.sv
-Info: Reusing file C:/Users/USER/Documents/GitHub/HW_Accelerator/SAD/SAD/synthesis/submodules/altera_merlin_burst_uncompressor.sv
 Info: avalon_st_adapter: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter"
-Info: avalon_st_adapter_001: "mm_interconnect_0" instantiated altera_avalon_st_adapter "avalon_st_adapter_001"
 Info: error_adapter_0: "avalon_st_adapter" instantiated error_adapter "error_adapter_0"
-Info: error_adapter_0: "avalon_st_adapter_001" instantiated error_adapter "error_adapter_0"
-Info: SAD: Done "SAD" with 45 modules, 92 files
+Info: SAD: Done "SAD" with 42 modules, 89 files
 Info: qsys-generate succeeded.
 Info: Finished: Create HDL design files for synthesis

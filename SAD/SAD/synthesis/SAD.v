@@ -224,11 +224,12 @@ module SAD (
 		.SRAM_WE_N   (sram_0_external_interface_WE_N)                          //                   .WE_N
 	);
 
-	stereo_sad_accel #(
+	stereo_sad_strips #(
 		.K     (5),
 		.IMG_W (384),
 		.IMG_H (288),
-		.LANES (40)
+		.LANES (40),
+		.N     (1)
 	) stereo_sad_accel_0 (
 		.clk               (clk_clk),                                            //  clock.clk
 		.rst_n             (~rst_controller_001_reset_out_reset),                //  reset.reset_n

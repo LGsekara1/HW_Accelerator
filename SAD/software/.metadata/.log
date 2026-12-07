@@ -1554,3 +1554,9 @@ Command-line arguments:  -os win32 -ws win32 -arch x86_64
 
 !ENTRY org.eclipse.embedcdt.debug.gdbjtag.core 4 1 2026-12-07 20:52:12.286
 !MESSAGE C:\intelFPGA_lite\22.1std\riscfree\RiscFree\/../toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gdb.exe --interpreter=mi2 --nx C:\Users\USER\Documents\GitHub\HW_Accelerator\SAD\software\app\build\Debug\app.elf
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-12-07 23:10:18.688
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 58110 --jtag-frequency 16000KHz --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.embedcdt.debug.gdbjtag.core 4 1 2026-12-07 23:10:19.929
+!MESSAGE C:\intelFPGA_lite\22.1std\riscfree\RiscFree\/../toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gdb.exe --interpreter=mi2 --nx C:\Users\USER\Documents\GitHub\HW_Accelerator\SAD\software\app\build\Debug\app.elf

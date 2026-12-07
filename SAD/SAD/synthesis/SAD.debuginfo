@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <EnsembleReport name="SAD" kind="system" version="22.1" fabric="QSYS">
  <!-- Format version 22.1 915 (Future versions may contain additional information.) -->
- <!-- 2026.12.07.20:32:20 -->
+ <!-- 2026.12.07.23:03:48 -->
  <!-- A collection of modules and connections -->
  <parameter name="clockCrossingAdapter">
   <type>com.altera.sopcmodel.ensemble.EClockAdapter</type>
@@ -53,7 +53,7 @@
  </parameter>
  <parameter name="generationId">
   <type>int</type>
-  <value>1796655687</value>
+  <value>1796664803</value>
   <derived>false</derived>
   <enabled>true</enabled>
   <visible>true</visible>
@@ -4477,6 +4477,14 @@ the requested settings for a module instance. -->
   <parameter name="LANES">
    <type>int</type>
    <value>40</value>
+   <derived>false</derived>
+   <enabled>true</enabled>
+   <visible>true</visible>
+   <valid>true</valid>
+  </parameter>
+  <parameter name="N">
+   <type>int</type>
+   <value>1</value>
    <derived>false</derived>
    <enabled>true</enabled>
    <visible>true</visible>
@@ -11131,5 +11139,5 @@ parameters are a RESULT of the module parameters. -->
   <version>22.1</version>
  </plugin>
  <reportVersion>22.1 915</reportVersion>
- <uniqueIdentifier>FCB3AA32717B000001A25106529D</uniqueIdentifier>
+ <uniqueIdentifier>FCB3AA32717B000001A251914FCF</uniqueIdentifier>
 </EnsembleReport>
