@@ -1,0 +1,63 @@
+#include <stdio.h>
+#include "system.h"
+#include "io.h"
+
+int main()
+{
+    unsigned int A;
+    unsigned int B;
+    unsigned int result;
+
+    A = 25;
+    B = 17;
+
+    printf("\n");
+    printf("=============================\n");
+    printf(" Nios V -> FPGA Test\n");
+    printf("=============================\n");
+
+    printf("Writing A = %u\n", A);
+    printf("Writing B = %u\n", B);
+
+    /*
+     * Write A to register 0
+     */
+    IOWR_32DIRECT(
+    		CUSTOMIP_0_BASE,
+        0x00,
+        A
+    );
+
+    /*
+     * Write B to register 1
+     */
+    IOWR_32DIRECT(
+    		CUSTOMIP_0_BASE,
+        0x04,
+        B
+    );
+
+    /*
+     * Read result from register 2
+     */
+    result = IORD_32DIRECT(
+    		CUSTOMIP_0_BASE,
+        0x08
+    );
+
+    printf("\n");
+    printf("Result read from FPGA = %u\n", result);
+
+    if (result == A + B)
+    {
+        printf("TEST PASSED\n");
+    }
+    else
+    {
+        printf("TEST FAILED\n");
+    }
+
+    printf("=============================\n");
+
+    return 0;
+}

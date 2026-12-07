@@ -1,0 +1,19 @@
+20:51:13 **** Incremental Build of configuration Debug for project app ****
+"C:\\intelFPGA_lite\\22.1std\\riscfree\\build_tools\\bin\\make.exe" -j all 
+Consolidate compiler generated dependencies of target hal2_bsp
+[ 95%] Built target hal2_bsp
+Consolidate compiler generated dependencies of target app.elf
+[ 96%] Building C object CMakeFiles/app.elf.dir/main.c.obj
+[ 97%] Linking C executable app.elf
+[ 97%] Built target app.elf
+[ 98%] Creating app.elf.objdump.
+[100%] Reporting memory available for stack + heap in app.elf.
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+app.elf
+ * 112.09 KB - Program size (code + initialized data).
+ * 9172 B - Free for stack + heap.
+[100%] Built target niosv-stack-report
+[100%] Built target create-objdump
+
+20:51:21 Build Finished. 0 errors, 0 warnings. (took 7s.936ms)
+

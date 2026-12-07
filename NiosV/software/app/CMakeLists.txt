@@ -10,7 +10,7 @@ add_executable(app.elf)
 
 target_sources(app.elf
     PRIVATE
-        hello.c
+        main.c
 )
 
 target_include_directories(app.elf

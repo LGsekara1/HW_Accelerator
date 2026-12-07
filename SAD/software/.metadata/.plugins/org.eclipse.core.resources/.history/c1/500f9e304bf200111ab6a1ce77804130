@@ -1,0 +1,85 @@
+#include <stdio.h>
+#include <stdint.h>
+
+#include "system.h"
+#include "io.h"
+
+#define TEST_BASE 0x00051000UL
+#define DELAY_ITERATIONS 4
+
+static void fence(void)
+{
+    __asm__ volatile (
+        "fence iorw, iorw" ::: "memory"
+    );
+}
+
+static void dump_memory(void)
+{
+    uint32_t word = IORD_32DIRECT(TEST_BASE, 0);
+
+    uint16_t low = IORD_16DIRECT(TEST_BASE, 0);
+    uint16_t high = IORD_16DIRECT(TEST_BASE, 2);
+
+    uint32_t assembled =
+        ((uint32_t)high << 16) | low;
+
+    printf("Native 32-bit read : %08lX\n",
+           (unsigned long)word);
+
+    printf("Lower half-word    : %04X\n", low);
+    printf("Upper half-word    : %04X\n", high);
+
+    printf("Assembled 32-bit   : %08lX\n",
+           (unsigned long)assembled);
+
+    printf("Bytes              : ");
+
+    for (unsigned i = 0; i < 4; i++)
+        printf("%02X ", IORD_8DIRECT(TEST_BASE, i));
+
+    printf("\n");
+}
+
+int main(void)
+{
+    printf("\n=== Independent SRAM tests ===\n");
+
+    printf("\nTEST A: 16-bit writes\n");
+
+    IOWR_16DIRECT(TEST_BASE, 0, 0x5678);
+    IOWR_16DIRECT(TEST_BASE, 2, 0x1234);
+
+    fence();
+    dump_memory();
+
+    printf("\nTEST B: 32-bit write\n");
+
+    IOWR_16DIRECT(TEST_BASE, 0, 0x0000);
+    IOWR_16DIRECT(TEST_BASE, 2, 0x0000);
+
+    fence();
+
+    IOWR_32DIRECT(TEST_BASE, 0, 0x12345678);
+
+    fence();
+    dump_memory();
+
+    printf("\nTEST C: 32-bit write, reversed pattern\n");
+
+    IOWR_16DIRECT(TEST_BASE, 0, 0x0000);
+    IOWR_16DIRECT(TEST_BASE, 2, 0x0000);
+
+    fence();
+
+    IOWR_32DIRECT(TEST_BASE, 0, 0xA1B2C3D4);
+
+    fence();
+    dump_memory();
+
+    printf("\nDiagnostic complete\n");
+
+    fflush(stdout);
+
+    while (1);
+}

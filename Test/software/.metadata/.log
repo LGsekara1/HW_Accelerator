@@ -1,0 +1,1772 @@
+!SESSION 2026-09-13 14:18:42.434 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=18.0.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-09-13 14:19:59.308
+!MESSAGE Indexed 'app' (3 sources, 34 headers) in 0.56 sec: 1,109 declarations; 2,126 references; 0 unresolved inclusions; 0 syntax errors; 0 unresolved names (0%)
+
+!ENTRY org.eclipse.cdt.core 4 0 2026-09-13 18:26:48.645
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.cdt.core.CCorePlugin.stop() of bundle org.eclipse.cdt.core.
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:890)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	... 13 more
+Root exception:
+java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+!SESSION 2026-09-13 23:52:32.874 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=18.0.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-09-13 23:53:51.603
+!MESSAGE Indexed 'bsp' (78 sources, 74 headers) in 1.27 sec: 1,607 declarations; 2,977 references; 124 unresolved inclusions; 6 syntax errors; 294 unresolved names (6%)
+
+!ENTRY org.eclipse.cdt.core 4 0 2026-09-14 10:29:10.220
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.cdt.core.CCorePlugin.stop() of bundle org.eclipse.cdt.core.
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:890)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	... 13 more
+Root exception:
+java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+!SESSION 2026-09-15 12:41:45.626 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=18.0.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY org.eclipse.cdt.core 4 0 2026-09-15 12:51:22.709
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.cdt.core.CCorePlugin.stop() of bundle org.eclipse.cdt.core.
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:890)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	... 13 more
+Root exception:
+java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+!SESSION 2026-09-15 12:56:52.537 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=18.0.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 12:57:43.692
+!MESSAGE Scanning debug probes
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 12:57:43.809
+!MESSAGE DebugProbe [deviceName=USB-Blaster-2, serialNumber=1, displayName=USB-Blaster [USB-0]]
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 12:57:46.945
+!MESSAGE Detecting scan chain for serial number=1 jtagFreq=16000KHz tapReset=1
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 12:57:47.060
+!MESSAGE TapDetails [tapNumber=1, irLength=10, idCode=34566365, name=10CL120(Y|Z)/EP3C120/.., numberOfCores=1, decimalNumberSystem=false]
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 12:57:47.069
+!MESSAGE CoreDetails [coreId=144207360, name=Nios V, coreIndex=0]
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 12:57:49.495
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 60060 --jtag-frequency 16000KHz --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 12:57:50.495
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@29b21361): Status ERROR: com.ashling.riscfree.debug.opxd code=0 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+ org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:57:50.495
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:57:50.495
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 12:57:50.510
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:57:50.511
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:57:50.511
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 12:58:03.252
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 60064 --jtag-frequency 16000KHz --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 12:58:04.284
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@1c215844): Status ERROR: com.ashling.riscfree.debug.opxd code=0 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+ org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:58:04.284
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:58:04.284
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 12:58:04.288
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:58:04.290
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:58:04.290
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 12:58:11.148
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 60071 --jtag-frequency 16000KHz --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 12:58:11.638
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@ec78efc): Status ERROR: com.ashling.riscfree.debug.opxd code=0 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+ org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:58:11.638
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:58:11.638
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 12:58:11.642
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:58:11.642
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 12:58:11.642
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 13:51:53.375
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 51066 --jtag-frequency 16000KHz --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 13:51:53.942
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@30d822f8): Status ERROR: com.ashling.riscfree.debug.opxd code=0 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+ org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:51:53.942
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:51:53.942
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 13:51:53.949
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:51:53.949
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:51:53.949
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.core 4 0 2026-09-15 13:51:57.259
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.cdt.core.CCorePlugin.stop() of bundle org.eclipse.cdt.core.
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:890)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	... 13 more
+Root exception:
+java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+!SESSION 2026-09-15 13:52:00.529 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=18.0.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 13:52:39.338
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 52940 --jtag-frequency 16000KHz --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 13:52:39.904
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@2d370b8f): Status ERROR: com.ashling.riscfree.debug.opxd code=0 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+ org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:52:39.904
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:52:39.905
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 13:52:39.923
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:52:39.924
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:52:39.924
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Cannot set the JTAG frequency, continuing with auto adjust mode
+Failed to get JTAG frequency from the debug probe
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 13:53:20.011
+!MESSAGE Scanning debug probes
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 13:53:20.132
+!MESSAGE DebugProbe [deviceName=USB-Blaster-2, serialNumber=1, displayName=USB-Blaster [USB-0]]
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 13:53:26.160
+!MESSAGE Detecting scan chain for serial number=1 jtagFreq=auto-adjust tapReset=1
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 13:53:26.278
+!MESSAGE TapDetails [tapNumber=1, irLength=10, idCode=34566365, name=10CL120(Y|Z)/EP3C120/.., numberOfCores=1, decimalNumberSystem=false]
+
+!ENTRY com.ashling.riscfree.debug.opxd.core 1 0 2026-09-15 13:53:26.282
+!MESSAGE CoreDetails [coreId=144207360, name=Nios V, coreIndex=0]
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 13:53:28.204
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 49278 --jtag-frequency auto-adjust --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 13:53:29.184
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@4f13f31b): Status ERROR: com.ashling.riscfree.debug.opxd code=0 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+ org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:53:29.184
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:53:29.184
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 13:53:29.186
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:53:29.187
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:53:29.187
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 13:56:59.533
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 61180 --jtag-frequency auto-adjust --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 13:57:01.251
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@3aaf587b): Status ERROR: com.ashling.riscfree.debug.opxd code=-1 GDB server terminated
+
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 -1 2026-09-15 13:57:01.251
+!MESSAGE GDB server terminated
+
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 13:57:01.257
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: GDB server terminated
+
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 -1 2026-09-15 13:57:01.257
+!MESSAGE GDB server terminated
+
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 13:59:58.906
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 60827 --jtag-frequency auto-adjust --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 13:59:59.947
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@112f7048): Status ERROR: com.ashling.riscfree.debug.opxd code=0 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+ org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:59:59.947
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:59:59.947
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 13:59:59.950
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:59:59.952
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 13:59:59.952
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 14:09:34.714
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 53776 --jtag-frequency auto-adjust --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 14:09:35.733
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@42d8f246): Status ERROR: com.ashling.riscfree.debug.opxd code=0 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+ org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 14:09:35.733
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 14:09:35.733
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 14:09:35.735
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 14:09:35.735
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 14:09:35.735
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.core 4 0 2026-09-15 14:20:47.192
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.cdt.core.CCorePlugin.stop() of bundle org.eclipse.cdt.core.
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:890)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	... 13 more
+Root exception:
+java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+!SESSION 2026-09-15 14:33:59.573 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=18.0.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY org.eclipse.cdt.core 4 0 2026-09-15 14:35:10.364
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.cdt.core.CCorePlugin.stop() of bundle org.eclipse.cdt.core.
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:890)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	... 13 more
+Root exception:
+java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+!SESSION 2026-09-15 14:35:12.995 -----------------------------------------------
+eclipse.buildId=unknown
+java.version=18.0.1
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_US
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 14:35:52.407
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 55382 --jtag-frequency auto-adjust --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 14:35:53.631
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@2e50e7a1): Status ERROR: com.ashling.riscfree.debug.opxd code=-1 GDB server terminated
+
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 -1 2026-09-15 14:35:53.631
+!MESSAGE GDB server terminated
+
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 14:35:53.648
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: GDB server terminated
+
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 -1 2026-09-15 14:35:53.649
+!MESSAGE GDB server terminated
+
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 14:36:33.060
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 55389 --jtag-frequency auto-adjust --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.cdt.dsf 4 10005 2026-09-15 14:36:34.116
+!MESSAGE Request for monitor: 'RequestMonitor (org.eclipse.cdt.dsf.concurrent.RequestMonitorWithProgress@e5b993f): Status ERROR: com.ashling.riscfree.debug.opxd code=0 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+ org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+' resulted in an error.
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 14:36:34.116
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 14:36:34.116
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY org.eclipse.cdt.dsf.gdb 4 5012 2026-09-15 14:36:34.120
+!MESSAGE Error in GDB server launch sequence
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at org.eclipse.cdt.dsf.concurrent.Sequence.abortExecution(Sequence.java:599)
+	at org.eclipse.cdt.dsf.concurrent.Sequence$2.handleErrorOrWarning(Sequence.java:448)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleFailure(RequestMonitor.java:433)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor.handleCompleted(RequestMonitor.java:393)
+	at org.eclipse.cdt.dsf.concurrent.RequestMonitor$2.run(RequestMonitor.java:317)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 1 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 14:36:34.120
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+!STACK 1
+org.eclipse.core.runtime.CoreException: 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend.launchGdbServerProcess(GdbServerBackend.java:361)
+	at com.ashling.riscfree.debug.opxd.dsf.GdbServerBackend$GdbServerStep$2.run(GdbServerBackend.java:763)
+	at org.eclipse.core.internal.jobs.Worker.run(Worker.java:63)
+!SUBENTRY 2 com.ashling.riscfree.debug.opxd 4 0 2026-09-15 14:36:34.121
+!MESSAGE 
+Ashling GDB Server for RISC-V (ash-riscv-gdb-server).
+v22.3.2, 19-Aug-2022, (c)Ashling Microsystems Ltd 2022.
+
+Initializing connection ...
+Checking for an active debug connection using the selected debug probe (SN: 1):
+Unable to setup Adaptive Clock 
+Error occurred during enumeration of RISC-V harts (no harts found).
+
+
+!ENTRY com.ashling.riscfree.debug.opxd 1 0 2026-09-15 14:38:25.385
+!MESSAGE GDB SERVER COMMAND :C:\intelFPGA_lite\22.1std\riscfree\debugger\gdbserver-riscv\ash-riscv-gdb-server.exe --probe-type usb-blaster-2 --transport-type jtag --device auto-scan --gdb-port 61142 --jtag-frequency auto-adjust --tap-number 1 --core-number 0 --instance 1 --attach-mode OFF
+
+!ENTRY org.eclipse.embedcdt.debug.gdbjtag.core 4 1 2026-09-15 14:38:26.561
+!MESSAGE C:\intelFPGA_lite\22.1std\riscfree\RiscFree\/../toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gdb.exe --interpreter=mi2 --nx C:\Users\USER\Documents\GitHub\HW_Accelerator\Test\software\app\build\Debug\app.elf
+
+!ENTRY org.eclipse.ui 4 0 2026-09-15 14:40:11.720
+!MESSAGE Unhandled event loop exception
+!STACK 0
+org.eclipse.swt.SWTException: Widget is disposed
+	at org.eclipse.swt.SWT.error(SWT.java:4918)
+	at org.eclipse.swt.SWT.error(SWT.java:4833)
+	at org.eclipse.swt.SWT.error(SWT.java:4804)
+	at org.eclipse.swt.widgets.Widget.error(Widget.java:447)
+	at org.eclipse.swt.widgets.Widget.checkWidget(Widget.java:366)
+	at org.eclipse.swt.widgets.Widget.getData(Widget.java:512)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.updateChildren(AbstractTreeViewer.java:2725)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.internalRefreshStruct(AbstractTreeViewer.java:1971)
+	at org.eclipse.jface.viewers.TreeViewer.internalRefreshStruct(TreeViewer.java:684)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.internalRefresh(AbstractTreeViewer.java:1947)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.internalRefresh(AbstractTreeViewer.java:1904)
+	at org.eclipse.jface.viewers.AbstractTreeViewer.internalRefresh(AbstractTreeViewer.java:1890)
+	at org.eclipse.jface.viewers.StructuredViewer.lambda$2(StructuredViewer.java:1459)
+	at org.eclipse.jface.viewers.StructuredViewer.preservingSelection(StructuredViewer.java:1398)
+	at org.eclipse.jface.viewers.TreeViewer.preservingSelection(TreeViewer.java:365)
+	at org.eclipse.jface.viewers.StructuredViewer.preservingSelection(StructuredViewer.java:1359)
+	at org.eclipse.jface.viewers.StructuredViewer.refresh(StructuredViewer.java:1459)
+	at org.eclipse.jface.viewers.ColumnViewer.refresh(ColumnViewer.java:526)
+	at org.eclipse.jface.viewers.StructuredViewer.refresh(StructuredViewer.java:1418)
+	at org.eclipse.cdt.internal.ui.editor.CContentOutlinerProvider.lambda$1(CContentOutlinerProvider.java:103)
+	at org.eclipse.swt.widgets.RunnableLock.run(RunnableLock.java:40)
+	at org.eclipse.swt.widgets.Synchronizer.runAsyncMessages(Synchronizer.java:185)
+	at org.eclipse.swt.widgets.Display.runAsyncMessages(Display.java:4035)
+	at org.eclipse.swt.widgets.Display.readAndDispatch(Display.java:3635)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine$5.run(PartRenderingEngine.java:1155)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:338)
+	at org.eclipse.e4.ui.internal.workbench.swt.PartRenderingEngine.run(PartRenderingEngine.java:1046)
+	at org.eclipse.e4.ui.internal.workbench.E4Workbench.createAndRunUI(E4Workbench.java:155)
+	at org.eclipse.ui.internal.Workbench.lambda$3(Workbench.java:644)
+	at org.eclipse.core.databinding.observable.Realm.runWithDefault(Realm.java:338)
+	at org.eclipse.ui.internal.Workbench.createAndRunWorkbench(Workbench.java:551)
+	at org.eclipse.ui.PlatformUI.createAndRunWorkbench(PlatformUI.java:156)
+	at org.eclipse.ui.internal.ide.application.IDEApplication.start(IDEApplication.java:152)
+	at org.eclipse.equinox.internal.app.EclipseAppHandle.run(EclipseAppHandle.java:203)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.runApplication(EclipseAppLauncher.java:136)
+	at org.eclipse.core.runtime.internal.adaptor.EclipseAppLauncher.start(EclipseAppLauncher.java:104)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:401)
+	at org.eclipse.core.runtime.adaptor.EclipseStarter.run(EclipseStarter.java:255)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:577)
+	at org.eclipse.equinox.launcher.Main.invokeFramework(Main.java:659)
+	at org.eclipse.equinox.launcher.Main.basicRun(Main.java:596)
+	at org.eclipse.equinox.launcher.Main.run(Main.java:1467)
+
+!ENTRY org.eclipse.cdt.core 4 0 2026-09-15 14:41:08.260
+!MESSAGE FrameworkEvent ERROR
+!STACK 0
+org.osgi.framework.BundleException: Exception in org.eclipse.cdt.core.CCorePlugin.stop() of bundle org.eclipse.cdt.core.
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:890)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)
+Caused by: java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	... 13 more
+Root exception:
+java.lang.NullPointerException: Cannot invoke "org.eclipse.core.runtime.content.IContentTypeManager.removeContentTypeChangeListener(org.eclipse.core.runtime.content.IContentTypeManager$IContentTypeChangeListener)" because the return value of "org.eclipse.core.runtime.Platform.getContentTypeManager()" is null
+	at org.eclipse.cdt.internal.core.model.CModelManager.shutdown(CModelManager.java:1381)
+	at org.eclipse.cdt.core.model.CoreModel.shutdown(CoreModel.java:1156)
+	at org.eclipse.cdt.core.CCorePlugin.stop(CCorePlugin.java:375)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:870)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl$3.run(BundleContextImpl.java:1)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at org.eclipse.osgi.internal.framework.BundleContextImpl.stop(BundleContextImpl.java:862)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle.stopWorker0(EquinoxBundle.java:1046)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$EquinoxModule.stopWorker(EquinoxBundle.java:376)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.decStartLevel(ModuleContainer.java:1888)
+	at org.eclipse.osgi.container.ModuleContainer$ContainerStartLevel.doContainerStartLevel(ModuleContainer.java:1763)
+	at org.eclipse.osgi.container.SystemModule.stopWorker(SystemModule.java:275)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule.stopWorker(EquinoxBundle.java:208)
+	at org.eclipse.osgi.container.Module.doStop(Module.java:660)
+	at org.eclipse.osgi.container.Module.stop(Module.java:521)
+	at org.eclipse.osgi.container.SystemModule.stop(SystemModule.java:207)
+	at org.eclipse.osgi.internal.framework.EquinoxBundle$SystemBundle$EquinoxSystemModule$1.run(EquinoxBundle.java:226)
+	at java.base/java.lang.Thread.run(Thread.java:833)

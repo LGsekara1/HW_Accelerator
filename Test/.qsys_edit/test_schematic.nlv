@@ -1,0 +1,21 @@
+# # File gsaved with Nlview version 6.3.8  2013-12-19 bk=1.2992 VDI=34 GEI=35
+# 
+preplace inst test.NiosV.reset_bridge -pg 1
+preplace inst test.NiosV.debug_reset_bridge -pg 1
+preplace inst test.clk_0 -pg 1 -lvl 2 -y 30
+preplace inst test.NiosV.dbg_mod -pg 1
+preplace inst test.NiosV.hart -pg 1
+preplace inst test.DEBUG -pg 1 -lvl 3 -y 120
+preplace inst test.SRAM -pg 1 -lvl 3 -y 40
+preplace inst test.NiosV.clock_bridge -pg 1
+preplace inst test.NiosV -pg 1 -lvl 1 -y 100
+preplace inst test.NiosV.timer_module -pg 1
+preplace inst test -pg 1 -lvl 1 -y 40 -regy -20
+preplace netloc POINT_TO_POINT<net_container>test</net_container>(SLAVE)DEBUG.irq,(MASTER)NiosV.platform_irq_rx) 1 1 2 NJ 170 N
+preplace netloc FAN_OUT<net_container>test</net_container>(MASTER)clk_0.clk,(SLAVE)SRAM.clk1,(SLAVE)DEBUG.clk,(SLAVE)NiosV.clk) 1 0 3 60 60 NJ 100 650
+preplace netloc INTERCONNECT<net_container>test</net_container>(SLAVE)DEBUG.avalon_jtag_slave,(SLAVE)NiosV.dm_agent,(SLAVE)NiosV.timer_sw_agent,(SLAVE)SRAM.s1,(MASTER)NiosV.instruction_manager,(MASTER)NiosV.data_manager) 1 0 3 60 260 390 130 670
+preplace netloc EXPORT<net_container>test</net_container>(SLAVE)test.clk,(SLAVE)clk_0.clk_in) 1 0 2 NJ 40 NJ
+preplace netloc FAN_OUT<net_container>test</net_container>(SLAVE)NiosV.ndm_reset_in,(SLAVE)NiosV.reset,(SLAVE)DEBUG.reset,(MASTER)clk_0.clk_reset,(SLAVE)SRAM.reset1) 1 0 3 80 240 NJ 240 630
+preplace netloc POINT_TO_POINT<net_container>test</net_container>(MASTER)NiosV.dbg_reset_out,(SLAVE)clk_0.clk_in_reset) 1 1 1 430
+levelinfo -pg 1 0 30 850
+levelinfo -hier test 40 190 460 700 840

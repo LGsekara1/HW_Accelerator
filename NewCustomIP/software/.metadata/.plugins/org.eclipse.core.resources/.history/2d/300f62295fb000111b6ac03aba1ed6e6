@@ -1,0 +1,293 @@
+//----------------------------- VB.1 - NiosV-Avalon-FPGA interface test----------------------------------------------
+
+// #include <stdio.h>
+// #include "system.h"
+// #include "io.h"
+
+// int main()
+// {
+//     unsigned int A;
+//     unsigned int B;
+//     unsigned int result;
+
+
+
+//     unsigned int read_A;
+//     unsigned int read_B;
+
+//     A = 25;
+//     B = 17;
+
+//     printf("\n");
+//     printf("=============================\n");
+//     printf(" Nios V -> FPGA Test\n");
+//     printf("=============================\n");
+
+//     printf("Writing A = %u\n", A);
+//     printf("Writing B = %u\n", B);
+
+//     /*
+//      * Write A to register 0
+//      */
+//     IOWR_32DIRECT(CUSTOMIP_0_BASE,0x00,A);
+
+//     /*
+//      * Write B to register 1
+//      */
+//     IOWR_32DIRECT(CUSTOMIP_0_BASE,0x04,B);
+
+//     /*
+//      * Read result from register 0,1 and 2
+//      */
+
+//     read_A = IORD_32DIRECT(CUSTOMIP_0_BASE, 0x00);
+//     read_B = IORD_32DIRECT(CUSTOMIP_0_BASE, 0x04);
+//     result = IORD_32DIRECT(CUSTOMIP_0_BASE,0x08);
+
+//     printf("\n");
+//     printf("Result read from FPGA = %u\n", result);
+
+//     printf("A readback = %u\n", read_A);
+// 	printf("B readback = %u\n", read_B);
+// 	printf("Result     = %u\n", result);
+
+//     if (result == A + B)
+//     {
+//         printf("TEST PASSED\n");
+//     }
+//     else
+//     {
+//         printf("TEST FAILED\n");
+//     }
+
+//     printf("=============================\n");
+
+
+
+
+
+//     return 0;
+// }
+
+
+// ---------------------V B.2 Matrix accelerator --------------------------------------------------------
+
+#include <stdio.h>
+#include "system.h"
+#include "io.h"
+
+#define CONTROL_OFFSET 0x000
+#define STATUS_OFFSET  0x004
+
+#define A_OFFSET       0x008
+#define B_OFFSET       0x048
+#define C_OFFSET       0x088
+
+
+int main()
+{
+    int A[4][4] = {
+        { 1,  2,  3,  4 },
+        { 5,  6,  7,  8 },
+        { 9, 10, 11, 12 },
+        {13, 14, 15, 16}
+    };
+
+    int B[4][4] = {
+        {16, 15, 14, 13},
+        {12, 11, 10,  9},
+        { 8,  7,  6,  5},
+        { 4,  3,  2,  1}
+    };
+
+    int C[4][4];
+
+    int i, j;
+    int errors = 0;
+
+    printf("\n");
+    printf("=============================\n");
+    printf(" Matrix Accelerator B1 Test\n");
+    printf("=============================\n");
+
+    printf("BASE = 0x%08X\n", MATRIX_ACCELERATOR_BASE);
+
+
+    // =========================================================
+    // Write A
+    // =========================================================
+
+    printf("\nWriting matrix A...\n");
+
+    for (i = 0; i < 4; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
+            IOWR_32DIRECT(
+            		CUSTOMIP_0_BASE,
+                A_OFFSET + (i * 4 + j) * 4,
+                A[i][j]
+            );
+        }
+    }
+
+
+    // =========================================================
+    // Write B
+    // =========================================================
+
+    printf("Writing matrix B...\n");
+
+    for (i = 0; i < 4; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
+            IOWR_32DIRECT(
+            		CUSTOMIP_0_BASE,
+                B_OFFSET + (i * 4 + j) * 4,
+                B[i][j]
+            );
+        }
+    }
+
+
+    // =========================================================
+    // Read A back
+    // =========================================================
+
+    printf("\nReading A back from FPGA:\n");
+
+    for (i = 0; i < 4; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
+            int value;
+
+            value = IORD_32DIRECT(
+            		CUSTOMIP_0_BASE,
+                A_OFFSET + (i * 4 + j) * 4
+            );
+
+            printf("%4d ", value);
+
+            if (value != A[i][j])
+                errors++;
+        }
+
+        printf("\n");
+    }
+
+
+    // =========================================================
+    // Read B back
+    // =========================================================
+
+    printf("\nReading B back from FPGA:\n");
+
+    for (i = 0; i < 4; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
+            int value;
+
+            value = IORD_32DIRECT(
+            		CUSTOMIP_0_BASE,
+                B_OFFSET + (i * 4 + j) * 4
+            );
+
+            printf("%4d ", value);
+
+            if (value != B[i][j])
+                errors++;
+        }
+
+        printf("\n");
+    }
+
+
+    // =========================================================
+    // Write known values to C
+    // =========================================================
+
+    printf("\nWriting test values to C...\n");
+
+    for (i = 0; i < 4; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
+            IOWR_32DIRECT(
+            		CUSTOMIP_0_BASE,
+                C_OFFSET + (i * 4 + j) * 4,
+                100 + (i * 4 + j)
+            );
+        }
+    }
+
+
+    // =========================================================
+    // Read C back
+    // =========================================================
+
+    printf("\nReading C back from FPGA:\n");
+
+    for (i = 0; i < 4; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
+            C[i][j] = IORD_32DIRECT(
+            		CUSTOMIP_0_BASE,
+                C_OFFSET + (i * 4 + j) * 4
+            );
+
+            printf("%4d ", C[i][j]);
+        }
+
+        printf("\n");
+    }
+
+
+    // =========================================================
+    // Test START register
+    // =========================================================
+
+    printf("\nTesting CONTROL register...\n");
+
+    IOWR_32DIRECT(
+    		CUSTOMIP_0_BASE,
+        CONTROL_OFFSET,
+        1
+    );
+
+    printf("CONTROL = %d\n",
+           IORD_32DIRECT(
+        		   CUSTOMIP_0_BASE,
+               CONTROL_OFFSET
+           ));
+
+
+    // =========================================================
+    // Test STATUS
+    // =========================================================
+
+    printf("STATUS  = %d\n",
+           IORD_32DIRECT(
+        		   CUSTOMIP_0_BASE,
+               STATUS_OFFSET
+           ));
+
+
+    // =========================================================
+    // Final result
+    // =========================================================
+
+    printf("\n");
+
+    if (errors == 0)
+        printf("B1 TEST PASSED\n");
+    else
+        printf("B1 TEST FAILED: %d errors\n", errors);
+
+    printf("=============================\n");
+
+    return 0;
+}

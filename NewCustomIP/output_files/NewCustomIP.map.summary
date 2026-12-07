@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Tue Sep 15 11:28:50 2026
+Quartus Prime Version : 22.1std.0 Build 915 10/25/2022 SC Lite Edition
+Revision Name : NewCustomIP
+Top-level Entity Name : NewCustomIP
+Family : Cyclone IV E
+Total logic elements : 10,663
+    Total combinational functions : 7,829
+    Dedicated logic registers : 5,139
+Total registers : 5139
+Total pins : 1
+Total virtual pins : 0
+Total memory bits : 1,053,504
+Embedded Multiplier 9-bit elements : 6
+Total PLLs : 0

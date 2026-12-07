@@ -1,0 +1,6 @@
+	component NewCustomIP is
+		port (
+			clk_clk : in std_logic := 'X'  -- clk
+		);
+	end component NewCustomIP;
+

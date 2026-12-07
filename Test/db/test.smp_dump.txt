@@ -1,0 +1,21 @@
+
+State Machine - |test|test_NiosV:niosv|dm_top:dbg_mod|debug_module:dm_inst|dm_state
+Name dm_state.EXE_PNDG dm_state.RESUMING dm_state.CMD_EXE dm_state.HALTED dm_state.HALTREQ dm_state.IDLE 
+dm_state.IDLE 0 0 0 0 0 0 
+dm_state.HALTREQ 0 0 0 0 1 1 
+dm_state.HALTED 0 0 0 1 0 1 
+dm_state.CMD_EXE 0 0 1 0 0 1 
+dm_state.RESUMING 0 1 0 0 0 1 
+dm_state.EXE_PNDG 1 0 0 0 0 1 
+
+State Machine - |test|test_NiosV:niosv|nios_top:hart|lsu:lsu_inst|amo_state
+Name amo_state.AMO_ST_DATA_WAIT amo_state.AMO_ST_WAIT amo_state.AMO_ST_PNDG amo_state.AMO_OP amo_state.AMO_SC_CMP amo_state.AMO_LD_WAIT amo_state.AMO_LD_PNDG amo_state.AMO_IDLE amo_state.AMO_ST_ADRS_WAIT 
+amo_state.AMO_IDLE 0 0 0 0 0 0 0 0 0 
+amo_state.AMO_LD_PNDG 0 0 0 0 0 0 1 1 0 
+amo_state.AMO_LD_WAIT 0 0 0 0 0 1 0 1 0 
+amo_state.AMO_SC_CMP 0 0 0 0 1 0 0 1 0 
+amo_state.AMO_OP 0 0 0 1 0 0 0 1 0 
+amo_state.AMO_ST_PNDG 0 0 1 0 0 0 0 1 0 
+amo_state.AMO_ST_WAIT 0 1 0 0 0 0 0 1 0 
+amo_state.AMO_ST_DATA_WAIT 1 0 0 0 0 0 0 1 0 
+amo_state.AMO_ST_ADRS_WAIT 0 0 0 0 0 0 0 1 1 

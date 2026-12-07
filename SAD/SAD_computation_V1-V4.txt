@@ -1,0 +1,1480 @@
+//// - V1--------------------------------------
+//#include <stdio.h>
+//#include <stdint.h>
+//#include <string.h>
+//
+//#include "sys/alt_timestamp.h"
+//#include "alt_types.h"
+//
+//#include "system.h"
+//#include "io.h"
+//
+//#include "left_image.h"
+//#include "right_image.h"
+//
+///* ============================================================
+// * Image / SAD parameters
+// * ============================================================ */
+//
+//#define IMAGE_WIDTH       384
+//#define IMAGE_HEIGHT      288
+//#define IMAGE_SIZE        (IMAGE_WIDTH * IMAGE_HEIGHT)
+//
+//#define BLOCK_SIZE        5
+//#define HALF_BLOCK        (BLOCK_SIZE / 2)
+//
+//#define MAX_DISPARITY     40
+//
+//uint8_t disparity_map[IMAGE_WIDTH * IMAGE_HEIGHT]
+//    __attribute__((section(".disparity_data"), aligned(4)));
+//
+//
+///* ============================================================
+// * External SRAM layout
+// *
+// * SRAM:
+// *   0x00000000 - 0x001FFFFF  = 2 MiB
+// *
+// * Left image:
+// *   0x00000000 - 0x0001AFFF
+// *
+// * Right image:
+// *   0x0001B000 - 0x00035FFF
+// *
+// * Disparity:
+// *   0x00036000 - 0x00050FFF
+// * ============================================================ */
+//
+//#define SRAM_BASE         0x00000000UL
+//
+//#define LEFT_IMAGE_ADDR   (SRAM_BASE)
+//#define RIGHT_IMAGE_ADDR  (SRAM_BASE + IMAGE_SIZE)
+//#define DISP_MAP_ADDR     (SRAM_BASE + (2 * IMAGE_SIZE))
+//
+//
+///* ============================================================
+// * SRAM pointers
+// * ============================================================ */
+//
+//volatile uint8_t *left_sram =
+//    (volatile uint8_t *)LEFT_IMAGE_ADDR;
+//
+//volatile uint8_t *right_sram =
+//    (volatile uint8_t *)RIGHT_IMAGE_ADDR;
+//
+//volatile uint8_t *disparity_sram =
+//    (volatile uint8_t *)DISP_MAP_ADDR;
+//
+//
+///* ============================================================
+// * Simple SRAM test
+// *
+// * This is the test you already confirmed works:
+// *
+// * Read: 55 AA 12 34
+// * ============================================================ */
+//
+//static void sram_test(void)
+//{
+//    volatile uint8_t *sram =
+//        (volatile uint8_t *)SRAM_BASE;
+//
+//    printf("\nSRAM test start\n");
+//
+//    sram[0] = 0x55;
+//    sram[1] = 0xAA;
+//    sram[2] = 0x12;
+//    sram[3] = 0x34;
+//
+//    printf("Read: %02X %02X %02X %02X\n",
+//           sram[0],
+//           sram[1],
+//           sram[2],
+//           sram[3]);
+//}
+//
+//
+///* ============================================================
+// * Software SAD implementation
+// *
+// * This intentionally follows the Python reference algorithm:
+// *
+// * For every valid pixel:
+// *
+// *     left  5x5 block
+// *     right 5x5 block for disparity d
+// *     SAD = sum(abs(left - right))
+// *
+// * No hardware acceleration.
+// * No loop unrolling.
+// * No SIMD.
+// * No algorithmic optimization.
+// * ============================================================ */
+//
+//static void compute_sad_disparity(void)
+//{
+//    int x, y;
+//    int d;
+//    int bx, by;
+//
+//    for (y = HALF_BLOCK;
+//         y < IMAGE_HEIGHT - HALF_BLOCK;
+//         y++)
+//    {
+//        for (x = HALF_BLOCK + MAX_DISPARITY;
+//             x < IMAGE_WIDTH - HALF_BLOCK;
+//             x++)
+//        {
+//            uint32_t best_sad = 0xFFFFFFFFUL;
+//            uint8_t best_disparity = 0;
+//
+//            /* Test every possible disparity */
+//            for (d = 0; d < MAX_DISPARITY; d++)
+//            {
+//                uint32_t sad = 0;
+//
+//                /* 5 x 5 block */
+//                for (by = -HALF_BLOCK;
+//                     by <= HALF_BLOCK;
+//                     by++)
+//                {
+//                    for (bx = -HALF_BLOCK;
+//                         bx <= HALF_BLOCK;
+//                         bx++)
+//                    {
+//                        uint8_t left_pixel =
+//                            left_sram[
+//                                (y + by) * IMAGE_WIDTH
+//                                + (x + bx)
+//                            ];
+//
+//                        uint8_t right_pixel =
+//                            right_sram[
+//                                (y + by) * IMAGE_WIDTH
+//                                + (x - d + bx)
+//                            ];
+//
+//                        /*
+//                         * Absolute difference
+//                         */
+//                        if (left_pixel > right_pixel)
+//                        {
+//                            sad += left_pixel - right_pixel;
+//                        }
+//                        else
+//                        {
+//                            sad += right_pixel - left_pixel;
+//                        }
+//                    }
+//                }
+//
+//                /*
+//                 * Keep the disparity producing
+//                 * the minimum SAD.
+//                 */
+//                if (sad < best_sad)
+//                {
+//                    best_sad = sad;
+//                    best_disparity = (uint8_t)d;
+//                }
+//            }
+//
+//            disparity_sram[
+//                y * IMAGE_WIDTH + x
+//            ] = best_disparity;
+//        }
+//    }
+//}
+//
+//
+///* ============================================================
+// * Main
+// * ============================================================ */
+//
+//int main(void)
+//{
+//    printf("\n");
+//    printf("========================================\n");
+//    printf(" Nios V Software SAD Stereo Baseline\n");
+//    printf("========================================\n");
+//
+//    printf("Image          : %d x %d\n",
+//           IMAGE_WIDTH,
+//           IMAGE_HEIGHT);
+//
+//    printf("Block size     : %d x %d\n",
+//           BLOCK_SIZE,
+//           BLOCK_SIZE);
+//
+//    printf("Max disparity  : %d\n",
+//           MAX_DISPARITY);
+//
+//    printf("Image size     : %d bytes\n",
+//           IMAGE_SIZE);
+//
+//    printf("\n");
+//
+//
+//    /* --------------------------------------------------------
+//     * 1. Verify SRAM
+//     * -------------------------------------------------------- */
+//
+//    sram_test();
+//
+//
+//    /* --------------------------------------------------------
+//     * 2. Copy images from program memory to external SRAM
+//     *
+//     * These copies are NOT part of the SAD computation timing.
+//     * -------------------------------------------------------- */
+//
+//    printf("\nCopying left image to SRAM...\n");
+//
+//    memcpy((void *)left_sram,
+//           left_image,
+//           IMAGE_SIZE);
+//
+//    printf("Copying right image to SRAM...\n");
+//
+//    memcpy((void *)right_sram,
+//           right_image,
+//           IMAGE_SIZE);
+//
+//    printf("Clearing disparity map...\n");
+//
+//    memset((void *)disparity_sram,
+//           0,
+//           IMAGE_SIZE);
+//
+//
+//    /* --------------------------------------------------------
+//     * 3. Verify that the image data reached SRAM
+//     * -------------------------------------------------------- */
+//
+//    printf("\nImage SRAM verification\n");
+//
+//    printf("Left  [0]      = %u\n",
+//           left_sram[0]);
+//
+//    printf("Left  [1000]   = %u\n",
+//           left_sram[1000]);
+//
+//    printf("Right [0]      = %u\n",
+//           right_sram[0]);
+//
+//    printf("Right [1000]   = %u\n",
+//           right_sram[1000]);
+//
+//
+//    /* --------------------------------------------------------
+//     * 4. Measure SAD computation time
+//     * -------------------------------------------------------- */
+//
+//    printf("\nStarting SAD computation...\n");
+//
+//    alt_u64 start_ticks;
+//    alt_u64 end_ticks;
+//    alt_u64 elapsed_ticks;
+//
+//    uint32_t timer_freq;
+//    uint64_t elapsed_us;
+//
+//    /* Initialize timestamp timer */
+//    printf("Timestamp intitializing!");
+//    if (alt_timestamp_start() < 0)
+//    {
+//        printf("ERROR: Timestamp timer unavailable.\n");
+//        return -1;
+//    }
+//    printf("Timestamp initialized!");
+//
+//    /* Get timestamp timer frequency */
+//
+//    timer_freq = alt_timestamp_freq();
+//
+//    if (timer_freq == 0)
+//    {
+//        printf("ERROR: Invalid timestamp frequency.\n");
+//        return -1;
+//    }
+//    printf("Timestamp timer frequency obtained!");
+//
+//
+//    /* ========== START TIMING ========== */
+//    printf("Timing started!");
+//    start_ticks = alt_timestamp();
+//
+//    compute_sad_disparity();
+//
+//    end_ticks = alt_timestamp();
+//
+//    /* =========== END TIMING =========== */
+//
+//
+//    /* Calculate elapsed time */
+//    elapsed_ticks = end_ticks - start_ticks;
+//
+//    elapsed_us = (elapsed_ticks * 1000000ULL)
+//                 / timer_freq;
+//
+//
+//    /* Print results outside the timed region */
+//
+//    printf("\nSAD computation complete.\n");
+//
+//    printf("\n========================================\n");
+//    printf(" SAD Performance Results\n");
+//    printf("========================================\n");
+//
+//    printf("Timer frequency : %lu Hz\n",
+//           (unsigned long)timer_freq);
+//
+//    printf("Elapsed ticks   : %llu\n",
+//           (unsigned long long)elapsed_ticks);
+//
+//    printf("Execution time  : %llu us\n",
+//           (unsigned long long)elapsed_us);
+//
+//    printf("Execution time  : %llu.%03llu ms\n",
+//           (unsigned long long)(elapsed_us / 1000),
+//           (unsigned long long)(elapsed_us % 1000));
+//
+//    printf("Execution time  : %llu.%06llu s\n",
+//           (unsigned long long)(elapsed_us / 1000000),
+//           (unsigned long long)(elapsed_us % 1000000));
+//
+//    printf("========================================\n");
+//
+//
+//    /* --------------------------------------------------------
+//     * 5. Basic disparity verification
+//     * -------------------------------------------------------- */
+//
+//    printf("\nDisparity samples:\n");
+//
+//    printf("D[42,2]       = %u\n",
+//           disparity_sram[
+//               2 * IMAGE_WIDTH + 42
+//           ]);
+//
+//    printf("D[100,100]    = %u\n",
+//           disparity_sram[
+//               100 * IMAGE_WIDTH + 100
+//           ]);
+//
+//    printf("D[200,150]    = %u\n",
+//           disparity_sram[
+//               150 * IMAGE_WIDTH + 200
+//           ]);
+//
+//    printf("D[381,285]    = %u\n",
+//           disparity_sram[
+//               285 * IMAGE_WIDTH + 381
+//           ]);
+//
+//
+//    printf("\n========================================\n");
+//    printf(" Program finished\n");
+//    printf("========================================\n");
+//
+//    while (1)
+//    {
+//        /* Keep program alive */
+//    }
+//
+//    return 0;
+//}
+//
+//// - SRAM check---------------------
+////
+////#include <stdio.h>
+////#include <stdint.h>
+////
+////#define SRAM_BASE 0x00000000UL
+////
+////int main(void)
+////{
+////    volatile uint8_t *sram =
+////        (volatile uint8_t *)SRAM_BASE;
+////
+////    printf("SRAM test start\n");
+////
+////    sram[0] = 0x55;
+////    sram[1] = 0xAA;
+////    sram[2] = 0x12;
+////    sram[3] = 0x34;
+////
+////    printf("Read: %02X %02X %02X %02X\n",
+////           sram[0],
+////           sram[1],
+////           sram[2],
+////           sram[3]);
+////
+////    while (1);
+////
+////    return 0;
+////}
+
+
+// -------------------V2-----------------------------------------------------
+//
+//#include <stdio.h>
+//#include <stdint.h>
+//#include <string.h>
+//
+//#include "sys/alt_timestamp.h"
+//#include "alt_types.h"
+//
+//#include "system.h"
+//#include "io.h"
+//
+//#include "left_image.h"
+//#include "right_image.h"
+//
+///* ============================================================
+// * Image / SAD parameters
+// * ============================================================ */
+//
+//#define IMAGE_WIDTH       384
+//#define IMAGE_HEIGHT      288
+//#define IMAGE_SIZE        (IMAGE_WIDTH * IMAGE_HEIGHT)
+//
+//#define BLOCK_SIZE        5
+//#define HALF_BLOCK        (BLOCK_SIZE / 2)
+//
+//#define MAX_DISPARITY     40
+//
+//
+//
+//
+///* ============================================================
+// * External SRAM layout
+// *
+// * SRAM:
+// *   0x00000000 - 0x001FFFFF  = 2 MiB
+// *
+// * Left image:
+// *   0x00000000 - 0x0001AFFF
+// *
+// * Right image:
+// *   0x0001B000 - 0x00035FFF
+// *
+// * Disparity:
+// *   0x00036000 - 0x00050FFF
+// * ============================================================ */
+//
+//#define SRAM_BASE         0x00000000UL
+//
+//#define LEFT_IMAGE_ADDR   (SRAM_BASE)
+//#define RIGHT_IMAGE_ADDR  (SRAM_BASE + IMAGE_SIZE)
+//#define DISP_MAP_ADDR     (SRAM_BASE + (2 * IMAGE_SIZE))
+//
+//
+///* ============================================================
+// * SRAM pointers
+// * ============================================================ */
+//
+//volatile uint8_t *left_sram =
+//    (volatile uint8_t *)LEFT_IMAGE_ADDR;
+//
+//volatile uint8_t *right_sram =
+//    (volatile uint8_t *)RIGHT_IMAGE_ADDR;
+//
+//volatile uint8_t *disparity_sram =
+//    (volatile uint8_t *)DISP_MAP_ADDR;
+//
+//
+///* ============================================================
+// * Simple SRAM test
+// *
+// * This is the test you already confirmed works:
+// *
+// * Read: 55 AA 12 34
+// * ============================================================ */
+//
+//static void sram_test(void)
+//{
+//    volatile uint8_t *sram =
+//        (volatile uint8_t *)SRAM_BASE;
+//
+//    printf("\nSRAM test start\n");
+//
+//    sram[0] = 0x55;
+//    sram[1] = 0xAA;
+//    sram[2] = 0x12;
+//    sram[3] = 0x34;
+//
+//    printf("Read: %02X %02X %02X %02X\n",
+//           sram[0],
+//           sram[1],
+//           sram[2],
+//           sram[3]);
+//}
+//
+//
+///* Optimized software SAD */
+//static inline unsigned abs_diff(uint8_t a, uint8_t b)
+//{
+//    int t = (int)a - (int)b;
+//    return (unsigned)(t < 0 ? -t : t);
+//}
+//
+//static void compute_sad_disparity(void)
+//{
+//    uint8_t left_block[25];
+//    for (int y = HALF_BLOCK; y < IMAGE_HEIGHT - HALF_BLOCK; ++y) {
+//        for (int x = HALF_BLOCK + MAX_DISPARITY; x < IMAGE_WIDTH - HALF_BLOCK; ++x) {
+//            int base = (y - HALF_BLOCK) * IMAGE_WIDTH + x - HALF_BLOCK;
+//            for (int r = 0; r < 5; ++r)
+//                for (int c = 0; c < 5; ++c)
+//                    left_block[r*5+c] = left_sram[base+r*IMAGE_WIDTH+c];
+//            unsigned best = UINT32_MAX;
+//            uint8_t winner = 0;
+//            for (int d = 0; d < MAX_DISPARITY; ++d) {
+//                unsigned sad = 0;
+//                for (int r = 0; r < 5; ++r) {
+//                    const volatile uint8_t *p = right_sram + base + r*IMAGE_WIDTH - d;
+//                    const uint8_t *l = left_block + r*5;
+//                    sad += abs_diff(l[0],p[0]);
+//                    sad += abs_diff(l[1],p[1]);
+//                    sad += abs_diff(l[2],p[2]);
+//                    sad += abs_diff(l[3],p[3]);
+//                    sad += abs_diff(l[4],p[4]);
+//                    if (sad >= best) break;
+//                }
+//                if (sad < best) {
+//                    best = sad;
+//                    winner = (uint8_t)d;
+//                    if (!best) break;
+//                }
+//            }
+//            disparity_sram[y*IMAGE_WIDTH+x] = winner;
+//        }
+//    }
+//}
+//
+///* ============================================================
+// * Main
+// * ============================================================ */
+//
+//int main(void)
+//{
+//    printf("\n");
+//    printf("========================================\n");
+//    printf(" Nios V Software SAD Stereo Baseline\n");
+//    printf("========================================\n");
+//
+//    printf("Image          : %d x %d\n",
+//           IMAGE_WIDTH,
+//           IMAGE_HEIGHT);
+//
+//    printf("Block size     : %d x %d\n",
+//           BLOCK_SIZE,
+//           BLOCK_SIZE);
+//
+//    printf("Max disparity  : %d\n",
+//           MAX_DISPARITY);
+//
+//    printf("Image size     : %d bytes\n",
+//           IMAGE_SIZE);
+//
+//    printf("\n");
+//
+//
+//    /* --------------------------------------------------------
+//     * 1. Verify SRAM
+//     * -------------------------------------------------------- */
+//
+//    sram_test();
+//
+//
+//    /* --------------------------------------------------------
+//     * 2. Copy images from program memory to external SRAM
+//     *
+//     * These copies are NOT part of the SAD computation timing.
+//     * -------------------------------------------------------- */
+//
+//    printf("\nCopying left image to SRAM...\n");
+//
+//    memcpy((void *)left_sram,
+//           left_image,
+//           IMAGE_SIZE);
+//
+//    printf("Copying right image to SRAM...\n");
+//
+//    memcpy((void *)right_sram,
+//           right_image,
+//           IMAGE_SIZE);
+//
+//    printf("Clearing disparity map...\n");
+//
+//    memset((void *)disparity_sram,
+//           0,
+//           IMAGE_SIZE);
+//
+//
+//    /* --------------------------------------------------------
+//     * 3. Verify that the image data reached SRAM
+//     * -------------------------------------------------------- */
+//
+//    printf("\nImage SRAM verification\n");
+//
+//    printf("Left  [0]      = %u\n",
+//           left_sram[0]);
+//
+//    printf("Left  [1000]   = %u\n",
+//           left_sram[1000]);
+//
+//    printf("Right [0]      = %u\n",
+//           right_sram[0]);
+//
+//    printf("Right [1000]   = %u\n",
+//           right_sram[1000]);
+//
+//
+//    /* --------------------------------------------------------
+//     * 4. Measure SAD computation time
+//     * -------------------------------------------------------- */
+//
+//    printf("\nStarting SAD computation...\n");
+//
+//    alt_u64 start_ticks;
+//    alt_u64 end_ticks;
+//    alt_u64 elapsed_ticks;
+//
+//    uint32_t timer_freq;
+//    uint64_t elapsed_us;
+//
+//    /* Initialize timestamp timer */
+//    fflush(stdout);
+//    if (alt_timestamp_start() < 0)
+//    {
+//        printf("ERROR: Timestamp timer unavailable.\n");
+//        return -1;
+//    }
+//
+//    /* Get timestamp timer frequency */
+//
+//    timer_freq = alt_timestamp_freq();
+//
+//    if (timer_freq == 0)
+//    {
+//        printf("ERROR: Invalid timestamp frequency.\n");
+//        return -1;
+//    }
+//
+//
+//    /* ========== START TIMING ========== */
+//
+//    fflush(stdout);
+//    start_ticks = alt_timestamp();
+//
+//    compute_sad_disparity();
+//
+//    end_ticks = alt_timestamp();
+//
+//    /* =========== END TIMING =========== */
+//
+//
+//    /* Calculate elapsed time */
+//    elapsed_ticks = end_ticks - start_ticks;
+//
+//    elapsed_us = (elapsed_ticks * 1000000ULL)
+//                 / timer_freq;
+//
+//
+//    /* Print results outside the timed region */
+//
+//    printf("\nSAD computation complete.\n");
+//
+//    printf("\n========================================\n");
+//    printf(" SAD Performance Results\n");
+//    printf("========================================\n");
+//
+//    printf("Timer frequency : %lu Hz\n",
+//           (unsigned long)timer_freq);
+//
+//    printf("Elapsed ticks   : %llu\n",
+//           (unsigned long long)elapsed_ticks);
+//
+//    printf("Execution time  : %llu us\n",
+//           (unsigned long long)elapsed_us);
+//
+//    printf("Execution time  : %llu.%03llu ms\n",
+//           (unsigned long long)(elapsed_us / 1000),
+//           (unsigned long long)(elapsed_us % 1000));
+//
+//    printf("Execution time  : %llu.%06llu s\n",
+//           (unsigned long long)(elapsed_us / 1000000),
+//           (unsigned long long)(elapsed_us % 1000000));
+//
+//    printf("========================================\n");
+//
+//
+//    /* --------------------------------------------------------
+//     * 5. Basic disparity verification
+//     * -------------------------------------------------------- */
+//
+//    printf("\nDisparity samples:\n");
+//
+//    printf("D[42,2]       = %u\n",
+//           disparity_sram[
+//               2 * IMAGE_WIDTH + 42
+//           ]);
+//
+//    printf("D[100,100]    = %u\n",
+//           disparity_sram[
+//               100 * IMAGE_WIDTH + 100
+//           ]);
+//
+//    printf("D[200,150]    = %u\n",
+//           disparity_sram[
+//               150 * IMAGE_WIDTH + 200
+//           ]);
+//
+//    printf("D[381,285]    = %u\n",
+//           disparity_sram[
+//               285 * IMAGE_WIDTH + 381
+//           ]);
+//
+//
+//    printf("\n========================================\n");
+//    printf(" Program finished\n");
+//    printf("========================================\n");
+//
+//    while (1)
+//    {
+//        /* Keep program alive */
+//    }
+//
+//    return 0;
+//}
+
+//-------------------------V3--------------------------------------------------
+//#include <stdio.h>
+//#include <stdint.h>
+//#include <string.h>
+//
+//#include "sys/alt_timestamp.h"
+//#include "alt_types.h"
+//
+//#include "system.h"
+//#include "io.h"
+//
+//#include "left_image.h"
+//#include "right_image.h"
+//
+///* ============================================================
+// * Image / SAD parameters
+// * ============================================================ */
+//
+//#define IMAGE_WIDTH       384
+//#define IMAGE_HEIGHT      288
+//#define IMAGE_SIZE        (IMAGE_WIDTH * IMAGE_HEIGHT)
+//
+//#define BLOCK_SIZE        5
+//#define HALF_BLOCK        (BLOCK_SIZE / 2)
+//
+//#define MAX_DISPARITY     40
+//
+//
+//
+//
+///* ============================================================
+// * External SRAM layout
+// *
+// * SRAM:
+// *   0x00000000 - 0x001FFFFF  = 2 MiB
+// *
+// * Left image:
+// *   0x00000000 - 0x0001AFFF
+// *
+// * Right image:
+// *   0x0001B000 - 0x00035FFF
+// *
+// * Disparity:
+// *   0x00036000 - 0x00050FFF
+// * ============================================================ */
+//
+//#define SRAM_BASE         0x00000000UL
+//
+//#define LEFT_IMAGE_ADDR   (SRAM_BASE)
+//#define RIGHT_IMAGE_ADDR  (SRAM_BASE + IMAGE_SIZE)
+//#define DISP_MAP_ADDR     (SRAM_BASE + (2 * IMAGE_SIZE))
+//
+//
+///* ============================================================
+// * SRAM pointers
+// * ============================================================ */
+//
+//volatile uint8_t *left_sram =
+//    (volatile uint8_t *)LEFT_IMAGE_ADDR;
+//
+//volatile uint8_t *right_sram =
+//    (volatile uint8_t *)RIGHT_IMAGE_ADDR;
+//
+//volatile uint8_t *disparity_sram =
+//    (volatile uint8_t *)DISP_MAP_ADDR;
+//
+//
+///* ============================================================
+// * Simple SRAM test
+// *
+// * This is the test you already confirmed works:
+// *
+// * Read: 55 AA 12 34
+// * ============================================================ */
+//
+//static void sram_test(void)
+//{
+//    volatile uint8_t *sram =
+//        (volatile uint8_t *)SRAM_BASE;
+//
+//    printf("\nSRAM test start\n");
+//
+//    sram[0] = 0x55;
+//    sram[1] = 0xAA;
+//    sram[2] = 0x12;
+//    sram[3] = 0x34;
+//
+//    printf("Read: %02X %02X %02X %02X\n",
+//           sram[0],
+//           sram[1],
+//           sram[2],
+//           sram[3]);
+//}
+//
+//
+///* Optimized software SAD */
+//static inline unsigned abs_diff(uint8_t a, uint8_t b)
+//{
+//    int t = (int)a - (int)b;
+//    return (unsigned)(t < 0 ? -t : t);
+//}
+//
+///* Process output in 16-row strips to avoid a full-frame cost map.
+// * Scratch storage: 16*384*2 + 5*384 + 384*2 = 14976 bytes.
+// */
+//#define TILE_ROWS 4
+//static uint16_t best_cost[TILE_ROWS][IMAGE_WIDTH];
+//static uint8_t diff_rows[BLOCK_SIZE][IMAGE_WIDTH];
+//static uint16_t vertical_sum[IMAGE_WIDTH];
+//
+//static void compute_sad_disparity(void)
+//{
+//    const int x0 = HALF_BLOCK + MAX_DISPARITY;
+//    const int x1 = IMAGE_WIDTH - HALF_BLOCK;
+//    const int c0 = x0 - HALF_BLOCK;
+//    const int y1 = IMAGE_HEIGHT - HALF_BLOCK;
+//    for (int y0 = HALF_BLOCK; y0 < y1; y0 += TILE_ROWS) {
+//        int stop = y0 + TILE_ROWS;
+//        if (stop > y1) stop = y1;
+//        for (int d = 0; d < MAX_DISPARITY; ++d) {
+//            memset(vertical_sum, 0, sizeof vertical_sum);
+//            int slot = 0;
+//            int first = y0 - HALF_BLOCK;
+//            for (int r = first; r < stop + HALF_BLOCK; ++r) {
+//                uint8_t *old = diff_rows[slot];
+//                int base = r * IMAGE_WIDTH;
+//                for (int c = c0; c < IMAGE_WIDTH; ++c) {
+//                    unsigned a = abs_diff(left_sram[base+c], right_sram[base+c-d]);
+//                    unsigned prev = r-first >= BLOCK_SIZE ? old[c] : 0;
+//                    vertical_sum[c] = (uint16_t)(vertical_sum[c] - prev + a);
+//                    old[c] = (uint8_t)a;
+//                }
+//                if (++slot == BLOCK_SIZE) slot = 0;
+//                if (r-first < BLOCK_SIZE-1) continue;
+//                int y = r-HALF_BLOCK;
+//                uint16_t *cost = best_cost[y-y0];
+//                unsigned sad = 0;
+//                for (int c = c0; c < c0+BLOCK_SIZE; ++c) sad += vertical_sum[c];
+//                for (int x = x0; x < x1; ++x) {
+//                    if (d == 0 || sad < cost[x]) {
+//                        cost[x] = (uint16_t)sad;
+//                        disparity_sram[y*IMAGE_WIDTH+x] = (uint8_t)d;
+//                    }
+//                    if (x+1 < x1) {
+//                        sad -= vertical_sum[x-HALF_BLOCK];
+//                        sad += vertical_sum[x+HALF_BLOCK+1];
+//                    }
+//                }
+//            }
+//        }
+//    }
+//}
+//
+///* ============================================================
+// * Main
+// * ============================================================ */
+//
+//int main(void)
+//{
+//    printf("\n");
+//    printf("========================================\n");
+//    printf(" Nios V Software SAD Stereo Baseline\n");
+//    printf("========================================\n");
+//
+//    printf("Image          : %d x %d\n",
+//           IMAGE_WIDTH,
+//           IMAGE_HEIGHT);
+//
+//    printf("Block size     : %d x %d\n",
+//           BLOCK_SIZE,
+//           BLOCK_SIZE);
+//
+//    printf("Max disparity  : %d\n",
+//           MAX_DISPARITY);
+//
+//    printf("Image size     : %d bytes\n",
+//           IMAGE_SIZE);
+//
+//    printf("\n");
+//
+//
+//    /* --------------------------------------------------------
+//     * 1. Verify SRAM
+//     * -------------------------------------------------------- */
+//
+//    sram_test();
+//
+//
+//    /* --------------------------------------------------------
+//     * 2. Copy images from program memory to external SRAM
+//     *
+//     * These copies are NOT part of the SAD computation timing.
+//     * -------------------------------------------------------- */
+//
+//    printf("\nCopying left image to SRAM...\n");
+//
+//    memcpy((void *)left_sram,
+//           left_image,
+//           IMAGE_SIZE);
+//
+//    printf("Copying right image to SRAM...\n");
+//
+//    memcpy((void *)right_sram,
+//           right_image,
+//           IMAGE_SIZE);
+//
+//    printf("Clearing disparity map...\n");
+//
+//    memset((void *)disparity_sram,
+//           0,
+//           IMAGE_SIZE);
+//
+//
+//    /* --------------------------------------------------------
+//     * 3. Verify that the image data reached SRAM
+//     * -------------------------------------------------------- */
+//
+//    printf("\nImage SRAM verification\n");
+//
+//    printf("Left  [0]      = %u\n",
+//           left_sram[0]);
+//
+//    printf("Left  [1000]   = %u\n",
+//           left_sram[1000]);
+//
+//    printf("Right [0]      = %u\n",
+//           right_sram[0]);
+//
+//    printf("Right [1000]   = %u\n",
+//           right_sram[1000]);
+//
+//
+//    /* --------------------------------------------------------
+//     * 4. Measure SAD computation time
+//     * -------------------------------------------------------- */
+//
+//    printf("\nStarting SAD computation...\n");
+//
+//    alt_u64 start_ticks;
+//    alt_u64 end_ticks;
+//    alt_u64 elapsed_ticks;
+//
+//    uint32_t timer_freq;
+//    uint64_t elapsed_us;
+//
+//    /* Initialize timestamp timer */
+//    printf("Timestamp initializing!\n");
+//    fflush(stdout);
+//    if (alt_timestamp_start() < 0)
+//    {
+//        printf("ERROR: Timestamp timer unavailable.\n");
+//        return -1;
+//    }
+//    printf("Timestamp initialized!\n");
+//
+//    /* Get timestamp timer frequency */
+//
+//    timer_freq = alt_timestamp_freq();
+//
+//    if (timer_freq == 0)
+//    {
+//        printf("ERROR: Invalid timestamp frequency.\n");
+//        return -1;
+//    }
+//    printf("Timestamp timer frequency obtained!\n");
+//
+//
+//    /* ========== START TIMING ========== */
+//    printf("Timing started!\n");
+//    fflush(stdout);
+//    start_ticks = alt_timestamp();
+//
+//    compute_sad_disparity();
+//
+//    end_ticks = alt_timestamp();
+//
+//    /* =========== END TIMING =========== */
+//
+//
+//    /* Calculate elapsed time */
+//    elapsed_ticks = end_ticks - start_ticks;
+//
+//    elapsed_us = (elapsed_ticks * 1000000ULL)
+//                 / timer_freq;
+//
+//
+//    /* Print results outside the timed region */
+//
+//    printf("\nSAD computation complete.\n");
+//
+//    printf("\n========================================\n");
+//    printf(" SAD Performance Results\n");
+//    printf("========================================\n");
+//
+//    printf("Timer frequency : %lu Hz\n",
+//           (unsigned long)timer_freq);
+//
+//    printf("Elapsed ticks   : %llu\n",
+//           (unsigned long long)elapsed_ticks);
+//
+//    printf("Execution time  : %llu us\n",
+//           (unsigned long long)elapsed_us);
+//
+//    printf("Execution time  : %llu.%03llu ms\n",
+//           (unsigned long long)(elapsed_us / 1000),
+//           (unsigned long long)(elapsed_us % 1000));
+//
+//    printf("Execution time  : %llu.%06llu s\n",
+//           (unsigned long long)(elapsed_us / 1000000),
+//           (unsigned long long)(elapsed_us % 1000000));
+//
+//    printf("========================================\n");
+//
+//
+//    /* --------------------------------------------------------
+//     * 5. Basic disparity verification
+//     * -------------------------------------------------------- */
+//
+//    printf("\nDisparity samples:\n");
+//
+//    printf("D[42,2]       = %u\n",
+//           disparity_sram[
+//               2 * IMAGE_WIDTH + 42
+//           ]);
+//
+//    printf("D[100,100]    = %u\n",
+//           disparity_sram[
+//               100 * IMAGE_WIDTH + 100
+//           ]);
+//
+//    printf("D[200,150]    = %u\n",
+//           disparity_sram[
+//               150 * IMAGE_WIDTH + 200
+//           ]);
+//
+//    printf("D[381,285]    = %u\n",
+//           disparity_sram[
+//               285 * IMAGE_WIDTH + 381
+//           ]);
+//
+//
+//    printf("\n========================================\n");
+//    printf(" Program finished\n");
+//    printf("========================================\n");
+//
+//    while (1)
+//    {
+//        /* Keep program alive */
+//    }
+//
+//    return 0;
+//}
+
+//-------------------------V4-------------------------------------------
+
+#include <stdio.h>
+#include <stdint.h>
+#include <string.h>
+
+#include "sys/alt_timestamp.h"
+#include "alt_types.h"
+
+#include "system.h"
+#include "io.h"
+
+#include "left_image.h"
+#include "right_image.h"
+
+/* ============================================================
+ * Image / SAD parameters
+ * ============================================================ */
+
+#define IMAGE_WIDTH       384
+#define IMAGE_HEIGHT      288
+#define IMAGE_SIZE        (IMAGE_WIDTH * IMAGE_HEIGHT)
+
+#define BLOCK_SIZE        5
+#define HALF_BLOCK        (BLOCK_SIZE / 2)
+
+#define MAX_DISPARITY     40
+
+
+
+
+/* ============================================================
+ * External SRAM layout
+ *
+ * SRAM:
+ *   0x00000000 - 0x001FFFFF  = 2 MiB
+ *
+ * Left image:
+ *   0x00000000 - 0x0001AFFF
+ *
+ * Right image:
+ *   0x0001B000 - 0x00035FFF
+ *
+ * Disparity:
+ *   0x00036000 - 0x00050FFF
+ * ============================================================ */
+
+#define SRAM_BASE         0x00000000UL
+
+#define LEFT_IMAGE_ADDR   (SRAM_BASE)
+#define RIGHT_IMAGE_ADDR  (SRAM_BASE + IMAGE_SIZE)
+#define DISP_MAP_ADDR     (SRAM_BASE + (2 * IMAGE_SIZE))
+
+
+/* ============================================================
+ * SRAM pointers
+ * ============================================================ */
+
+volatile uint8_t *left_sram =
+    (volatile uint8_t *)LEFT_IMAGE_ADDR;
+
+volatile uint8_t *right_sram =
+    (volatile uint8_t *)RIGHT_IMAGE_ADDR;
+
+volatile uint8_t *disparity_sram =
+    (volatile uint8_t *)DISP_MAP_ADDR;
+
+
+/* ============================================================
+ * Simple SRAM test
+ *
+ * This is the test you already confirmed works:
+ *
+ * Read: 55 AA 12 34
+ * ============================================================ */
+
+static void sram_test(void)
+{
+    volatile uint8_t *sram =
+        (volatile uint8_t *)SRAM_BASE;
+
+    printf("\nSRAM test start\n");
+
+    sram[0] = 0x55;
+    sram[1] = 0xAA;
+    sram[2] = 0x12;
+    sram[3] = 0x34;
+
+    printf("Read: %02X %02X %02X %02X\n",
+           sram[0],
+           sram[1],
+           sram[2],
+           sram[3]);
+}
+
+
+/* Optimized software SAD */
+static inline unsigned abs_diff(uint8_t a, uint8_t b)
+{
+    int t = (int)a - (int)b;
+    return (unsigned)(t < 0 ? -t : t);
+}
+
+/* Vertical strips; compact scratch buffers, fused rolling sums.
+ * Default scratch: 284*6*3 + 7*(6+4) = 5182 bytes.
+ */
+#ifndef TILE_COLS
+#define TILE_COLS 6
+#endif
+#define VALID_HEIGHT (IMAGE_HEIGHT - 2 * HALF_BLOCK)
+#define BUFFER_WIDTH (TILE_COLS + BLOCK_SIZE - 1)
+static uint16_t best_cost[VALID_HEIGHT][TILE_COLS];
+static uint8_t best_disp[VALID_HEIGHT][TILE_COLS];
+static uint8_t diff_rows[BLOCK_SIZE][BUFFER_WIDTH];
+static uint16_t vertical_sum[BUFFER_WIDTH];
+
+static void compute_sad_disparity(void)
+{
+    const int x_end = IMAGE_WIDTH - HALF_BLOCK;
+    for (int x0 = HALF_BLOCK + MAX_DISPARITY;
+         x0 < x_end; x0 += TILE_COLS) {
+        int width = x_end - x0;
+        if (width > TILE_COLS) width = TILE_COLS;
+        const int span = width + BLOCK_SIZE - 1;
+        const int c0 = x0 - HALF_BLOCK;
+
+        for (int d = 0; d < MAX_DISPARITY; ++d) {
+            memset(vertical_sum, 0, sizeof vertical_sum);
+            int slot = 0;
+            for (int r = 0; r < IMAGE_HEIGHT; ++r) {
+                uint8_t *old = diff_rows[slot];
+                const volatile uint8_t *lp = left_sram + r*IMAGE_WIDTH + c0;
+                const volatile uint8_t *rp = right_sram + r*IMAGE_WIDTH + c0-d;
+                const int full = r >= BLOCK_SIZE;
+                if (r < BLOCK_SIZE-1) {
+                    /* Warm-up: overwrite stale ring entries. */
+                    for (int c = 0; c < span; ++c) {
+                        unsigned a = abs_diff(lp[c], rp[c]);
+                        old[c] = (uint8_t)a;
+                        vertical_sum[c] += a;
+                    }
+                } else {
+                    uint16_t *cost = best_cost[r-(BLOCK_SIZE-1)];
+                    uint8_t *disp = best_disp[r-(BLOCK_SIZE-1)];
+                    unsigned sad = 0;
+                    /* Fused vertical update and horizontal rolling sum. */
+                    for (int c = 0; c < span; ++c) {
+                        unsigned a = abs_diff(lp[c], rp[c]);
+                        unsigned prev = full ? old[c] : 0;
+                        unsigned v = vertical_sum[c] - prev + a;
+                        old[c] = (uint8_t)a;
+                        vertical_sum[c] = (uint16_t)v;
+                        sad += v;
+                        if (c >= BLOCK_SIZE) sad -= vertical_sum[c-BLOCK_SIZE];
+                        if (c >= BLOCK_SIZE-1) {
+                            int x = c-(BLOCK_SIZE-1);
+                            if (d == 0 || sad < cost[x]) {
+                                cost[x] = (uint16_t)sad;
+                                disp[x] = (uint8_t)d;
+                            }
+                        }
+                    }
+                }
+                if (++slot == BLOCK_SIZE) slot = 0;
+            }
+        }
+        /* Write each valid output pixel exactly once. */
+        for (int y = 0; y < VALID_HEIGHT; ++y) {
+            volatile uint8_t *out = disparity_sram + (y+HALF_BLOCK)*IMAGE_WIDTH+x0;
+            for (int x = 0; x < width; ++x) out[x] = best_disp[y][x];
+        }
+    }
+}
+
+/* ============================================================
+ * Main
+ * ============================================================ */
+
+int main(void)
+{
+    printf("\n");
+    printf("========================================\n");
+    printf(" Nios V Software SAD SW-V4\n");
+    printf("========================================\n");
+
+    printf("Image          : %d x %d\n",
+           IMAGE_WIDTH,
+           IMAGE_HEIGHT);
+
+    printf("Block size     : %d x %d\n",
+           BLOCK_SIZE,
+           BLOCK_SIZE);
+
+    printf("Max disparity  : %d\n",
+           MAX_DISPARITY);
+
+    printf("Image size     : %d bytes\n",
+           IMAGE_SIZE);
+
+    printf("\n");
+
+
+    /* --------------------------------------------------------
+     * 1. Verify SRAM
+     * -------------------------------------------------------- */
+
+    sram_test();
+
+
+    /* --------------------------------------------------------
+     * 2. Copy images from program memory to external SRAM
+     *
+     * These copies are NOT part of the SAD computation timing.
+     * -------------------------------------------------------- */
+
+    printf("\nCopying left image to SRAM...\n");
+
+    memcpy((void *)left_sram,
+           left_image,
+           IMAGE_SIZE);
+
+    printf("Copying right image to SRAM...\n");
+
+    memcpy((void *)right_sram,
+           right_image,
+           IMAGE_SIZE);
+
+    printf("Clearing disparity map...\n");
+
+    memset((void *)disparity_sram,
+           0,
+           IMAGE_SIZE);
+
+
+    /* --------------------------------------------------------
+     * 3. Verify that the image data reached SRAM
+     * -------------------------------------------------------- */
+
+    printf("\nImage SRAM verification\n");
+
+    printf("Left  [0]      = %u\n",
+           left_sram[0]);
+
+    printf("Left  [1000]   = %u\n",
+           left_sram[1000]);
+
+    printf("Right [0]      = %u\n",
+           right_sram[0]);
+
+    printf("Right [1000]   = %u\n",
+           right_sram[1000]);
+
+
+    /* --------------------------------------------------------
+     * 4. Measure SAD computation time
+     * -------------------------------------------------------- */
+
+    printf("\nStarting SAD computation...\n");
+
+    alt_u64 start_ticks;
+    alt_u64 end_ticks;
+    alt_u64 elapsed_ticks;
+
+    uint32_t timer_freq;
+    uint64_t elapsed_us;
+
+    /* Initialize timestamp timer */
+    printf("Timestamp initializing!\n");
+    fflush(stdout);
+    if (alt_timestamp_start() < 0)
+    {
+        printf("ERROR: Timestamp timer unavailable.\n");
+        return -1;
+    }
+    printf("Timestamp initialized!\n");
+
+    /* Get timestamp timer frequency */
+
+    timer_freq = alt_timestamp_freq();
+
+    if (timer_freq == 0)
+    {
+        printf("ERROR: Invalid timestamp frequency.\n");
+        return -1;
+    }
+    printf("Timestamp timer frequency obtained!\n");
+
+
+    /* ========== START TIMING ========== */
+    printf("Timing started!\n");
+    fflush(stdout);
+    start_ticks = alt_timestamp();
+
+    compute_sad_disparity();
+
+    end_ticks = alt_timestamp();
+
+    /* =========== END TIMING =========== */
+
+
+    /* Calculate elapsed time */
+    elapsed_ticks = end_ticks - start_ticks;
+
+    elapsed_us = (elapsed_ticks * 1000000ULL)
+                 / timer_freq;
+
+
+    /* Print results outside the timed region */
+
+    printf("\nSAD computation complete.\n");
+
+    printf("\n========================================\n");
+    printf(" SAD Performance Results\n");
+    printf("========================================\n");
+
+    printf("Timer frequency : %lu Hz\n",
+           (unsigned long)timer_freq);
+
+    printf("Elapsed ticks   : %llu\n",
+           (unsigned long long)elapsed_ticks);
+
+    printf("Execution time  : %llu us\n",
+           (unsigned long long)elapsed_us);
+
+    printf("Execution time  : %llu.%03llu ms\n",
+           (unsigned long long)(elapsed_us / 1000),
+           (unsigned long long)(elapsed_us % 1000));
+
+    printf("Execution time  : %llu.%06llu s\n",
+           (unsigned long long)(elapsed_us / 1000000),
+           (unsigned long long)(elapsed_us % 1000000));
+
+    printf("========================================\n");
+
+
+    /* --------------------------------------------------------
+     * 5. Basic disparity verification
+     * -------------------------------------------------------- */
+
+    printf("\nDisparity samples:\n");
+
+    printf("D[42,2]       = %u\n",
+           disparity_sram[
+               2 * IMAGE_WIDTH + 42
+           ]);
+
+    printf("D[100,100]    = %u\n",
+           disparity_sram[
+               100 * IMAGE_WIDTH + 100
+           ]);
+
+    printf("D[200,150]    = %u\n",
+           disparity_sram[
+               150 * IMAGE_WIDTH + 200
+           ]);
+
+    printf("D[381,285]    = %u\n",
+           disparity_sram[
+               285 * IMAGE_WIDTH + 381
+           ]);
+
+
+    printf("\n========================================\n");
+    printf(" Program finished\n");
+    printf("========================================\n");
+
+    while (1)
+    {
+        /* Keep program alive */
+    }
+
+    return 0;
+}
+
+

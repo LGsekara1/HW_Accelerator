@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\USER\\Documents\\GitHub\\HW_Accelerator\\MatMul\\software\\app\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{72AEB270-EFDA-A0D2-DE45-5A141FB7EE9B}|MatMul.csproj|c:\\users\\user\\documents\\github\\hw_accelerator\\matmul\\software\\app\\main_software.c||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{72AEB270-EFDA-A0D2-DE45-5A141FB7EE9B}|MatMul.csproj|solutionrelative:main_software.c||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 220,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "main_software.c",
+              "DocumentMoniker": "C:\\Users\\USER\\Documents\\GitHub\\HW_Accelerator\\MatMul\\software\\app\\main_software.c",
+              "RelativeDocumentMoniker": "main_software.c",
+              "ToolTip": "C:\\Users\\USER\\Documents\\GitHub\\HW_Accelerator\\MatMul\\software\\app\\main_software.c",
+              "RelativeToolTip": "main_software.c",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
+              "WhenOpened": "2026-09-01T16:23:54.954Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

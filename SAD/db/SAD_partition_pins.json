@@ -1,0 +1,193 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "sram_0_external_interface_ADDR[0]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[1]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[2]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[3]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[4]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[5]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[6]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[7]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[8]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[9]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[10]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[11]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[12]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[13]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[14]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[15]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[16]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[17]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[18]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_ADDR[19]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_LB_N",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_UB_N",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_CE_N",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_OE_N",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_WE_N",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[0]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[1]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[2]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[3]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[4]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[5]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[6]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[7]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[8]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[9]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[10]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[11]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[12]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[13]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[14]",
+					"strict" : false
+				},
+				{
+					"name" : "sram_0_external_interface_DQ[15]",
+					"strict" : false
+				},
+				{
+					"name" : "clk_clk",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tms",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tck",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tdi",
+					"strict" : false
+				},
+				{
+					"name" : "altera_reserved_tdo",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences>
+ <debug showDebugMenu="0" />
+ <systemtable filter="All Interfaces">
+  <columns>
+   <connections preferredWidth="111" />
+   <irq preferredWidth="34" />
+  </columns>
+ </systemtable>
+ <library
+   expandedCategories="Library/Qsys Interconnect/Interrupt,Library/Basic Functions/On Chip Memory,Library/Memory Interfaces and Controllers,Library/Processors and Peripherals/Hard Processor Systems,Library/Memory Interfaces and Controllers/Memory Interfaces with UniPHY,Library/Interface Protocols/Transceiver PLL,Library/DSP,Library/Interface Protocols/PCI Express,Library/Qsys Interconnect/Memory-Mapped,Library/Basic Functions/Bridges and Adaptors,Library/Basic Functions/Bridges and Adaptors/Memory Mapped,Library/Basic Functions/DMA/mSGDMA Sub-core,Library/Interface Protocols/Ethernet,Library/University Program/Generic IO,Library/Interface Protocols/SerialLite,Library,Library/Low Power,Library/Interface Protocols/PCI Express/QSYS Example Designs,Library/Basic Functions/Simulation; Debug and Verification/Verification,Library/Processors and Peripherals/Hard Processor Components,Library/Basic Functions/Simulation; Debug and Verification/Debug and Performance,Library/Basic Functions/Configuration and Programming,Library/DSP/Error Detection and Correction,Library/University Program/Audio &amp; Video,Library/Interface Protocols/PCI Express/Example Design Components,Library/Interface Protocols/Serial,Library/Basic Functions,Library/Basic Functions/DMA,Library/Interface Protocols,Library/Processors and Peripherals/Embedded Processors,Library/Qsys Interconnect,Library/Interface Protocols/Audio &amp; Video,Library/Basic Functions/Bridges and Adaptors/Streaming,Library/University Program/Audio &amp; Video/Video,Library/DSP/Video and Image Processing,Library/University Program/Memory,Library/DSP/Filters,Library/Processors and Peripherals/Co-Processors/Nios II Custom Instructions,Library/Processors and Peripherals/Co-Processors,Library/Memory Interfaces and Controllers/Memory Interfaces with AltMemPHY,Library/Processors and Peripherals/Inter-Process Communication,Library/Processors and Peripherals/Peripherals,Library/Basic Functions/Simulation; Debug and Verification/Simulation,Library/Interface Protocols/Ethernet/Reference Design Components,Library/University Program/Clock,Library/University Program,Library/Processors and Peripherals,Library/Basic Functions/Simulation; Debug and Verification,Library/Qsys Interconnect/Memory-Mapped Alpha,Project,Library/Interface Protocols/Ethernet/10G to 1G Multi-rate Ethernet" />
+ <window width="976" height="1208" x="952" y="0" />
+</preferences>

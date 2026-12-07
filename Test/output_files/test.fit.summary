@@ -1,0 +1,16 @@
+Fitter Status : Successful - Tue Sep 15 14:03:38 2026
+Quartus Prime Version : 22.1std.0 Build 915 10/25/2022 SC Lite Edition
+Revision Name : test
+Top-level Entity Name : test
+Family : Cyclone IV E
+Device : EP4CE115F23C7
+Timing Models : Final
+Total logic elements : 6,604 / 114,480 ( 6 % )
+    Total combinational functions : 5,831 / 114,480 ( 5 % )
+    Dedicated logic registers : 3,425 / 114,480 ( 3 % )
+Total registers : 3425
+Total pins : 1 / 281 ( < 1 % )
+Total virtual pins : 0
+Total memory bits : 1,053,504 / 3,981,312 ( 26 % )
+Embedded Multiplier 9-bit elements : 0 / 532 ( 0 % )
+Total PLLs : 0 / 4 ( 0 % )

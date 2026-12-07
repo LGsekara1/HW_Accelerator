@@ -1,0 +1,590 @@
+
+#include <stdio.h>
+#include <stdint.h>
+#include <string.h>
+
+#include "system.h"
+#include "io.h"
+
+#include "sys/alt_timestamp.h"
+#include "alt_types.h"
+
+#include "stereo_sad.h"
+
+/* ============================================================
+ * Accelerator configuration
+ * ============================================================ */
+
+#define SAD_BASE          STEREO_SAD_ACCEL_0_BASE
+
+#define IMAGE_WIDTH       384
+#define IMAGE_HEIGHT      288
+#define IMAGE_SIZE        (IMAGE_WIDTH * IMAGE_HEIGHT)
+
+#define BLOCK_SIZE        5
+#define HALF_BLOCK        (BLOCK_SIZE / 2)
+#define MAX_DISPARITY     40
+
+/* ============================================================
+ * External SRAM allocation
+ * ============================================================ */
+
+#define SRAM_BASE         0x00000000UL
+
+#define LEFT_IMAGE_ADDR   (SRAM_BASE)
+#define RIGHT_IMAGE_ADDR  (SRAM_BASE + IMAGE_SIZE)
+
+#define SW_RESULT_ADDR    (SRAM_BASE + 2 * IMAGE_SIZE)
+#define HW_RESULT_ADDR    (SRAM_BASE + 3 * IMAGE_SIZE)
+
+#define HW_RESULT_SIZE    (IMAGE_SIZE * sizeof(uint32_t))
+
+/* ============================================================
+ * Hardware result format
+ * ============================================================ */
+
+#define HW_VALID_MASK       0x80000000UL
+#define HW_SAD_MASK         0x00001FFFUL
+#define HW_DISPARITY_SHIFT  13
+#define HW_DISPARITY_MASK   0x3FUL
+
+#define RESULT_SENTINEL     0xDEADBEEFUL
+
+#define POLL_BUDGET         100000UL
+#define TIMEOUT_SECONDS     30UL
+
+/* ============================================================
+ * SRAM access helpers
+ *
+ * Use HAL direct I/O operations for uncached accesses.
+ * ============================================================ */
+
+static inline void sram_write8(uint32_t addr, uint8_t value)
+{
+    IOWR_8DIRECT(SRAM_BASE, addr - SRAM_BASE, value);
+}
+
+static inline uint8_t sram_read8(uint32_t addr)
+{
+    return IORD_8DIRECT(SRAM_BASE, addr - SRAM_BASE);
+}
+
+static inline void sram_write32(
+    uint32_t addr,
+    uint32_t value
+)
+{
+    uint32_t offset = addr - SRAM_BASE;
+
+    IOWR_16DIRECT(
+        SRAM_BASE,
+        offset,
+        (uint16_t)(value & 0xFFFFU)
+    );
+
+    IOWR_16DIRECT(
+        SRAM_BASE,
+        offset + 2,
+        (uint16_t)(value >> 16)
+    );
+}
+
+static inline uint32_t sram_read32(uint32_t addr)
+{
+    uint32_t offset = addr - SRAM_BASE;
+
+    uint16_t low = IORD_16DIRECT(
+        SRAM_BASE, offset
+    );
+
+    uint16_t high = IORD_16DIRECT(
+        SRAM_BASE, offset + 2
+    );
+
+    return ((uint32_t)high << 16) |
+            (uint32_t)low;
+}
+
+/* ============================================================
+ * Deterministic pseudo-random pixel generator
+ * ============================================================ */
+
+static uint8_t generate_pixel(unsigned x, unsigned y)
+{
+    uint32_t v = y * IMAGE_WIDTH + x;
+
+    v ^= v >> 16;
+    v *= 0x7FEB352DUL;
+    v ^= v >> 15;
+    v *= 0x846CA68BUL;
+    v ^= v >> 16;
+
+    return (uint8_t)v;
+}
+
+/* ============================================================
+ * Generate stereo images with known disparity
+ *
+ * Right(x,y) = Left(x+d,y)
+ *
+ * Therefore:
+ * Right(x-d,y) = Left(x,y)
+ * ============================================================ */
+
+static void generate_stereo_pair(unsigned disparity)
+{
+    for (unsigned y = 0; y < IMAGE_HEIGHT; y++)
+    {
+        for (unsigned x = 0; x < IMAGE_WIDTH; x++)
+        {
+            uint32_t index = y * IMAGE_WIDTH + x;
+
+            uint8_t left = generate_pixel(x, y);
+
+            uint8_t right = 0;
+
+            if (x + disparity < IMAGE_WIDTH)
+            {
+                right = generate_pixel(x + disparity, y);
+            }
+
+            sram_write8(LEFT_IMAGE_ADDR + index, left);
+            sram_write8(RIGHT_IMAGE_ADDR + index, right);
+        }
+    }
+
+    sad_fence();
+}
+
+/* ============================================================
+ * Verify image data in SRAM
+ * ============================================================ */
+
+static int verify_input_images(unsigned disparity)
+{
+    unsigned errors = 0;
+
+    for (unsigned y = 0; y < IMAGE_HEIGHT; y++)
+    {
+        for (unsigned x = 0; x < IMAGE_WIDTH; x++)
+        {
+            uint32_t index = y * IMAGE_WIDTH + x;
+
+            uint8_t expected_left = generate_pixel(x, y);
+
+            uint8_t expected_right = 0;
+
+            if (x + disparity < IMAGE_WIDTH)
+            {
+                expected_right =
+                    generate_pixel(x + disparity, y);
+            }
+
+            if (sram_read8(LEFT_IMAGE_ADDR + index)
+                    != expected_left)
+            {
+                errors++;
+            }
+
+            if (sram_read8(RIGHT_IMAGE_ADDR + index)
+                    != expected_right)
+            {
+                errors++;
+            }
+        }
+    }
+
+    printf("Input SRAM errors: %u\n", errors);
+
+    return errors == 0 ? 0 : -1;
+}
+
+/* ============================================================
+ * Initialize hardware output buffer
+ * ============================================================ */
+
+static void initialize_output_buffer(void)
+{
+    for (unsigned i = 0; i < IMAGE_SIZE; i++)
+    {
+        sram_write32(
+            HW_RESULT_ADDR + i * sizeof(uint32_t),
+            RESULT_SENTINEL
+        );
+    }
+
+    sad_fence();
+}
+
+/* ============================================================
+ * Hardware result decoding
+ * ============================================================ */
+
+static inline unsigned get_disparity(uint32_t word)
+{
+    return (word >> HW_DISPARITY_SHIFT)
+           & HW_DISPARITY_MASK;
+}
+
+static inline unsigned get_sad_cost(uint32_t word)
+{
+    return word & HW_SAD_MASK;
+}
+
+static inline int is_valid(uint32_t word)
+{
+    return (word & HW_VALID_MASK) != 0;
+}
+
+/* ============================================================
+ * Run accelerator with timestamp-based timeout
+ * ============================================================ */
+
+static int run_accelerator(
+    uint32_t timer_freq,
+    uint64_t *elapsed_ticks
+)
+{
+    enum sad_result rc;
+
+    uint64_t start;
+    uint64_t end;
+
+    uint64_t timeout_ticks =
+        (uint64_t)timer_freq * TIMEOUT_SECONDS;
+
+    start = alt_timestamp();
+
+    rc = sad_start(
+        SAD_BASE,
+        LEFT_IMAGE_ADDR,
+        RIGHT_IMAGE_ADDR,
+        HW_RESULT_ADDR
+    );
+
+    if (rc != SAD_OK)
+    {
+        printf("sad_start failed: %d\n", rc);
+        return -1;
+    }
+
+    do
+    {
+        rc = sad_wait(SAD_BASE, POLL_BUDGET);
+
+        if (rc == SAD_TIMEOUT)
+        {
+            uint64_t now = alt_timestamp();
+
+            if ((now - start) >= timeout_ticks)
+            {
+                printf("ERROR: Accelerator timeout\n");
+
+                printf("Status: 0x%08lX\n",
+                    (unsigned long)IORD_32DIRECT(
+                        SAD_BASE,
+                        SAD_CONTROL_STATUS
+                    )
+                );
+
+                return -1;
+            }
+        }
+
+    } while (rc == SAD_TIMEOUT);
+
+    end = alt_timestamp();
+
+    if (rc != SAD_OK)
+    {
+        printf("sad_wait failed: %d\n", rc);
+        return -1;
+    }
+
+    *elapsed_ticks = end - start;
+
+    return 0;
+}
+
+/* ============================================================
+ * Verify complete hardware disparity map
+ *
+ * Compare the same valid region as software V4.
+ * Hardware coordinates refer to bottom-right of window.
+ * ============================================================ */
+
+static int verify_results(unsigned expected_disparity)
+{
+    unsigned total = 0;
+    unsigned unchanged = 0;
+    unsigned invalid = 0;
+    unsigned disparity_errors = 0;
+    unsigned sad_errors = 0;
+
+    for (unsigned y = HALF_BLOCK;
+         y < IMAGE_HEIGHT - HALF_BLOCK;
+         y++)
+    {
+        for (unsigned x = HALF_BLOCK + MAX_DISPARITY;
+             x < IMAGE_WIDTH - HALF_BLOCK;
+             x++)
+        {
+            unsigned hw_x = x + HALF_BLOCK;
+            unsigned hw_y = y + HALF_BLOCK;
+
+            uint32_t index =
+                hw_y * IMAGE_WIDTH + hw_x;
+
+            uint32_t word = sram_read32(
+                HW_RESULT_ADDR +
+                index * sizeof(uint32_t)
+            );
+
+            total++;
+
+            if (word == RESULT_SENTINEL)
+            {
+                unchanged++;
+                continue;
+            }
+
+            if (!is_valid(word))
+            {
+                invalid++;
+                continue;
+            }
+
+            unsigned disparity = get_disparity(word);
+            unsigned sad = get_sad_cost(word);
+
+            if (disparity != expected_disparity)
+            {
+                if (disparity_errors < 5)
+                {
+                    printf(
+                        "Mismatch (%u,%u): "
+                        "Expected=%u Actual=%u "
+                        "Raw=0x%08lX\n",
+                        x, y,
+                        expected_disparity,
+                        disparity,
+                        (unsigned long)word
+                    );
+                }
+
+                disparity_errors++;
+            }
+
+            if (sad != 0)
+            {
+                sad_errors++;
+            }
+        }
+    }
+
+    printf("\nVerification results\n");
+
+    printf("Compared pixels  : %u\n", total);
+    printf("Unchanged words  : %u\n", unchanged);
+    printf("Invalid results  : %u\n", invalid);
+    printf("Disparity errors : %u\n", disparity_errors);
+    printf("SAD cost errors  : %u\n", sad_errors);
+
+    if (unchanged == 0 &&
+        invalid == 0 &&
+        disparity_errors == 0 &&
+        sad_errors == 0)
+    {
+        printf("VERIFICATION PASS\n");
+        return 0;
+    }
+
+    printf("VERIFICATION FAIL\n");
+
+    return -1;
+}
+
+/* ============================================================
+ * Print selected raw output words
+ * ============================================================ */
+
+static void print_sample(unsigned x, unsigned y)
+{
+    unsigned index =
+        (y + HALF_BLOCK) * IMAGE_WIDTH +
+        (x + HALF_BLOCK);
+
+    uint32_t word = sram_read32(
+        HW_RESULT_ADDR + index * sizeof(uint32_t)
+    );
+
+    printf(
+        "D[%u,%u]: Raw=0x%08lX "
+        "Valid=%d Disparity=%u SAD=%u\n",
+        x, y,
+        (unsigned long)word,
+        is_valid(word),
+        get_disparity(word),
+        get_sad_cost(word)
+    );
+}
+
+/* ============================================================
+ * Execute one complete synthetic test
+ * ============================================================ */
+
+static int execute_test(
+    unsigned disparity,
+    uint32_t timer_freq
+)
+{
+    uint64_t elapsed_ticks;
+    uint64_t elapsed_us;
+
+    printf("\n====================================\n");
+    printf(" Synthetic disparity test: %u\n", disparity);
+    printf("====================================\n");
+
+    printf("Generating stereo images...\n");
+    fflush(stdout);
+
+    generate_stereo_pair(disparity);
+
+    printf("Verifying input SRAM...\n");
+
+    if (verify_input_images(disparity) != 0)
+    {
+        printf("ERROR: Input SRAM verification failed\n");
+        return -1;
+    }
+
+    printf("Initializing output buffer...\n");
+
+    initialize_output_buffer();
+
+    printf("Starting hardware SAD...\n");
+    fflush(stdout);
+
+    if (run_accelerator(
+            timer_freq,
+            &elapsed_ticks
+        ) != 0)
+    {
+        return -1;
+    }
+
+    elapsed_us =
+        (elapsed_ticks * 1000000ULL) / timer_freq;
+
+    printf("Hardware SAD complete\n");
+
+    printf("Final status : 0x%08lX\n",
+        (unsigned long)IORD_32DIRECT(
+            SAD_BASE,
+            SAD_CONTROL_STATUS
+        )
+    );
+
+    printf("Elapsed ticks: %llu\n",
+        (unsigned long long)elapsed_ticks);
+
+    printf("Execution time: %llu us\n",
+        (unsigned long long)elapsed_us);
+
+    printf("\nSample results:\n");
+
+    print_sample(42, 2);
+    print_sample(100, 100);
+    print_sample(200, 150);
+    print_sample(381, 285);
+
+    return verify_results(disparity);
+}
+
+/* ============================================================
+ * Main
+ * ============================================================ */
+
+int main(void)
+{
+    printf("\n====================================\n");
+    printf(" Nios V Hardware SAD Verification\n");
+    printf("====================================\n");
+
+    printf("SAD base : 0x%08lX\n",
+        (unsigned long)SAD_BASE);
+
+    printf("Image    : %d x %d\n",
+        IMAGE_WIDTH, IMAGE_HEIGHT);
+
+    printf("Window   : %d x %d\n",
+        BLOCK_SIZE, BLOCK_SIZE);
+
+    printf("Lanes    : %d\n", MAX_DISPARITY);
+
+    uint32_t id = IORD_32DIRECT(SAD_BASE, SAD_ID);
+
+    printf("Device ID: 0x%08lX\n",
+        (unsigned long)id);
+
+    if (id != 0x53414431UL)
+    {
+        printf("ERROR: Incorrect accelerator ID\n");
+        return -1;
+    }
+
+    if (alt_timestamp_start() < 0)
+    {
+        printf("ERROR: Timestamp unavailable\n");
+        return -1;
+    }
+
+    uint32_t timer_freq = alt_timestamp_freq();
+
+    if (timer_freq == 0)
+    {
+        printf("ERROR: Invalid timer frequency\n");
+        return -1;
+    }
+
+    printf("Timer frequency: %lu Hz\n",
+        (unsigned long)timer_freq);
+
+    const unsigned test_disparities[] = {
+        0,
+        8,
+        39
+    };
+
+    for (unsigned i = 0;
+         i < sizeof(test_disparities) /
+             sizeof(test_disparities[0]);
+         i++)
+    {
+        if (execute_test(
+                test_disparities[i],
+                timer_freq
+            ) != 0)
+        {
+            printf("\nTEST FAILED - STOPPING\n");
+            fflush(stdout);
+
+            /*
+             * Do not reuse buffers after a timeout.
+             * Accelerator may still own them.
+             */
+
+            while (1);
+        }
+    }
+
+    printf("\n====================================\n");
+    printf(" ALL HARDWARE SAD TESTS PASSED\n");
+    printf("====================================\n");
+
+    fflush(stdout);
+
+    while (1);
+
+    return 0;
+}

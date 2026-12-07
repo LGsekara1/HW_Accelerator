@@ -1,0 +1,35 @@
+
+State Machine - |SAD|stereo_sad_accel:stereo_sad_accel_0|state
+Name state.NEXT_ROW state.ROW_CLEAR state.WRITE_RESULT state.WAIT_WINNER state.SCAN state.RIGHT_RESP state.RIGHT_REQ state.LEFT_RESP state.LEFT_REQ state.FRAME_CLEAR state.IDLE 
+state.IDLE 0 0 0 0 0 0 0 0 0 0 0 
+state.FRAME_CLEAR 0 0 0 0 0 0 0 0 0 1 1 
+state.LEFT_REQ 0 0 0 0 0 0 0 0 1 0 1 
+state.LEFT_RESP 0 0 0 0 0 0 0 1 0 0 1 
+state.RIGHT_REQ 0 0 0 0 0 0 1 0 0 0 1 
+state.RIGHT_RESP 0 0 0 0 0 1 0 0 0 0 1 
+state.SCAN 0 0 0 0 1 0 0 0 0 0 1 
+state.WAIT_WINNER 0 0 0 1 0 0 0 0 0 0 1 
+state.WRITE_RESULT 0 0 1 0 0 0 0 0 0 0 1 
+state.ROW_CLEAR 0 1 0 0 0 0 0 0 0 0 1 
+state.NEXT_ROW 1 0 0 0 0 0 0 0 0 0 1 
+
+State Machine - |SAD|SAD_Niosv:niosv|dm_top:dbg_mod|debug_module:dm_inst|dm_state
+Name dm_state.EXE_PNDG dm_state.RESUMING dm_state.CMD_EXE dm_state.HALTED dm_state.HALTREQ dm_state.IDLE 
+dm_state.IDLE 0 0 0 0 0 0 
+dm_state.HALTREQ 0 0 0 0 1 1 
+dm_state.HALTED 0 0 0 1 0 1 
+dm_state.CMD_EXE 0 0 1 0 0 1 
+dm_state.RESUMING 0 1 0 0 0 1 
+dm_state.EXE_PNDG 1 0 0 0 0 1 
+
+State Machine - |SAD|SAD_Niosv:niosv|nios_top:hart|lsu:lsu_inst|amo_state
+Name amo_state.AMO_ST_DATA_WAIT amo_state.AMO_ST_WAIT amo_state.AMO_ST_PNDG amo_state.AMO_OP amo_state.AMO_SC_CMP amo_state.AMO_LD_WAIT amo_state.AMO_LD_PNDG amo_state.AMO_IDLE amo_state.AMO_ST_ADRS_WAIT 
+amo_state.AMO_IDLE 0 0 0 0 0 0 0 0 0 
+amo_state.AMO_LD_PNDG 0 0 0 0 0 0 1 1 0 
+amo_state.AMO_LD_WAIT 0 0 0 0 0 1 0 1 0 
+amo_state.AMO_SC_CMP 0 0 0 0 1 0 0 1 0 
+amo_state.AMO_OP 0 0 0 1 0 0 0 1 0 
+amo_state.AMO_ST_PNDG 0 0 1 0 0 0 0 1 0 
+amo_state.AMO_ST_WAIT 0 1 0 0 0 0 0 1 0 
+amo_state.AMO_ST_DATA_WAIT 1 0 0 0 0 0 0 1 0 
+amo_state.AMO_ST_ADRS_WAIT 0 0 0 0 0 0 0 1 1 

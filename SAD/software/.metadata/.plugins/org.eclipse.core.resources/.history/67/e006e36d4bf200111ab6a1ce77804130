@@ -1,0 +1,416 @@
+
+#include <stdio.h>
+#include <stdint.h>
+
+#include "system.h"
+#include "io.h"
+
+/* ============================================================
+ * Configuration
+ * ============================================================ */
+
+#define SRAM_BASE           0x00000000UL
+#define TEST_SPAN           0x00036000UL
+#define PAGE_SIZE           0x00001000UL
+
+/* Repeat with 0, 4, 16 and 32 */
+#define DELAY_ITERATIONS    0
+
+#define MAX_PRINT_ERRORS    64
+
+/* ============================================================
+ * Memory access helpers
+ * ============================================================ */
+
+static inline void memory_fence(void)
+{
+    __asm__ volatile (
+        "fence iorw, iorw" ::: "memory"
+    );
+}
+
+static inline void access_delay(void)
+{
+    for (volatile unsigned i = 0;
+         i < DELAY_ITERATIONS; i++)
+    {
+        __asm__ volatile ("nop" ::: "memory");
+    }
+}
+
+static inline void write16(
+    uint32_t addr,
+    uint16_t value)
+{
+    IOWR_16DIRECT(
+        SRAM_BASE,
+        addr - SRAM_BASE,
+        value
+    );
+
+    access_delay();
+}
+
+static inline uint16_t read16(uint32_t addr)
+{
+    uint16_t value = IORD_16DIRECT(
+        SRAM_BASE,
+        addr - SRAM_BASE
+    );
+
+    access_delay();
+
+    return value;
+}
+
+/* ============================================================
+ * TEST A
+ *
+ * Immediate write/read at previously failing addresses.
+ * ============================================================ */
+
+static unsigned test_boundary(void)
+{
+    unsigned errors = 0;
+
+    const uint32_t addresses[] = {
+        0x00000000,
+        0x00000002,
+        0x00000FFE,
+        0x00001000,
+        0x00001002,
+        0x00001FFE,
+        0x00002000,
+        0x00002002,
+        0x00003000,
+        0x00003002,
+        0x00003200,
+        0x0001FFFE,
+        0x00020000,
+        0x00020002,
+        0x00020206,
+        0x00021000,
+        0x00021002,
+        0x00021206,
+        0x00023002
+    };
+
+    const uint16_t patterns[] = {
+        0x0000,
+        0xFFFF,
+        0xAAAA,
+        0x5555,
+        0x1234,
+        0xABCD,
+        0x8001,
+        0x7FFE
+    };
+
+    printf("\n====================================\n");
+    printf("TEST A: Immediate boundary access\n");
+    printf("====================================\n");
+
+    for (unsigned a = 0;
+         a < sizeof(addresses) / sizeof(addresses[0]);
+         a++)
+    {
+        unsigned local_errors = 0;
+
+        for (unsigned p = 0;
+             p < sizeof(patterns) / sizeof(patterns[0]);
+             p++)
+        {
+            write16(addresses[a], patterns[p]);
+
+            memory_fence();
+
+            uint16_t actual = read16(addresses[a]);
+
+            if (actual != patterns[p])
+            {
+                printf(
+                    "Addr=%08lX W=%04X R=%04X FAIL\n",
+                    (unsigned long)addresses[a],
+                    (unsigned)patterns[p],
+                    (unsigned)actual
+                );
+
+                local_errors++;
+                errors++;
+            }
+        }
+
+        if (local_errors == 0)
+        {
+            printf(
+                "Addr=%08lX PASS\n",
+                (unsigned long)addresses[a]
+            );
+        }
+    }
+
+    printf("\nTEST A errors: %u\n", errors);
+
+    return errors;
+}
+
+/* ============================================================
+ * TEST B
+ *
+ * Write unique patterns to different 4 KiB regions.
+ * Verify that writes do not overwrite other regions.
+ * ============================================================ */
+
+static unsigned test_aliasing(void)
+{
+    unsigned errors = 0;
+    unsigned tested = 0;
+
+    printf("\n====================================\n");
+    printf("TEST B: 4 KiB address aliasing\n");
+    printf("====================================\n");
+
+    /* Write unique pattern at each page boundary */
+
+    for (uint32_t addr = SRAM_BASE;
+         addr < SRAM_BASE + TEST_SPAN;
+         addr += PAGE_SIZE)
+    {
+        uint16_t pattern =
+            (uint16_t)(
+                0xA500U |
+                ((addr - SRAM_BASE) / PAGE_SIZE)
+            );
+
+        write16(addr, pattern);
+
+        tested++;
+    }
+
+    memory_fence();
+
+    /* Read all page boundaries after completing writes */
+
+    for (uint32_t addr = SRAM_BASE;
+         addr < SRAM_BASE + TEST_SPAN;
+         addr += PAGE_SIZE)
+    {
+        uint16_t expected =
+            (uint16_t)(
+                0xA500U |
+                ((addr - SRAM_BASE) / PAGE_SIZE)
+            );
+
+        uint16_t actual = read16(addr);
+
+        if (actual != expected)
+        {
+            printf(
+                "Addr=%08lX Exp=%04X Got=%04X FAIL\n",
+                (unsigned long)addr,
+                (unsigned)expected,
+                (unsigned)actual
+            );
+
+            errors++;
+        }
+    }
+
+    printf("Page boundaries tested: %u\n", tested);
+    printf("TEST B errors: %u\n", errors);
+
+    return errors;
+}
+
+/* ============================================================
+ * Deterministic address-dependent pseudo-random pattern
+ * ============================================================ */
+
+static uint16_t pattern16(uint32_t addr)
+{
+    uint32_t v = addr >> 1;
+
+    v ^= v >> 16;
+    v *= 0x7FEB352DUL;
+
+    v ^= v >> 15;
+    v *= 0x846CA68BUL;
+
+    v ^= v >> 16;
+
+    return (uint16_t)v;
+}
+
+/* ============================================================
+ * TEST C
+ *
+ * Sequentially write the entire stereo image memory region.
+ * Then verify every half-word.
+ * ============================================================ */
+
+static unsigned test_sequential(void)
+{
+    unsigned errors = 0;
+    unsigned boundary_errors = 0;
+    unsigned transient_errors = 0;
+    unsigned tested = 0;
+
+    printf("\n====================================\n");
+    printf("TEST C: Sequential SRAM stress\n");
+    printf("====================================\n");
+
+    printf("Writing memory...\n");
+    fflush(stdout);
+
+    /* Write phase */
+
+    for (uint32_t addr = SRAM_BASE;
+         addr < SRAM_BASE + TEST_SPAN;
+         addr += 2)
+    {
+        write16(addr, pattern16(addr));
+    }
+
+    memory_fence();
+
+    printf("Writing complete\n");
+    printf("Verifying memory...\n");
+    fflush(stdout);
+
+    /* Read and verification phase */
+
+    for (uint32_t addr = SRAM_BASE;
+         addr < SRAM_BASE + TEST_SPAN;
+         addr += 2)
+    {
+        uint16_t expected = pattern16(addr);
+        uint16_t actual = read16(addr);
+
+        tested++;
+
+        if (actual != expected)
+        {
+            uint16_t retry1 = read16(addr);
+            uint16_t retry2 = read16(addr);
+            uint16_t retry3 = read16(addr);
+
+            if (retry1 == expected ||
+                retry2 == expected ||
+                retry3 == expected)
+            {
+                transient_errors++;
+            }
+
+            if (errors < MAX_PRINT_ERRORS)
+            {
+                printf(
+                    "Addr=%08lX "
+                    "Exp=%04X "
+                    "Got=%04X "
+                    "XOR=%04X "
+                    "PageOffset=%03lX "
+                    "Retry=%04X,%04X,%04X\n",
+
+                    (unsigned long)addr,
+                    (unsigned)expected,
+                    (unsigned)actual,
+                    (unsigned)(expected ^ actual),
+                    (unsigned long)(addr & 0xFFF),
+
+                    (unsigned)retry1,
+                    (unsigned)retry2,
+                    (unsigned)retry3
+                );
+            }
+
+            if ((addr & 0xFFF) < 4)
+            {
+                boundary_errors++;
+            }
+
+            errors++;
+        }
+    }
+
+    printf("\nSequential verification summary:\n");
+
+    printf("Half-words tested : %u\n", tested);
+    printf("Bytes tested      : %u\n", tested * 2);
+    printf("Boundary errors   : %u\n", boundary_errors);
+    printf("Transient errors  : %u\n", transient_errors);
+    printf("Persistent errors : %u\n",
+           errors - transient_errors);
+
+    printf("TEST C errors     : %u\n", errors);
+
+    return errors;
+}
+
+/* ============================================================
+ * Main
+ * ============================================================ */
+
+int main(void)
+{
+    unsigned errors_a;
+    unsigned errors_b;
+    unsigned errors_c;
+
+    printf("\n====================================\n");
+    printf(" SRAM Boundary and Aliasing Test\n");
+    printf("====================================\n");
+
+    printf("SRAM base       : 0x%08lX\n",
+           (unsigned long)SRAM_BASE);
+
+    printf("Test span       : 0x%08lX\n",
+           (unsigned long)TEST_SPAN);
+
+    printf("Test size       : %lu bytes\n",
+           (unsigned long)TEST_SPAN);
+
+    printf("Delay iterations: %u\n",
+           (unsigned)DELAY_ITERATIONS);
+
+    fflush(stdout);
+
+    errors_a = test_boundary();
+    errors_b = test_aliasing();
+    errors_c = test_sequential();
+
+    printf("\n====================================\n");
+    printf(" FINAL DIAGNOSTIC SUMMARY\n");
+    printf("====================================\n");
+
+    printf("Delay iterations : %u\n",
+           (unsigned)DELAY_ITERATIONS);
+
+    printf("TEST A errors    : %u\n", errors_a);
+    printf("TEST B errors    : %u\n", errors_b);
+    printf("TEST C errors    : %u\n", errors_c);
+
+    printf("Total errors     : %u\n",
+           errors_a + errors_b + errors_c);
+
+    if (errors_a == 0 &&
+        errors_b == 0 &&
+        errors_c == 0)
+    {
+        printf("\nALL SRAM TESTS PASSED\n");
+    }
+    else
+    {
+        printf("\nSRAM VERIFICATION FAILED\n");
+    }
+
+    printf("\nDiagnostic complete\n");
+
+    fflush(stdout);
+
+    while (1)
+    {
+        __asm__ volatile ("nop");
+    }
+
+    return 0;
+}

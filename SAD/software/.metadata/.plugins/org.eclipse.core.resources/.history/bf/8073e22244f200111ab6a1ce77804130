@@ -1,0 +1,222 @@
+
+#include <stdio.h>
+#include <stdint.h>
+
+#include "system.h"
+#include "io.h"
+
+#define TEST_BASE 0x00051000UL
+
+static unsigned errors = 0;
+
+static void memory_fence(void)
+{
+    __asm__ volatile (
+        "fence iorw, iorw" ::: "memory"
+    );
+}
+
+static void test8(void)
+{
+    printf("\n--- 8-bit SRAM test ---\n");
+
+    const uint8_t pattern[] = {
+        0x12, 0x34, 0x56, 0x78,
+        0xAA, 0x55, 0xFF, 0x00
+    };
+
+    for (unsigned i = 0; i < 8; i++)
+        IOWR_8DIRECT(TEST_BASE, i, pattern[i]);
+
+    memory_fence();
+
+    for (unsigned i = 0; i < 8; i++)
+    {
+        uint8_t value = IORD_8DIRECT(TEST_BASE, i);
+
+        printf(
+            "Offset %u: W=%02X R=%02X %s\n",
+            i, pattern[i], value,
+            value == pattern[i] ? "PASS" : "FAIL"
+        );
+
+        if (value != pattern[i])
+            errors++;
+    }
+}
+
+static void test16(void)
+{
+    printf("\n--- 16-bit SRAM test ---\n");
+
+    const uint16_t pattern[] = {
+        0x1234, 0xABCD,
+        0x8000, 0xFFFF,
+        0x0000, 0x5555,
+        0xAAAA, 0xBEEF
+    };
+
+    for (unsigned i = 0; i < 8; i++)
+        IOWR_16DIRECT(TEST_BASE, i * 2, pattern[i]);
+
+    memory_fence();
+
+    for (unsigned i = 0; i < 8; i++)
+    {
+        uint16_t value =
+            IORD_16DIRECT(TEST_BASE, i * 2);
+
+        printf(
+            "Offset %u: W=%04X R=%04X %s\n",
+            i * 2, pattern[i], value,
+            value == pattern[i] ? "PASS" : "FAIL"
+        );
+
+        if (value != pattern[i])
+            errors++;
+    }
+}
+
+static void test32(void)
+{
+    printf("\n--- 32-bit SRAM test ---\n");
+
+    const uint32_t pattern[] = {
+        0x12345678,
+        0xDEADBEEF,
+        0x80000000,
+        0x00080000,
+        0xFFFFFFFF,
+        0x00000000,
+        0xAAAAAAAA,
+        0x55555555
+    };
+
+    for (unsigned i = 0; i < 8; i++)
+        IOWR_32DIRECT(TEST_BASE, i * 4, pattern[i]);
+
+    memory_fence();
+
+    for (unsigned i = 0; i < 8; i++)
+    {
+        uint32_t value =
+            IORD_32DIRECT(TEST_BASE, i * 4);
+
+        printf(
+            "Offset %2u: W=%08lX R=%08lX %s\n",
+            i * 4,
+            (unsigned long)pattern[i],
+            (unsigned long)value,
+            value == pattern[i] ? "PASS" : "FAIL"
+        );
+
+        if (value != pattern[i])
+            errors++;
+    }
+}
+
+static void test_cross_width(void)
+{
+    printf("\n--- Cross-width SRAM test ---\n");
+
+    IOWR_32DIRECT(TEST_BASE, 0, 0x12345678);
+    memory_fence();
+
+    printf("32-bit read: %08lX\n",
+        (unsigned long)IORD_32DIRECT(TEST_BASE, 0));
+
+    printf("Lower 16-bit: %04X\n",
+        IORD_16DIRECT(TEST_BASE, 0));
+
+    printf("Upper 16-bit: %04X\n",
+        IORD_16DIRECT(TEST_BASE, 2));
+
+    printf("Individual bytes: ");
+
+    for (unsigned i = 0; i < 4; i++)
+        printf("%02X ", IORD_8DIRECT(TEST_BASE, i));
+
+    printf("\n");
+
+    /* Reverse test: 16-bit writes, 32-bit read */
+
+    IOWR_16DIRECT(TEST_BASE, 0, 0xBEEF);
+    IOWR_16DIRECT(TEST_BASE, 2, 0xDEAD);
+
+    memory_fence();
+
+    printf("16-bit writes -> 32-bit read: %08lX\n",
+        (unsigned long)IORD_32DIRECT(TEST_BASE, 0));
+
+    /* Reverse test: byte writes, 32-bit read */
+
+    IOWR_8DIRECT(TEST_BASE, 0, 0x78);
+    IOWR_8DIRECT(TEST_BASE, 1, 0x56);
+    IOWR_8DIRECT(TEST_BASE, 2, 0x34);
+    IOWR_8DIRECT(TEST_BASE, 3, 0x12);
+
+    memory_fence();
+
+    printf("8-bit writes -> 32-bit read: %08lX\n",
+        (unsigned long)IORD_32DIRECT(TEST_BASE, 0));
+}
+
+static void test_walking_bits(void)
+{
+    printf("\n--- 32-bit walking-one test ---\n");
+
+    unsigned failures = 0;
+
+    for (unsigned bit = 0; bit < 32; bit++)
+    {
+        uint32_t expected = 1UL << bit;
+
+        IOWR_32DIRECT(TEST_BASE, 0, expected);
+        memory_fence();
+
+        uint32_t actual =
+            IORD_32DIRECT(TEST_BASE, 0);
+
+        if (actual != expected)
+        {
+            printf(
+                "Bit %2u: W=%08lX R=%08lX FAIL\n",
+                bit,
+                (unsigned long)expected,
+                (unsigned long)actual
+            );
+
+            failures++;
+        }
+    }
+
+    errors += failures;
+
+    printf("Walking-one failures: %u\n", failures);
+}
+
+int main(void)
+{
+    printf("\n====================================\n");
+    printf(" External SRAM Data Width Diagnostic\n");
+    printf("====================================\n");
+
+    printf("Test base: 0x%08lX\n",
+           (unsigned long)TEST_BASE);
+
+    test8();
+    test16();
+    test32();
+    test_cross_width();
+    test_walking_bits();
+
+    printf("\n====================================\n");
+    printf("Total counted errors: %u\n", errors);
+    printf("====================================\n");
+
+    fflush(stdout);
+
+    while (1);
+
+    return 0;
+}

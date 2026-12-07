@@ -1,0 +1,19 @@
+bsp/CMakeFiles/hal2_bsp.dir/drivers/src/altera_avalon_jtag_uart_fd.c.obj: \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/drivers/src/altera_avalon_jtag_uart_fd.c \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/alt_types.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/sys/alt_dev.h \
+ c:\users\user\documents\github\hw_accelerator\test\software\bsp\system.h \
+ c:\users\user\documents\github\hw_accelerator\test\software\bsp\linker.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/sys/alt_llist.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/priv/alt_dev_llist.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/drivers/inc/altera_avalon_jtag_uart.h \
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\lib\gcc\riscv32-unknown-elf\11.2.0\include\stddef.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/sys/alt_alarm.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/sys/alt_llist.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/priv/alt_alarm.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/sys/alt_warning.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/os/alt_hooks.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/os/alt_sem.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/priv/alt_no_error.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/HAL/inc/os/alt_flag.h \
+ C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/bsp/drivers/inc/altera_avalon_jtag_uart_fd.h

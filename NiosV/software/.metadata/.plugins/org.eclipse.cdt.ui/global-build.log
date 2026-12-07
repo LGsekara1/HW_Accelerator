@@ -1,18 +1,15 @@
-18:09:59 **** Incremental Build of configuration Debug for project app ****
+12:06:29 **** Incremental Build of configuration Debug for project test ****
 "C:\\intelFPGA_lite\\22.1std\\riscfree\\build_tools\\bin\\make.exe" -j all 
 [ 95%] Built target hal2_bsp
 Consolidate compiler generated dependencies of target app.elf
-[ 96%] Building C object CMakeFiles/app.elf.dir/hello.c.obj
+[ 96%] Building C object CMakeFiles/app.elf.dir/main.c.obj
 [ 97%] Linking C executable app.elf
 [ 97%] Built target app.elf
-[ 98%] Creating app.elf.objdump.
-[100%] Reporting memory available for stack + heap in app.elf.
-process_begin: CreateProcess(NULL, niosv-stack-report -p riscv32-unknown-elf- app.elf, ...) failed.
-make (e=2): The system cannot find the file specified.
-
-make[2]: *** [CMakeFiles/niosv-stack-report.dir/build.make:73: app.elf.stack_report] Error 2
-make[1]: *** [CMakeFiles/Makefile2:156: CMakeFiles/niosv-stack-report.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
+[ 98%] Reporting memory available for stack + heap in app.elf.
+[100%] Creating app.elf.objdump.
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+app.elf
+ * 107.24 KB - Program size (code + initialized data).
+ * 13.80 KB - Free for stack + heap.
+[100%] Built target niosv-stack-report
 [100%] Built target create-objdump
-make: *** [Makefile:91: all] Error 2
-"C:/intelFPGA_lite/22.1std/riscfree/build_tools/bin/make.exe -j all" terminated with exit code 2. Build might be incomplete.

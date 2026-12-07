@@ -1,0 +1,304 @@
+The target system is: Generic -  - Nios V/m
+The host system is: Windows - 10.0.26200 - AMD64
+Checking whether the ASM compiler is GNU using "--version" matched "(GNU assembler)|(GCC)|(Free Software Foundation)":
+riscv32-unknown-elf-gcc.exe (GCC) 11.2.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler: C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe 
+Build flags: 
+Id flags:  
+
+The output was:
+0
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+
+The C compiler identification is GNU, found in "C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/3.23.2/CompilerIdC/a.out"
+
+Detecting C compiler ABI info compiled with the following output:
+Change Dir: C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/intelFPGA_lite/22.1std/riscfree/build_tools/bin/make.exe -f Makefile cmTC_f7d2f/fast && C:/intelFPGA_lite/22.1std/riscfree/build_tools/bin/make.exe  -f CMakeFiles/cmTC_f7d2f.dir/build.make CMakeFiles/cmTC_f7d2f.dir/build
+make[1]: Entering directory 'C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj
+C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe   -v -o CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj -c C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/share/cmake-3.23/Modules/CMakeCCompilerABI.c
+Using built-in specs.
+COLLECT_GCC=C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe
+Target: riscv32-unknown-elf
+Configured with: ../../gcc/configure --target=riscv32-unknown-elf --prefix=/c/build/niosv/install --with-sysroot=/c/build/niosv/install/riscv32-unknown-elf --with-native-system-header-dir=/include --with-newlib --disable-shared --enable-languages=c,c++ --enable-tls --disable-werror --disable-libmudflap --disable-libssp --disable-quadmath --disable-libgomp --disable-nls --enable-multilib --with-isa-spec=2.2 --with-multilib-generator='rv32ea-ilp32e-- rv32ia-ilp32-- rv32ima-ilp32-- rv64ima-lp64-- rv64imaf-lp64-- rv64imaf-lp64f--' --with-arch=rv32ima --with-abi=ilp32 --with-zstd=no --with-system-zlib
+Thread model: single
+Supported LTO compression algorithms: zlib
+gcc version 11.2.0 (GCC) 
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_f7d2f.dir/'
+ c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/riscv32-unknown-elf/11.2.0/cc1.exe -quiet -v -iprefix c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/ -isysroot c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elf C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/share/cmake-3.23/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_f7d2f.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -march=rv32ima -mabi=ilp32 -march=rv32ima -version -o C:\Users\USER\AppData\Local\Temp\ccS9qL0G.s
+GNU C17 (GCC) version 11.2.0 (riscv32-unknown-elf)
+	compiled by GNU C version 12.1.0, GMP version 6.1.0, MPFR version 3.1.6, MPC version 1.0.3, isl version isl-0.18-GMP
+
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/include"
+ignoring nonexistent directory "c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elfC:/build/niosv/install/lib/gcc/riscv32-unknown-elf/11.2.0/../../../../include"
+ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed"
+ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include"
+ignoring nonexistent directory "c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elfC:/msys64/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/include
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include
+End of search list.
+GNU C17 (GCC) version 11.2.0 (riscv32-unknown-elf)
+	compiled by GNU C version 12.1.0, GMP version 6.1.0, MPFR version 3.1.6, MPC version 1.0.3, isl version isl-0.18-GMP
+
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+Compiler executable checksum: bccc8ec713be91c9b94d05ebecf87a8b
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_f7d2f.dir/'
+ c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/bin/as.exe -v --traditional-format -march=rv32ima -march=rv32ima -mabi=ilp32 -o CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj C:\Users\USER\AppData\Local\Temp\ccS9qL0G.s
+GNU assembler version 2.38 (riscv32-unknown-elf) using BFD version (GNU Binutils) 2.38
+COMPILER_PATH=c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/riscv32-unknown-elf/11.2.0/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/bin/
+LIBRARY_PATH=c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/lib/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../riscv32-unknown-elf/lib/
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.'
+Linking C static library libcmTC_f7d2f.a
+C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/bin/cmake.exe -P CMakeFiles/cmTC_f7d2f.dir/cmake_clean_target.cmake
+C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/bin/cmake.exe -E cmake_link_script CMakeFiles/cmTC_f7d2f.dir/link.txt --verbose=1
+riscv32-unknown-elf-ar qc libcmTC_f7d2f.a CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj
+C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-ranlib.exe libcmTC_f7d2f.a
+make[1]: Leaving directory 'C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp'
+
+
+
+Parsed C implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/include]
+    add: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed]
+    add: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include]
+  end of search list found
+  collapse include dir [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/include] ==> [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/riscv32-unknown-elf/11.2.0/include]
+  collapse include dir [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed] ==> [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed]
+  collapse include dir [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include] ==> [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include]
+  implicit include dirs: [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/riscv32-unknown-elf/11.2.0/include;C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed;C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include]
+
+
+Parsed C implicit link information from above output:
+  link line regex: [^( *|.*[/\])(riscv32-unknown-elf-ld\.exe|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):C:/intelFPGA_lite/22.1std/riscfree/build_tools/bin/make.exe -f Makefile cmTC_f7d2f/fast && C:/intelFPGA_lite/22.1std/riscfree/build_tools/bin/make.exe  -f CMakeFiles/cmTC_f7d2f.dir/build.make CMakeFiles/cmTC_f7d2f.dir/build]
+  ignore line: [make[1]: Entering directory 'C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp']
+  ignore line: [Building C object CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj]
+  ignore line: [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe   -v -o CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj -c C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/share/cmake-3.23/Modules/CMakeCCompilerABI.c]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe]
+  ignore line: [Target: riscv32-unknown-elf]
+  ignore line: [Configured with: ../../gcc/configure --target=riscv32-unknown-elf --prefix=/c/build/niosv/install --with-sysroot=/c/build/niosv/install/riscv32-unknown-elf --with-native-system-header-dir=/include --with-newlib --disable-shared --enable-languages=c c++ --enable-tls --disable-werror --disable-libmudflap --disable-libssp --disable-quadmath --disable-libgomp --disable-nls --enable-multilib --with-isa-spec=2.2 --with-multilib-generator='rv32ea-ilp32e-- rv32ia-ilp32-- rv32ima-ilp32-- rv64ima-lp64-- rv64imaf-lp64-- rv64imaf-lp64f--' --with-arch=rv32ima --with-abi=ilp32 --with-zstd=no --with-system-zlib]
+  ignore line: [Thread model: single]
+  ignore line: [Supported LTO compression algorithms: zlib]
+  ignore line: [gcc version 11.2.0 (GCC) ]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_f7d2f.dir/']
+  ignore line: [ c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/riscv32-unknown-elf/11.2.0/cc1.exe -quiet -v -iprefix c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/ -isysroot c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elf C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/share/cmake-3.23/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_f7d2f.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -march=rv32ima -mabi=ilp32 -march=rv32ima -version -o C:\Users\USER\AppData\Local\Temp\ccS9qL0G.s]
+  ignore line: [GNU C17 (GCC) version 11.2.0 (riscv32-unknown-elf)]
+  ignore line: [	compiled by GNU C version 12.1.0  GMP version 6.1.0  MPFR version 3.1.6  MPC version 1.0.3  isl version isl-0.18-GMP]
+  ignore line: []
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/include"]
+  ignore line: [ignoring nonexistent directory "c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elfC:/build/niosv/install/lib/gcc/riscv32-unknown-elf/11.2.0/../../../../include"]
+  ignore line: [ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed"]
+  ignore line: [ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include"]
+  ignore line: [ignoring nonexistent directory "c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elfC:/msys64/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/include]
+  ignore line: [ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed]
+  ignore line: [ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include]
+  ignore line: [End of search list.]
+  ignore line: [GNU C17 (GCC) version 11.2.0 (riscv32-unknown-elf)]
+  ignore line: [	compiled by GNU C version 12.1.0  GMP version 6.1.0  MPFR version 3.1.6  MPC version 1.0.3  isl version isl-0.18-GMP]
+  ignore line: []
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [Compiler executable checksum: bccc8ec713be91c9b94d05ebecf87a8b]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_f7d2f.dir/']
+  ignore line: [ c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/bin/as.exe -v --traditional-format -march=rv32ima -march=rv32ima -mabi=ilp32 -o CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj C:\Users\USER\AppData\Local\Temp\ccS9qL0G.s]
+  ignore line: [GNU assembler version 2.38 (riscv32-unknown-elf) using BFD version (GNU Binutils) 2.38]
+  ignore line: [COMPILER_PATH=c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/riscv32-unknown-elf/11.2.0/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/bin/]
+  ignore line: [LIBRARY_PATH=c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/lib/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../riscv32-unknown-elf/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.']
+  ignore line: [Linking C static library libcmTC_f7d2f.a]
+  ignore line: [C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/bin/cmake.exe -P CMakeFiles/cmTC_f7d2f.dir/cmake_clean_target.cmake]
+  ignore line: [C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/bin/cmake.exe -E cmake_link_script CMakeFiles/cmTC_f7d2f.dir/link.txt --verbose=1]
+  ignore line: [riscv32-unknown-elf-ar qc libcmTC_f7d2f.a CMakeFiles/cmTC_f7d2f.dir/CMakeCCompilerABI.c.obj]
+  ignore line: [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-ranlib.exe libcmTC_f7d2f.a]
+  ignore line: [make[1]: Leaving directory 'C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp']
+  ignore line: []
+  ignore line: []
+  implicit libs: []
+  implicit objs: []
+  implicit dirs: []
+  implicit fwks: []
+
+
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler: C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-g++.exe 
+Build flags: 
+Id flags:  
+
+The output was:
+0
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+
+The CXX compiler identification is GNU, found in "C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/3.23.2/CompilerIdCXX/a.out"
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp
+
+Run Build Command(s):C:/intelFPGA_lite/22.1std/riscfree/build_tools/bin/make.exe -f Makefile cmTC_8c556/fast && C:/intelFPGA_lite/22.1std/riscfree/build_tools/bin/make.exe  -f CMakeFiles/cmTC_8c556.dir/build.make CMakeFiles/cmTC_8c556.dir/build
+make[1]: Entering directory 'C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj
+C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-g++.exe   -v -o CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj -c C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/share/cmake-3.23/Modules/CMakeCXXCompilerABI.cpp
+Using built-in specs.
+COLLECT_GCC=C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-g++.exe
+Target: riscv32-unknown-elf
+Configured with: ../../gcc/configure --target=riscv32-unknown-elf --prefix=/c/build/niosv/install --with-sysroot=/c/build/niosv/install/riscv32-unknown-elf --with-native-system-header-dir=/include --with-newlib --disable-shared --enable-languages=c,c++ --enable-tls --disable-werror --disable-libmudflap --disable-libssp --disable-quadmath --disable-libgomp --disable-nls --enable-multilib --with-isa-spec=2.2 --with-multilib-generator='rv32ea-ilp32e-- rv32ia-ilp32-- rv32ima-ilp32-- rv64ima-lp64-- rv64imaf-lp64-- rv64imaf-lp64f--' --with-arch=rv32ima --with-abi=ilp32 --with-zstd=no --with-system-zlib
+Thread model: single
+Supported LTO compression algorithms: zlib
+gcc version 11.2.0 (GCC) 
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_8c556.dir/'
+ c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/riscv32-unknown-elf/11.2.0/cc1plus.exe -quiet -v -iprefix c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/ -isysroot c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elf C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/share/cmake-3.23/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_8c556.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -march=rv32ima -mabi=ilp32 -march=rv32ima -version -o C:\Users\USER\AppData\Local\Temp\cchFtDNc.s
+GNU C++17 (GCC) version 11.2.0 (riscv32-unknown-elf)
+	compiled by GNU C version 12.1.0, GMP version 6.1.0, MPFR version 3.1.6, MPC version 1.0.3, isl version isl-0.18-GMP
+
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0"
+ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/riscv32-unknown-elf"
+ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/backward"
+ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/include"
+ignoring nonexistent directory "c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elfC:/build/niosv/install/lib/gcc/riscv32-unknown-elf/11.2.0/../../../../include"
+ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed"
+ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include"
+ignoring nonexistent directory "c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elfC:/msys64/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/riscv32-unknown-elf
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/backward
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/include
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed
+ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include
+End of search list.
+GNU C++17 (GCC) version 11.2.0 (riscv32-unknown-elf)
+	compiled by GNU C version 12.1.0, GMP version 6.1.0, MPFR version 3.1.6, MPC version 1.0.3, isl version isl-0.18-GMP
+
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+Compiler executable checksum: d8fab37448225593c8c920f0f850be6c
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_8c556.dir/'
+ c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/bin/as.exe -v --traditional-format -march=rv32ima -march=rv32ima -mabi=ilp32 -o CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj C:\Users\USER\AppData\Local\Temp\cchFtDNc.s
+GNU assembler version 2.38 (riscv32-unknown-elf) using BFD version (GNU Binutils) 2.38
+COMPILER_PATH=c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/riscv32-unknown-elf/11.2.0/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/bin/
+LIBRARY_PATH=c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/lib/;c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../riscv32-unknown-elf/lib/
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.'
+Linking CXX static library libcmTC_8c556.a
+C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/bin/cmake.exe -P CMakeFiles/cmTC_8c556.dir/cmake_clean_target.cmake
+C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/bin/cmake.exe -E cmake_link_script CMakeFiles/cmTC_8c556.dir/link.txt --verbose=1
+riscv32-unknown-elf-ar qc libcmTC_8c556.a CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj
+C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-ranlib.exe libcmTC_8c556.a
+make[1]: Leaving directory 'C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp'
+
+
+
+Parsed CXX implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0]
+    add: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/riscv32-unknown-elf]
+    add: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/backward]
+    add: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/include]
+    add: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed]
+    add: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include]
+  end of search list found
+  collapse include dir [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0] ==> [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include/c++/11.2.0]
+  collapse include dir [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/riscv32-unknown-elf] ==> [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include/c++/11.2.0/riscv32-unknown-elf]
+  collapse include dir [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/backward] ==> [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include/c++/11.2.0/backward]
+  collapse include dir [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/include] ==> [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/riscv32-unknown-elf/11.2.0/include]
+  collapse include dir [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed] ==> [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed]
+  collapse include dir [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include] ==> [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include]
+  implicit include dirs: [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include/c++/11.2.0;C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include/c++/11.2.0/riscv32-unknown-elf;C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include/c++/11.2.0/backward;C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/riscv32-unknown-elf/11.2.0/include;C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed;C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/riscv32-unknown-elf/include]
+
+
+Parsed CXX implicit link information from above output:
+  link line regex: [^( *|.*[/\])(riscv32-unknown-elf-ld\.exe|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):C:/intelFPGA_lite/22.1std/riscfree/build_tools/bin/make.exe -f Makefile cmTC_8c556/fast && C:/intelFPGA_lite/22.1std/riscfree/build_tools/bin/make.exe  -f CMakeFiles/cmTC_8c556.dir/build.make CMakeFiles/cmTC_8c556.dir/build]
+  ignore line: [make[1]: Entering directory 'C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp']
+  ignore line: [Building CXX object CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj]
+  ignore line: [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-g++.exe   -v -o CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj -c C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/share/cmake-3.23/Modules/CMakeCXXCompilerABI.cpp]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-g++.exe]
+  ignore line: [Target: riscv32-unknown-elf]
+  ignore line: [Configured with: ../../gcc/configure --target=riscv32-unknown-elf --prefix=/c/build/niosv/install --with-sysroot=/c/build/niosv/install/riscv32-unknown-elf --with-native-system-header-dir=/include --with-newlib --disable-shared --enable-languages=c c++ --enable-tls --disable-werror --disable-libmudflap --disable-libssp --disable-quadmath --disable-libgomp --disable-nls --enable-multilib --with-isa-spec=2.2 --with-multilib-generator='rv32ea-ilp32e-- rv32ia-ilp32-- rv32ima-ilp32-- rv64ima-lp64-- rv64imaf-lp64-- rv64imaf-lp64f--' --with-arch=rv32ima --with-abi=ilp32 --with-zstd=no --with-system-zlib]
+  ignore line: [Thread model: single]
+  ignore line: [Supported LTO compression algorithms: zlib]
+  ignore line: [gcc version 11.2.0 (GCC) ]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_8c556.dir/']
+  ignore line: [ c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/riscv32-unknown-elf/11.2.0/cc1plus.exe -quiet -v -iprefix c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/ -isysroot c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elf C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/share/cmake-3.23/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_8c556.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -march=rv32ima -mabi=ilp32 -march=rv32ima -version -o C:\Users\USER\AppData\Local\Temp\cchFtDNc.s]
+  ignore line: [GNU C++17 (GCC) version 11.2.0 (riscv32-unknown-elf)]
+  ignore line: [	compiled by GNU C version 12.1.0  GMP version 6.1.0  MPFR version 3.1.6  MPC version 1.0.3  isl version isl-0.18-GMP]
+  ignore line: []
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0"]
+  ignore line: [ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/riscv32-unknown-elf"]
+  ignore line: [ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/backward"]
+  ignore line: [ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/include"]
+  ignore line: [ignoring nonexistent directory "c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elfC:/build/niosv/install/lib/gcc/riscv32-unknown-elf/11.2.0/../../../../include"]
+  ignore line: [ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed"]
+  ignore line: [ignoring duplicate directory "c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/lib/gcc/../../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include"]
+  ignore line: [ignoring nonexistent directory "c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../riscv32-unknown-elfC:/msys64/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0]
+  ignore line: [ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/riscv32-unknown-elf]
+  ignore line: [ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include/c++/11.2.0/backward]
+  ignore line: [ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/include]
+  ignore line: [ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/include-fixed]
+  ignore line: [ c:\intelfpga_lite\22.1std\riscfree\toolchain\riscv32-unknown-elf\bin\../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/include]
+  ignore line: [End of search list.]
+  ignore line: [GNU C++17 (GCC) version 11.2.0 (riscv32-unknown-elf)]
+  ignore line: [	compiled by GNU C version 12.1.0  GMP version 6.1.0  MPFR version 3.1.6  MPC version 1.0.3  isl version isl-0.18-GMP]
+  ignore line: []
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [Compiler executable checksum: d8fab37448225593c8c920f0f850be6c]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_8c556.dir/']
+  ignore line: [ c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/bin/as.exe -v --traditional-format -march=rv32ima -march=rv32ima -mabi=ilp32 -o CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj C:\Users\USER\AppData\Local\Temp\cchFtDNc.s]
+  ignore line: [GNU assembler version 2.38 (riscv32-unknown-elf) using BFD version (GNU Binutils) 2.38]
+  ignore line: [COMPILER_PATH=c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/riscv32-unknown-elf/11.2.0/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../libexec/gcc/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/bin/]
+  ignore line: [LIBRARY_PATH=c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../lib/gcc/riscv32-unknown-elf/11.2.0/../../../../riscv32-unknown-elf/lib/]
+  ignore line: [c:/intelfpga_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/../riscv32-unknown-elf/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj' '-c' '-march=rv32ima' '-mabi=ilp32' '-march=rv32ima' '-dumpdir' 'CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.']
+  ignore line: [Linking CXX static library libcmTC_8c556.a]
+  ignore line: [C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/bin/cmake.exe -P CMakeFiles/cmTC_8c556.dir/cmake_clean_target.cmake]
+  ignore line: [C:/intelFPGA_lite/22.1std/riscfree/build_tools/cmake/bin/cmake.exe -E cmake_link_script CMakeFiles/cmTC_8c556.dir/link.txt --verbose=1]
+  ignore line: [riscv32-unknown-elf-ar qc libcmTC_8c556.a CMakeFiles/cmTC_8c556.dir/CMakeCXXCompilerABI.cpp.obj]
+  ignore line: [C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-ranlib.exe libcmTC_8c556.a]
+  ignore line: [make[1]: Leaving directory 'C:/Users/USER/Documents/GitHub/HW_Accelerator/Test/software/app/build/Debug/CMakeFiles/CMakeTmp']
+  ignore line: []
+  ignore line: []
+  implicit libs: []
+  implicit objs: []
+  implicit dirs: []
+  implicit fwks: []
+
+

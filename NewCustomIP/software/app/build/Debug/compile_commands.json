@@ -1,0 +1,417 @@
+[
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/app.elf.dir/main.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/main.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/main.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -Wa,-gdwarf2 -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_log_macro.S.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_log_macro.S",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_log_macro.S"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -Wa,-gdwarf2 -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_mcount.S.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_mcount.S",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_mcount.S"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -Wa,-gdwarf2 -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/crt0.S.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/crt0.S",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/crt0.S"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -Wa,-gdwarf2 -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/machine_trap.S.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/machine_trap.S",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/machine_trap.S"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_alarm_start.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_alarm_start.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_alarm_start.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_busy_sleep.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_busy_sleep.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_busy_sleep.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_close.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_close.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_close.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_dcache_flush.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dcache_flush.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dcache_flush.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_dcache_flush_all.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dcache_flush_all.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dcache_flush_all.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_dcache_flush_no_writeback.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dcache_flush_no_writeback.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dcache_flush_no_writeback.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_dev.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dev.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dev.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_dev_llist_insert.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dev_llist_insert.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dev_llist_insert.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_dma_rxchan_open.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dma_rxchan_open.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dma_rxchan_open.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_dma_txchan_open.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dma_txchan_open.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_dma_txchan_open.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_do_ctors.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_do_ctors.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_do_ctors.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_do_dtors.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_do_dtors.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_do_dtors.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_env_lock.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_env_lock.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_env_lock.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_environ.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_environ.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_environ.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_errno.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_errno.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_errno.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_execve.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_execve.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_execve.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_exit.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_exit.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_exit.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_fcntl.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fcntl.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fcntl.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_fd_lock.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fd_lock.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fd_lock.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_fd_unlock.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fd_unlock.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fd_unlock.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_find_dev.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_find_dev.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_find_dev.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_find_file.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_find_file.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_find_file.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_flash_dev.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_flash_dev.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_flash_dev.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_fork.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fork.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fork.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_fs_reg.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fs_reg.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fs_reg.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_fstat.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fstat.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_fstat.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_get_fd.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_get_fd.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_get_fd.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_getchar.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_getchar.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_getchar.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_getpid.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_getpid.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_getpid.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_gettod.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_gettod.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_gettod.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_gmon.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_gmon.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_gmon.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_icache_flush.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_icache_flush.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_icache_flush.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_icache_flush_all.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_icache_flush_all.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_icache_flush_all.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_iic.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_iic.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_iic.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_iic_isr_register.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_iic_isr_register.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_iic_isr_register.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_instruction_exception_register.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_instruction_exception_register.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_instruction_exception_register.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_io_redirect.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_io_redirect.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_io_redirect.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_ioctl.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_ioctl.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_ioctl.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_irq_handler.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_irq_handler.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_irq_handler.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_isatty.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_isatty.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_isatty.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_kill.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_kill.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_kill.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_link.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_link.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_link.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_load.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_load.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_load.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_log_printf.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_log_printf.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_log_printf.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_lseek.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_lseek.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_lseek.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_main.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_main.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_main.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_malloc_lock.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_malloc_lock.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_malloc_lock.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_open.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_open.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_open.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_printf.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_printf.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_printf.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_putchar.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_putchar.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_putchar.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_putcharbuf.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_putcharbuf.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_putcharbuf.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_putstr.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_putstr.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_putstr.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_read.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_read.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_read.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_release_fd.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_release_fd.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_release_fd.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_remap_cached.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_remap_cached.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_remap_cached.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_remap_uncached.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_remap_uncached.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_remap_uncached.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_rename.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_rename.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_rename.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_sbrk.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_sbrk.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_sbrk.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_settod.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_settod.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_settod.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_stat.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_stat.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_stat.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_tick.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_tick.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_tick.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_times.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_times.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_times.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_uncached_free.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_uncached_free.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_uncached_free.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_uncached_malloc.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_uncached_malloc.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_uncached_malloc.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_unlink.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_unlink.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_unlink.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_usleep.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_usleep.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_usleep.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_wait.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_wait.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_wait.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/alt_write.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_write.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/alt_write.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/intel_fpga_api_niosv.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/intel_fpga_api_niosv.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/intel_fpga_api_niosv.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/intel_fpga_platform_api_niosv.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/intel_fpga_platform_api_niosv.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/intel_fpga_platform_api_niosv.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/intel_niosv_irq.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/intel_niosv_irq.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/intel_niosv_irq.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/HAL/src/mtimer.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/mtimer.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/src/mtimer.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/alt_sys_init.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/alt_sys_init.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/alt_sys_init.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/drivers/src/altera_avalon_jtag_uart_fd.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_fd.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_fd.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/drivers/src/altera_avalon_jtag_uart_init.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_init.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_init.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/drivers/src/altera_avalon_jtag_uart_ioctl.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_ioctl.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_ioctl.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/drivers/src/altera_avalon_jtag_uart_read.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_read.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_read.c"
+},
+{
+  "directory": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/app/build/Debug/bsp",
+  "command": "C:/intelFPGA_lite/22.1std/riscfree/toolchain/riscv32-unknown-elf/bin/riscv32-unknown-elf-gcc.exe -DALT_LOG_FLAGS=0 -D__hal__ -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/. -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/HAL/inc -IC:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/inc -g -DALT_SINGLE_THREADED -Wall -Wformat-security -march=rv32ia -mabi=ilp32 -o CMakeFiles/hal2_bsp.dir/drivers/src/altera_avalon_jtag_uart_write.c.obj -c C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_write.c",
+  "file": "C:/Users/USER/Documents/GitHub/HW_Accelerator/NewCustomIP/software/bsp/drivers/src/altera_avalon_jtag_uart_write.c"
+}
+]
