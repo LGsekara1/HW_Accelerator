@@ -1,0 +1,3 @@
+[submodule "SAD/niosv-stereo-block-matching-accelerator"]
+	path = SAD/niosv-stereo-block-matching-accelerator
+	url = https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator.git

@@ -26,3 +26,6 @@ NiosV/.vscode/
 *.elf
 *.objdump
 *.stack_report
+
+# Local Obsidian settings for the documentation vault
+/docs/obsidian/.obsidian/
