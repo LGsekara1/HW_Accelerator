@@ -31,6 +31,8 @@ def native_profile(profile=None, lanes=None):
 
 MAGIC, VERSION = 0x31424153, 1
 BEGIN, PAIR, RUN, ACK = 1, 2, 3, 4
+INFO, INFO_REPLY = 5, 0x83
+IDENTITY = struct.Struct('<7I')
 OK, MAP, ERROR = 0x81, 0x82, 0xff
 HEADER, WORD, TICKS = struct.Struct('<6I'), struct.Struct('<I'), struct.Struct('<4I')
 CHUNK = 16384
@@ -121,7 +123,7 @@ class Stream:
         if actual == ERROR:
             expected = 4
         elif actual == kind and idx == index:
-            expected = 0 if kind == OK else self.pixels + TICKS.size
+            expected = {OK: 0, INFO_REPLY: IDENTITY.size, MAP: self.pixels + TICKS.size}[kind]
         else:
             raise ValueError(f'unexpected response kind={actual:#x} index={idx}; wanted {kind:#x}/{index}')
         if length != expected:
@@ -246,7 +248,17 @@ def validate_map(data, lanes=None, *, profile=None):
         raise ValueError('invalid border is not masked')
 
 
-def run(io, pairs, session, timeout_ms, save, *, lanes=None, progress=None, profile=None):
+def verify_sad2(stream, session, profile):
+    fields = ('width', 'height', 'window', 'lanes', 'cores', 'max_pairs')
+    stream.send(frame(INFO, session, 0))
+    live = IDENTITY.unpack(stream.expect(INFO_REPLY, session, 0))
+    expected = (0x53414432, *(profile[k] for k in fields))
+    if live != expected:
+        raise ValueError(f'SAD2 INFO mismatch: expected {expected}, received {live}')
+    return dict(zip(('accelerator_id', *fields), live))
+
+
+def run(io, pairs, session, timeout_ms, save, *, lanes=None, progress=None, profile=None, require_sad2=False):
     """save(index, disparity_bytes, telemetry_dict) must succeed before ACK."""
     count = len(pairs)
     profile = native_profile(profile, lanes)
@@ -255,6 +267,7 @@ def run(io, pairs, session, timeout_ms, save, *, lanes=None, progress=None, prof
             or any(len(p) != pair_bytes for p in pairs)):
         raise ValueError('bad batch dimensions or session')
     s = Stream(io, timeout_ms, profile=profile)
+    identity = verify_sad2(s, session, profile) if require_sad2 else None
     start = time.perf_counter_ns()
     s.send(frame(BEGIN, session, count)); s.expect(OK, session, count)
     for i, pair in enumerate(pairs):
@@ -278,7 +291,10 @@ def run(io, pairs, session, timeout_ms, save, *, lanes=None, progress=None, prof
                            elapsed_ticks=delta, nios_ms=1000*delta/hz, host_since_run_ns=received-ready))
         s.send(frame(ACK, session, i))
     s.expect(OK, session, count-1)
-    return dict(session=session, frames=count, preload_ns=ready-start, run_through_final_ok_ns=time.perf_counter_ns()-ready)
+    result = dict(session=session, frames=count, preload_ns=ready-start, run_through_final_ok_ns=time.perf_counter_ns()-ready)
+    if require_sad2:
+        result['wire_info'] = identity
+    return result
 
 
 def capture(manifest_path, out, vid, pid, interface, serial, timeout, *, cypress=False, limit=None, reference=None):

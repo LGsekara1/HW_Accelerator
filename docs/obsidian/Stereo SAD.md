@@ -1,5 +1,7 @@
 # Stereo SAD
 
+On branch `sad0.2`, start with [SAD0.2 Windows and Nios](Projects/SAD/SAD0.2.md). The original SRAM project and the prior SAD1 demo remain separate.
+
 Open `SAD/SAD.qpf` in Quartus or `SAD/SAD.qsys` in Platform Designer. The system connects the Nios V processor and stereo accelerator to external SRAM.
 
 The [SAD project guide](../../SAD/README.md) covers the board architecture, RTL datapath, and bringup for both the SRAM project and the Cypress SDRAM demo.

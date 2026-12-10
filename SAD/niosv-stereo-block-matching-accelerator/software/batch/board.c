@@ -19,6 +19,23 @@ static uint32_t tick(void) {
     /* Intel 22.1std intel_niosv.h: NIOSV_MTIME_ADDR = timer_sw_agent + 8. */
     fence(); return REG(ALT_CPU_MTIME_OFFSET,8);
 }
+#ifdef SAD2_NATIVE
+#include "../sad2.h"
+#define CSR ((volatile uint32_t *)(uintptr_t)SAD_BASE)
+static uint32_t status(void) { return sad2_status(CSR); }
+static uint32_t hw_id(void) { return sad2_id(CSR); }
+static int start(unsigned in,unsigned out) {
+    struct sad2_buffers b={SDRAM_BASE+in,SDRAM_BASE+in+SAD2_BYTES,SDRAM_BASE+out};
+    switch(sad2_start(CSR,b)) {
+        case SAD2_OK: return B_OK;
+        case SAD2_DEVICE: return B_DEVICE;
+        case SAD2_IN_USE: return B_BUSY;
+        default: return B_CONFIG;
+    }
+}
+/* Identity/busy checks run during INFO so a mismatch can receive ERROR. */
+int batch_board_check(void) { return B_OK; }
+#else
 static uint32_t status(void) { uint32_t st=REG(SAD_BASE,0); fence(); return st; }
 int batch_board_check(void) {
     if(REG(SAD_BASE,16)!=0x53414431u) return B_DEVICE;
@@ -30,5 +47,10 @@ static int start(unsigned in,unsigned out) {
     REG(SAD_BASE,12)=SDRAM_BASE+out; fence(); REG(SAD_BASE,0)=1; fence();
     return B_OK;
 }
+#endif
 const struct batch_io batch_board={native_usb_read,native_usb_write,(uint8_t*)SDRAM_BASE,
-                                   50000000u,tick,start,status};
+                                   50000000u,tick,start,status
+#ifdef SAD2_NATIVE
+                                   ,hw_id
+#endif
+};

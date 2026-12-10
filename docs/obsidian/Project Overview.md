@@ -14,4 +14,4 @@ The [Cypress USB DEVICE Demo](Projects/SAD/Cypress%20USB%20DEVICE%20Demo.md) ret
 
 This repository contains the complete SAD system, including its [accelerator RTL](../../SAD/niosv-stereo-block-matching-accelerator/rtl); a normal clone is sufficient. Use the [SAD board profiles](../../SAD/niosv-stereo-block-matching-accelerator/config/README.md) to change core count, frame size, search geometry or batch capacity in one place.
 
-The [SAD SDRAM optimization handoff](Projects/SAD/SAD%20SDRAM%20Optimization%20Handoff.md) compares measured controller service rates and proposes a burst-memory experiment. The board still uses SAD1; no new image has been qualified.
+On branch `sad0.2`, [SAD2 board bring-up and Nios API](Projects/SAD/SAD0.2.md) covers the packed-output accelerator and Windows entry point. The earlier [SDRAM analysis](Projects/SAD/SAD%20SDRAM%20Optimization%20Handoff.md) is background, not a measured SAD2 speedup.

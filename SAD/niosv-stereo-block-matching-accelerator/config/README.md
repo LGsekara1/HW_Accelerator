@@ -1,6 +1,6 @@
-# Change SAD1 board parameters
+# Change board parameters
 
-Edit **[sad_profiles.json](sad_profiles.json)**. For the lab DE2-115 edit the `cypress` entry; `isp1362` is the other native USB board revision. `parent-sram` is consumed by the separate SRAM bring-up application in the HW_Accelerator parent project. These entries are independent. They do not configure the JTAG mailbox, benchmark sweeps, or an experimental SAD2 board.
+Edit **[sad_profiles.json](sad_profiles.json)**. For SAD2 on the Cypress DE2-115 choose `sad2-vga`, `sad2-1080p` or a custom `sad2-*` entry. The [Windows runner and Nios API](../docs/sad02-board.md) use this registry; the FPGA and firmware must be rebuilt together after a geometry change. SAD2 accepts one strip and uses two **packed** output slots. For SAD1 use `cypress` or `isp1362`. `parent-sram` is the separate SRAM bring-up application. These entries do not configure the JTAG mailbox or benchmark sweeps.
 
 | Field | What changes |
 | --- | --- |

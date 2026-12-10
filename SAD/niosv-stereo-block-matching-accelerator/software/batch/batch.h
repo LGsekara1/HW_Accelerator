@@ -6,7 +6,12 @@
 #endif
 enum { B_WIDTH=SAD_WIDTH, B_HEIGHT=SAD_HEIGHT, B_PIXELS=B_WIDTH*B_HEIGHT,
        B_PAIR=2*B_PIXELS, B_MAX=SAD_MAX_PAIRS, B_SCRATCH=B_MAX*B_PAIR,
-       B_BYTES=B_SCRATCH+8*B_PIXELS, B_CHUNK=512 };
+#ifdef SAD2_NATIVE
+       B_SLOT=B_PIXELS,
+#else
+       B_SLOT=4*B_PIXELS,
+#endif
+       B_BYTES=B_SCRATCH+2*B_SLOT, B_CHUNK=512 };
 enum batch_error { B_OK, B_HEADER, B_SESSION, B_ORDER, B_CRC, B_IO,
                    B_DEVICE, B_BUSY, B_CONFIG, B_TIMEOUT };
 struct batch_io {
@@ -18,12 +23,18 @@ struct batch_io {
     uint32_t (*tick)(void);
     int (*start)(unsigned input_offset, unsigned output_offset); /* batch_error */
     uint32_t (*status)(void); /* ordered SAD control/status read */
+#ifdef SAD2_NATIVE
+    uint32_t (*id)(void); /* live hardware ID, not firmware geometry */
+#endif
 };
 struct batch {
     const struct batch_io *io;
     uint32_t session, count, loaded, sent, start_tick, poll_budget;
     unsigned running, awaiting_ack, failed;
     uint32_t done_tick;
+#ifdef SAD2_NATIVE
+    uint32_t info_session;
+#endif
     uint8_t buf[B_CHUNK];
 };
 /* Single owner. Initialize only after accelerator and stream are quiescent.

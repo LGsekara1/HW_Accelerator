@@ -26,6 +26,10 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y iverilog tcl
           python -m pip install pillow
           python scripts/check_walkthrough.py
+          python scripts/run_tests.py --suite burst
+          python software/batch/test_sad2.py
+          python -m unittest discover -s host/windows -p test_sad02_board.py -v
+          iverilog -g2012 -s tb_sad_write_fence -o /tmp/sad2-fence hardware/de2_native/{sad_write_fence,tb_sad_write_fence}.sv hardware/de2_usb/board_sdr.sv && vvp /tmp/sad2-fence
           python scripts/run_tests.py --suite accel --timeout 1800
           python -m unittest discover -s tests/profile -v
           python -m unittest discover -s host/windows -p test_batch.py -v

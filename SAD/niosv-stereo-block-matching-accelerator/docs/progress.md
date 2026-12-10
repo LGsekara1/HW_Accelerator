@@ -1,5 +1,7 @@
 # Project status
 
+**SAD0.2 integration branch:** the SAD2 burst controller, non-posted SDRAM write adapter, packed-map Nios API and Windows INFO/board tests are present. VGA and HD have independent registry entries. The directed SAD2 RTL, fence, C API/firmware and Windows host checks passed offline. [Board procedure and scope](sad02-board.md). No SAD2 physical capture or speedup is claimed here.
+
 **Native SAD1 geometry:** [one board profile](../config/README.md) now drives Platform Designer, the batch firmware and the Windows client. The default Cypress VGA system regenerated with its original geometry. A separate 160×60, two-strip, 5×5, 12-lane build passed the generated address/parameter check and Quartus Analysis & Synthesis. This was not a fit, timing sign-off or new board run.
 
 **64-disparity JTAG profile (2026-12-09):** one 64-lane strip at 640×480 with an 11×11 SAD window. Quartus Lite 22.1 fitted 63,460 of 114,480 logic elements. The worst constrained setup slack was +0.221 ns and the worst constrained hold slack was +0.146 ns under the existing board timing model. The DE2-115 returned the expected result for every pixel in both 567×470 acceptance crops (shifts 47 and 63), using both slots. Interiors pair 060 also matched the CPU SAD reference across all 266,490 valid pixels, including 292 disparities above 31. The original Interiors 100 capture used the three-strip 32-lane profile. [JTAG runbook](usb-handoff.md)

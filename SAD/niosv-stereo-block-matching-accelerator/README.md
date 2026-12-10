@@ -1,5 +1,7 @@
 # Nios V stereo accelerator on DE2-115
 
+**Branch `sad0.2`:** [Run SAD2 on the board from Windows](docs/sad02-board.md) · [Nios C API](software/SAD2.md) · [shared settings](config/sad_profiles.json). Historical board measurements below are for SAD1.
+
 **Workload:** preload up to 100 uncompressed 640×480 stereo pairs, compute full-resolution disparity on the FPGA, and return one byte per pixel to Windows. The accelerator searches 32 horizontal disparities with an 11×11 SAD window. Nios V owns the accelerator; the Windows host owns calibration and presentation.
 
 **Batch data path:** `raw left/right → board SDRAM → three-strip SAD → 8-bit map + Nios timestamps → Windows depth LUT`. Preload ends before processing starts. While map *i* is being transferred, the accelerator may work on pair *i+1* using the other result slot. Nothing is recomputed on Windows to produce the displayed disparity. [Batch messages and ownership](docs/batch-protocol.md) · [Results, timing limits and hardware acceptance](docs/batch-results.md) · [Project status](docs/progress.md).

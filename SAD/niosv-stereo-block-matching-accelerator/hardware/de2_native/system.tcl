@@ -15,8 +15,18 @@ if {![info exists cypress]} {set cypress 0}
 add_instance dc isp1362_dc
 set_instance_parameter_value dc CYPRESS $cypress
 add_instance sdram board_sdr
-add_instance sad stereo_sad_accel
-foreach {p v} $sad_geometry {set_instance_parameter_value sad $p $v}
+if {![info exists sad2]} {set sad2 0}
+if {$sad2} {
+ if {!$cypress} {error "SAD2 requires Cypress"}
+ add_instance sad stereo_sad_burst
+ add_instance fence sad_write_fence
+ add_connection clock.clk fence.clk
+ add_connection clock.clk_reset fence.reset
+} else {add_instance sad stereo_sad_accel}
+foreach {p v} $sad_geometry {
+ if {$sad2 && [string equal $p N]} {continue}
+ set_instance_parameter_value sad $p $v
+}
 foreach port {cpu.clk ram.clk1 sad.clock dc.clk sdram.clk} {add_connection clock.clk $port}
 foreach port {cpu.reset ram.reset1 sad.reset dc.reset sdram.reset} {add_connection clock.clk_reset $port}
 proc map_at {master slave base} {
@@ -30,7 +40,12 @@ foreach m {cpu.data_manager cpu.instruction_manager} {
 map_at cpu.data_manager sad.csr 0x10000
 map_at cpu.data_manager cpu.timer_sw_agent 0x11000
 map_at cpu.data_manager dc.s1 0x12000
-foreach m {cpu.instruction_manager cpu.data_manager sad.memory} {map_at $m sdram.s1 0x08000000}
+foreach m {cpu.instruction_manager cpu.data_manager} {map_at $m sdram.s1 0x08000000}
+if {$sad2} {
+ map_at sad.rd sdram.s1 0x08000000
+ map_at sad.wr fence.s 0x08000000
+ map_at fence.m sdram.s1 0x08000000
+} else {map_at sad.memory sdram.s1 0x08000000}
 foreach {name type dir target} {clk clock sink clock.clk_in reset reset sink clock.clk_in_reset dram conduit end sdram.pins usb conduit end dc.pins} {
  add_interface $name $type $dir
  set_interface_property $name EXPORT_OF $target

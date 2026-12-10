@@ -1,5 +1,7 @@
 # Nios V/m batch firmware
 
+See [SAD2 builds, INFO handshake and packed-slot layout](../SAD2.md#native-usb-batch) for `SAD_PROFILE=sad2-*`. See the [vendor payload distribution note](CYPRESS-LICENSE-NOTE.md) before sharing a Cypress SOF. The original controller-default builds below use SAD1.
+
 [Wire contract](../../docs/batch-protocol.md) · [engine API](batch.h) · [board adapter](board.c) · [reset entry](start.S) · [service](native_service.c)
 
 From the repository root, with Python and native GCC (`CC` override):

@@ -1,4 +1,4 @@
-"""Read the SAD1 board geometry once; emit the selected profile for build tools."""
+"""Read the board geometry once; emit the selected profile for build tools."""
 import argparse
 import json
 import os
@@ -28,6 +28,11 @@ def load_profile(name, path=None):
     if name == 'parent-sram':
         if count != 1 or 7*w*h > 2*1024**2:
             raise ValueError(f'{name}: the SRAM app needs one pair and 7 bytes/pixel within 2 MiB')
+    elif name.startswith('sad2-'):
+        if n != 1:
+            raise ValueError('SAD2 has one strip; lanes selects the disparity count')
+        if count > 100 or (count*2 + 2)*w*h > 128*1024**2:
+            raise ValueError('inputs and two packed SAD2 output slots must fit 128 MiB SDRAM; max 100 pairs')
     elif count > 100 or (count*2 + 8)*w*h > 128*1024**2:
         raise ValueError(f'{name}: inputs and two SAD1 output slots must fit 128 MiB SDRAM (SAB1 supports at most 100 pairs)')
     return p
@@ -51,7 +56,7 @@ def render(profile, fmt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('name', choices=['cypress', 'isp1362', 'parent-sram'])
+    parser.add_argument('name', help='registry key, e.g. sad2-vga or sad2-1080p')
     parser.add_argument('--format', choices=['c', 'tcl', 'json'], default='json')
     parser.add_argument('--output', type=Path, help='write to a file instead of stdout')
     parser.add_argument('--check', type=Path, metavar='FILE', help='fail if FILE differs from the rendered profile')

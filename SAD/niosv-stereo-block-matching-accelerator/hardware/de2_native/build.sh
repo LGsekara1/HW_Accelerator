@@ -12,8 +12,12 @@ if [[ -z ${RVCC:-} && -f $bundled_rvcc ]]; then
 fi
 controller=${NATIVE_USB_CONTROLLER:-isp1362}
 case "$controller" in isp1362|cypress) ;; *) echo "Unknown controller: $controller" >&2; exit 2;; esac
+profile=${SAD_PROFILE:-$controller}
+sad2=0
+case "$controller:$profile" in cypress:sad2-*) sad2=1;; "$controller:$controller") ;; *) echo "unsupported controller/profile $controller:$profile" >&2; exit 2;; esac
+export SAD_PROFILE="$profile"
 mkdir -p "$repo_posix/build/native"
-build=$(mktemp -d "$repo_posix/build/native/$controller-XXXXXX")
+build=$(mktemp -d "$repo_posix/build/native/$profile-XXXXXX")
 cp -- "${SAD_PROFILES:-$repo_posix/config/sad_profiles.json}" "$build/sad_profiles.json"
 cd "$build"; pwd -W
 export SAD_PROFILES="$(pwd -W)/sad_profiles.json"
@@ -28,8 +32,9 @@ if [[ $controller == cypress ]]; then
   map_options+=(--cypress)
   fit_options+=(--seed=2)
 fi
-printf 'set cypress %d\n' "$cypress" > configure.tcl
-python "$repo/scripts/sad_profile.py" "$controller" --format tcl >> configure.tcl
+printf 'set cypress %d\nset sad2 %d\n' "$cypress" "$sad2" > configure.tcl
+python "$repo/scripts/sad_profile.py" "$profile" --format tcl >> configure.tcl
+map_options+=(--profile "$profile")
 cat "$src_posix/system.tcl" >> configure.tcl
 paths="--search-path=$src,$repo/hardware/de2_usb,$repo/hardware/platform,\$"
 "$q/sopc_builder/bin/qsys-script" "$paths" --script=configure.tcl |& tee system.log

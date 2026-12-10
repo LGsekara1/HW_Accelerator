@@ -1,5 +1,7 @@
 # Nios V software interface
 
+For the packed disparity accelerator, use the [SAD2 driver, example and ownership contract](SAD2.md). The word-record interface below is **SAD1**.
+
 [`shared_ram_smoke.c`](shared_ram_smoke.c) is a complete working example: prepare a frame, submit it once, wait in slices, and check every output word, including untouched borders. [Build and run it in Questa](../hardware/README.md#run-the-cpu-comparison-in-questa).
 
 ## Submit once, then wait

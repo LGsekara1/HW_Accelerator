@@ -64,15 +64,20 @@ if __name__ == '__main__':
         target = out/'batch-service.elf'
     target = args.output or target
     target.parent.mkdir(parents=True, exist_ok=True)
-    if args.cypress:
-        cypress_header(args.cypress, target.parent/'cypress_pcd.h')
-        flags += ['-I'+str(target.parent.resolve())]
-        src[-1] = here/'cypress_usb.c'
     with tempfile.TemporaryDirectory() as tmp:
+        if args.cypress:
+            cypress_header(args.cypress, Path(tmp)/'cypress_pcd.h')
+            flags += ['-I'+tmp]
+            src[-1] = here/'cypress_usb.c'
         header = Path(tmp)/'sad_geometry.h'
         controller = 'cypress' if args.cypress else 'isp1362'
-        with header.open('wb') as f:
-            subprocess.run([sys.executable, root/'scripts/sad_profile.py', controller, '--format', 'c'],
-                           stdout=f, check=True)
+        name = os.environ.get('SAD_PROFILE', controller)
+        if name != controller and not name.startswith('sad2-'):
+            p.error(f'incompatible SAD_PROFILE {name!r} for {controller}')
+        profiles = runpy.run_path(str(root/'scripts/sad_profile.py'))
+        header.write_text(profiles['render'](profiles['load_profile'](name), 'c'), encoding='ascii')
+        if name.startswith('sad2-'):
+            flags += ['-DSAD2_NATIVE=1']
+        print(f'Building {controller} firmware with geometry {name}', flush=True)
         subprocess.run([*flags, '-include', header, *src, '-lgcc', '-o', target], check=True)
     print(target)

@@ -1,5 +1,7 @@
 # From the paper sketch to one disparity result
 
+For the packed-map controller on branch `sad0.2`, see [SAD2 read/write bursts, row buffers and DONE](modules/stereo_sad_burst.md).
+
 **For a module-by-module explanation, start with the [full paper-core schematic and code walkthrough](paper-core-to-rtl.md).** Its numbered blocks link to the implemented logic, including the two row stores and their RAM banks, the broadcast and the inside of one engine. The smaller drawing below is the overview.
 
 The team’s sketch asks: **why fetch the same left window for every disparity?** Store recent rows from both images. Delay the left column by one register and broadcast it; shift right columns through taps so engine `d` sees the column `d` positions earlier on the same row. Compare all costs for that left coordinate.

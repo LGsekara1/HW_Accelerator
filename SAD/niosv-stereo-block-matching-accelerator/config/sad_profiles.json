@@ -1,4 +1,6 @@
 {
+  "sad2-vga":    {"width": 640, "height": 480, "cores": 1, "window": 11, "lanes": 64, "max_pairs": 100},
+  "sad2-1080p":  {"width": 1920, "height": 1080, "cores": 1, "window": 11, "lanes": 64, "max_pairs": 3},
   "cypress":     {"width": 640, "height": 480, "cores": 1, "window": 11, "lanes": 64, "max_pairs": 100},
   "isp1362":     {"width": 640, "height": 480, "cores": 3, "window": 11, "lanes": 32, "max_pairs": 100},
   "parent-sram": {"width": 384, "height": 288, "cores": 1, "window": 5,  "lanes": 40, "max_pairs": 1}
