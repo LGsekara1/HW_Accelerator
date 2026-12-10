@@ -21,10 +21,15 @@ struct batch_io {
     uint8_t *ram; /* aligned, uncached B_BYTES; physical base is adapter private */
     uint32_t hz;
     uint32_t (*tick)(void);
-    int (*start)(unsigned input_offset, unsigned output_offset); /* batch_error */
+#ifdef SAD2_NATIVE
+    int (*start)(unsigned input_offset, unsigned output_offset, int depth);
+#else
+    int (*start)(unsigned input_offset, unsigned output_offset);
+#endif
     uint32_t (*status)(void); /* ordered SAD control/status read */
 #ifdef SAD2_NATIVE
     uint32_t (*id)(void); /* live hardware ID, not firmware geometry */
+    int (*configure)(const uint8_t *lut,unsigned n); /* NULL/0 = raw */
 #endif
 };
 struct batch {
@@ -34,6 +39,7 @@ struct batch {
     uint32_t done_tick;
 #ifdef SAD2_NATIVE
     uint32_t info_session;
+    unsigned depth;
 #endif
     uint8_t buf[B_CHUNK];
 };

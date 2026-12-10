@@ -1,5 +1,7 @@
 # Project status
 
+**SAD2 depth image:** the [runtime disparity-to-depth table](depth8.md) adds an optional 8-bit metric output after winner selection. The earlier board measurements below predate this mode.
+
 **SAD0.2 integration branch:** the SAD2 burst controller, non-posted SDRAM write adapter, packed-map Nios API and Windows INFO/board tests are present. VGA and HD have independent registry entries. The directed SAD2 RTL, fence, C API/firmware and Windows host checks passed offline. [Board procedure and scope](sad02-board.md). No SAD2 physical capture or speedup is claimed here.
 
 **Native SAD1 geometry:** [one board profile](../config/README.md) now drives Platform Designer, the batch firmware and the Windows client. The default Cypress VGA system regenerated with its original geometry. A separate 160×60, two-strip, 5×5, 12-lane build passed the generated address/parameter check and Quartus Analysis & Synthesis. This was not a fit, timing sign-off or new board run.

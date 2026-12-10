@@ -2,6 +2,8 @@
 param(
     [string]$Profile,
     [string]$Manifest,
+    [switch]$Depth8,
+    [string]$MetresPerCode = '0.10',
     [string]$Reference,
     [string]$Images,
     [string]$Output,
@@ -15,6 +17,7 @@ if (-not $Output) { $Output = Join-Path $root ("build/board-{0}" -f (Get-Date -F
 if (Test-Path -LiteralPath $Output) { throw "Use a fresh output directory: $Output" }
 if ($Manifest -and -not $Profile) { throw '-Manifest requires one explicit -Profile.' }
 if ($Reference -and -not $Manifest) { throw '-Reference requires -Manifest.' }
+if ($Depth8 -and (-not $Manifest -or $Reference)) { throw '-Depth8 requires a calibrated -Manifest and cannot use raw disparity -Reference files.' }
 $names = if ($Profile) { @($Profile) } else { @('sad2-vga','sad2-1080p') }
 $paths = @{}
 foreach ($name in $names) {
@@ -38,6 +41,7 @@ if ($PrepareOnly) { $paths.GetEnumerator() | Format-Table -AutoSize; return }
 foreach ($name in $names) {
     $params = @{ Mode=$name; ImageDir=$paths[$name]; ProfileName=$name; Output=(Join-Path $Output $name); Python=$Python }
     if ($Manifest) { $params.Manifest=$Manifest }
+    if ($Depth8) { $params.Depth8=$true; $params.MetresPerCode=$MetresPerCode }
     if ($Reference) { $params.Reference=$Reference }
     & "$root/scripts/run_sad02_board.ps1" @params
 }

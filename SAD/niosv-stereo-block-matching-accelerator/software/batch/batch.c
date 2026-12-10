@@ -3,7 +3,8 @@
 enum { BEGIN=1, PAIR, RUN, ACK, OK=0x81, MAP, ERROR=0xff };
 #ifdef SAD2_NATIVE
 #include "../sad2.h"
-enum { INFO=5, INFO_REPLY=0x83, LAST_COMMAND=INFO };
+enum { INFO=5, SET_DEPTH8=6, INFO_REPLY=0x83, DEPTH_MAP=0x84, LAST_COMMAND=SET_DEPTH8 };
+_Static_assert((unsigned)SAD_LANES <= (unsigned)B_CHUNK,"LUT must fit staging buffer");
 _Static_assert(SAD2_STRIDE==SAD_WIDTH,"SAB1 planes require tightly packed rows");
 #else
 #define LAST_COMMAND ACK
@@ -43,14 +44,18 @@ void batch_init(struct batch *s,const struct batch_io *io,uint32_t budget) {
     s->io=io; s->poll_budget=budget; s->session=s->loaded=s->count=s->sent=0;
     s->running=s->awaiting_ack=s->failed=s->start_tick=s->done_tick=0;
 #ifdef SAD2_NATIVE
-    s->info_session=0;
+    s->info_session=s->depth=0;
 #endif
 }
 static unsigned scratch(unsigned id) { return B_SCRATCH+(id&1u)*B_SLOT; }
 static int launch(struct batch *s,unsigned id) {
     if(!s->poll_budget) return B_TIMEOUT;
     s->start_tick=s->io->tick();
+#ifdef SAD2_NATIVE
+    int e=s->io->start(id*B_PAIR,scratch(id),s->depth);
+#else
     int e=s->io->start(id*B_PAIR,scratch(id));
+#endif
     if(!e) s->running=1;
     return e;
 }
@@ -74,7 +79,11 @@ static int map(struct batch *s) {
     put(timing,s->start_tick); put(timing+4,s->done_tick); put(timing+8,s->io->hz); put(timing+12,id);
     /* The previous slot is released by ACK before this call. */
     if(id+1<s->count && (e=launch(s,id+1))) return e;
-    if(!header(s,MAP,s->session,id,16+B_PIXELS,&c) || !body(s,&c,timing,16)) return B_IO;
+    unsigned kind=MAP;
+#ifdef SAD2_NATIVE
+    if(s->depth) kind=DEPTH_MAP;
+#endif
+    if(!header(s,kind,s->session,id,16+B_PIXELS,&c) || !body(s,&c,timing,16)) return B_IO;
 #ifdef SAD2_NATIVE
     const uint8_t *plane=s->io->ram+scratch(id);
     for(unsigned off=0;off<B_PIXELS;off+=B_CHUNK) {
@@ -108,7 +117,11 @@ int batch_step(struct batch *s) {
     if(s->failed) return (int)s->failed;
     if(!exact(s->io->read(h,sizeof h),sizeof h)) return fail(s,0,0,B_IO);
     unsigned k=get(h+8), sid=get(h+12), id=get(h+16), n=get(h+20); int e=B_OK;
-    if(get(h)!=MAGIC || get(h+4)!=1 || k<BEGIN || k>LAST_COMMAND || n!=(k==PAIR?B_PAIR:0u)) e=B_HEADER;
+    unsigned length=k==PAIR ? B_PAIR : 0u;
+#ifdef SAD2_NATIVE
+    if(k==SET_DEPTH8) length=SAD_LANES;
+#endif
+    if(get(h)!=MAGIC || get(h+4)!=1 || k<BEGIN || k>LAST_COMMAND || n!=length) e=B_HEADER;
 #ifdef SAD2_NATIVE
     else if(k==INFO) {
         if(!sid) e=B_SESSION;
@@ -117,6 +130,9 @@ int batch_step(struct batch *s) {
     else if(k==BEGIN && sid!=s->info_session) e=B_SESSION;
 #endif
     else if(!sid || (k!=BEGIN && sid!=s->session)) e=B_SESSION;
+#ifdef SAD2_NATIVE
+    else if(k==SET_DEPTH8 && (id || s->depth || s->loaded || !s->count)) e=B_ORDER;
+#endif
     else if(k==BEGIN && (!id || id>B_MAX || sid==s->session ||
             (s->session && (s->sent!=s->count || s->awaiting_ack)))) e=B_ORDER;
     else if(k==PAIR && (id!=s->loaded || id>=s->count)) e=B_ORDER;
@@ -125,7 +141,7 @@ int batch_step(struct batch *s) {
     if(e) return fail(s,sid,id,e);
     c=crc(~0u,h,sizeof h);
     for(unsigned off=0;off<n;off+=B_CHUNK) {
-        uint8_t *p=s->io->ram+id*B_PAIR+off;
+        uint8_t *p=k==PAIR ? s->io->ram+id*B_PAIR+off : s->buf;
         unsigned chunk=n-off < B_CHUNK ? n-off : B_CHUNK;
         if(!exact(s->io->read(p,chunk),chunk)) return fail(s,sid,id,B_IO);
         c=crc(c,p,chunk);
@@ -147,7 +163,18 @@ int batch_step(struct batch *s) {
 #endif
     if(k==BEGIN) {
         /* BEGIN is legal only at boot or after final ACK of another session. */
+#ifdef SAD2_NATIVE
+        e=s->io->configure(0,0);
+        if(e) return fail(s,sid,id,e);
+        s->depth=0;
+#endif
         s->session=sid; s->count=id; s->loaded=s->sent=s->awaiting_ack=0;
+#ifdef SAD2_NATIVE
+    } else if(k==SET_DEPTH8) {
+        e=s->io->configure(s->buf,n);
+        if(e) return fail(s,sid,id,e);
+        s->depth=1;
+#endif
     } else if(k==PAIR) s->loaded++;
     else {
         if(k==RUN) e=launch(s,0); else s->awaiting_ack=0;

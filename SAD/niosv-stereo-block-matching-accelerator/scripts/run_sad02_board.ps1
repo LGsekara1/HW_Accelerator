@@ -4,6 +4,8 @@ param(
     [string]$ImageDir,
     [Alias('Profile')][string]$ProfileName = $env:SAD_PROFILE,
     [string]$Manifest,
+    [switch]$Depth8,
+    [string]$MetresPerCode = '0.10',
     [string]$Reference,
     [string]$Output,
     [string]$Python = 'python',
@@ -17,6 +19,7 @@ if (-not $Output) { $Output = "$root/build/sad02-board-$(Get-Date -Format 'yyyyM
 if (Test-Path -LiteralPath $Output) { throw "Choose an unused output directory: $Output" }
 if ($Mode -eq 'all' -and ($Manifest -or $ImageDir)) { throw 'Select one -Mode for a custom manifest or image directory.' }
 if ($Reference -and -not $Manifest) { throw '-Reference requires -Manifest.' }
+if ($Depth8 -and (-not $Manifest -or $Reference)) { throw '-Depth8 requires a calibrated -Manifest and cannot use disparity reference files.' }
 $modes = if ($Mode -eq 'all') { 'sad2-vga','sad2-1080p' } else { $Mode }
 function ImageFolder($m) {
     if ($ImageDir) { return (Resolve-Path -LiteralPath $ImageDir).Path }
@@ -60,5 +63,8 @@ foreach ($m in $modes) {
         Start-Sleep -Milliseconds 500
     } while ((Get-Date) -lt $deadline)
     if ($LASTEXITCODE -ne 0 -or $device -notmatch '(?im)^\s*Service:\s*WinUSB\s*$') { throw 'Cypress USB DEVICE not connected with WinUSB. Check cable and driver binding.' }
-    Client 'run' $m
+    if ($Depth8) {
+        & $Python "$root/host/windows/depth8.py" $Manifest (Join-Path $Output $m) --metres-per-code $MetresPerCode --timeout-ms 120000
+        if ($LASTEXITCODE -ne 0) { throw 'Depth capture failed; no fallback to raw disparity.' }
+    } else { Client 'run' $m }
 }

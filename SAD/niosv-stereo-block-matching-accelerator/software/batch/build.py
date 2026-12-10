@@ -79,5 +79,6 @@ if __name__ == '__main__':
         if name.startswith('sad2-'):
             flags += ['-DSAD2_NATIVE=1']
         print(f'Building {controller} firmware with geometry {name}', flush=True)
-        subprocess.run([*flags, '-include', header, *src, '-lgcc', '-o', target], check=True)
+        libs = [] if name.startswith('sad2-') else ['-lgcc']
+        subprocess.run([*flags, '-include', header, *src, *libs, '-o', target], check=True)
     print(target)

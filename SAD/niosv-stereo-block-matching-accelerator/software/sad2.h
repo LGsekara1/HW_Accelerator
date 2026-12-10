@@ -34,12 +34,44 @@ static inline uint32_t sad2_id(volatile uint32_t *csr) { return csr[4]; }
 static inline uint32_t sad2_status(volatile uint32_t *csr) {
     uint32_t st=csr[0]; SAD2_FENCE(); return st;
 }
-static inline enum sad2_result sad2_start(volatile uint32_t *csr, struct sad2_buffers b) {
-    if(!sad2_valid(b)) return SAD2_ADDRESS;
+#define SAD2_DEPTH_CAP UINT32_C(0x44385531)
+#ifndef SAD2_DEPTH_READ
+#define SAD2_DEPTH_READ(c,i) ((c)[i])
+#define SAD2_DEPTH_WRITE(c,i,v) ((c)[i]=(v))
+#endif
+static inline enum sad2_result sad2_idle(volatile uint32_t *csr) {
     if(sad2_id(csr)!=SAD2_HW_ID) return SAD2_DEVICE;
     if(sad2_status(csr)&SAD2_BUSY) return SAD2_IN_USE;
+    return SAD2_OK;
+}
+/* NULL/0 selects raw. Only the original (zero capability) device is
+ * accepted without mode readback; never write extension CSRs on it. */
+static inline enum sad2_result sad2_configure(volatile uint32_t *csr,const uint8_t *lut,unsigned n) {
+    if(n!=(lut ? SAD_LANES : 0u)) return SAD2_CONFIG;
+    enum sad2_result rc=sad2_idle(csr); if(rc) return rc;
+    uint32_t cap=SAD2_DEPTH_READ(csr,6);
+    if(cap!=SAD2_DEPTH_CAP) return !cap && !lut ? SAD2_OK : SAD2_DEVICE;
+    SAD2_DEPTH_WRITE(csr,6,0); SAD2_FENCE();
+    if(SAD2_DEPTH_READ(csr,7)!=0) return SAD2_CONFIG;
+    if(!lut) return SAD2_OK;
+    for(unsigned i=0;i<n;i++) SAD2_DEPTH_WRITE(csr,7,(i<<8)|lut[i]);
+    SAD2_FENCE();
+    if(SAD2_DEPTH_READ(csr,7)!=2) return SAD2_CONFIG;
+    SAD2_DEPTH_WRITE(csr,6,1); SAD2_FENCE();
+    return SAD2_DEPTH_READ(csr,7)==3 ? SAD2_OK : SAD2_CONFIG;
+}
+static inline enum sad2_result sad2_start_mode(volatile uint32_t *csr,struct sad2_buffers b,int depth) {
+    if(!sad2_valid(b)) return SAD2_ADDRESS;
+    enum sad2_result rc=sad2_idle(csr); if(rc) return rc;
+    uint32_t cap=SAD2_DEPTH_READ(csr,6);
+    if(cap==SAD2_DEPTH_CAP) {
+        if(SAD2_DEPTH_READ(csr,7)!=(depth ? 3u : 0u)) return SAD2_CONFIG;
+    } else if(cap || depth) return SAD2_DEVICE;
     csr[1]=b.left; csr[2]=b.right; csr[3]=b.output;
     SAD2_FENCE(); csr[0]=1; SAD2_FENCE(); return SAD2_OK;
+}
+static inline enum sad2_result sad2_start(volatile uint32_t *csr,struct sad2_buffers b) {
+    return sad2_start_mode(csr,b,0);
 }
 /* Only wait for a job you submitted. A poll timeout does not cancel the job. */
 static inline enum sad2_result sad2_wait(volatile uint32_t *csr, uint32_t polls) {

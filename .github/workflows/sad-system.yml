@@ -27,6 +27,8 @@ jobs:
           python -m pip install pillow
           python scripts/check_walkthrough.py
           python scripts/run_tests.py --suite burst
+          python scripts/run_depth8_rtl.py
+          python -m unittest discover -s host/windows -p test_depth8.py -v
           python software/batch/test_sad2.py
           python -m unittest discover -s host/windows -p test_sad02_board.py -v
           iverilog -g2012 -s tb_sad_write_fence -o /tmp/sad2-fence hardware/de2_native/{sad_write_fence,tb_sad_write_fence}.sv hardware/de2_usb/board_sdr.sv && vvp /tmp/sad2-fence

@@ -19,6 +19,26 @@ Use a single producer/owner and exclude concurrent batch firmware, interrupts, o
 
 ## Native USB batch
 
+### Optional depth8 mode
+
+Every accepted BEGIN selects raw disparity. To select depth, send `SET_DEPTH8`
+(kind `6`, current session, index `0`, exactly `SAD_LANES` bytes in disparity
+order) once after BEGIN and before any PAIR. Wait for normal OK (`0x81`, index
+`0`). Firmware validates the whole frame CRC before programming the LUT. A
+depth session returns **only `0x84`** maps, with the same timing prefix and
+byte count as raw `0x82`; never infer the format from pixel values or size.
+Firmware streams hardware output unchanged. On any error do not fall back
+to interpreting the plane as raw. INFO and the SAD1 wire protocol are unchanged.
+
+For direct driver use, `sad2_configure(csr,lut,SAD_LANES)` clears the old LUT,
+loads indexed bytes, verifies completeness, then enables it. Require success
+and use `sad2_start_mode(csr,planes,1)` for every depth job. `sad2_configure(csr,0,0)`
+selects raw again. Word 6 reads `0x44385531` on depth hardware; original SAD2
+returns zero and supports raw only. Word 7 reports full/active, **not** table
+contents or dimensions: a matched bitstream/firmware profile and exclusive
+ownership remain required. Reset the accelerator before reverting to firmware
+which cannot clear the LUT. A fresh CPU boot alone does not clear hardware state.
+
 ```bash
 SAD_PROFILE=sad2-vga python software/batch/build.py --cypress "$CYPRESS_PCD" --output build/batch-fw/vga.elf
 SAD_PROFILE=sad2-1080p python software/batch/build.py --cypress "$CYPRESS_PCD" --output build/batch-fw/1080p.elf

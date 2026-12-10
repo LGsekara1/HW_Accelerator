@@ -18,6 +18,14 @@ The host checks the cable/FPGA, bulk endpoints, live hardware ID and firmware ge
 
 ## Change one setup; use your own workload
 
+For a **depth image**, add integer `width` and `height` and your rectified camera calibration to the manifest, then run this from the outer root:
+
+```powershell
+.\Test-SAD02.ps1 -Profile sad2-vga -Depth8 -Manifest D:\stereo\pairs.json -MetresPerCode 0.10
+```
+
+This requires the updated FPGA **and** firmware. It writes an 8-bit PGM for each pair; do not pass raw disparity references to this command. See [what each byte means](depth8.md) and [required manifest fields](../host/windows/DEPTH8.md). Without `-Depth8`, the existing raw-disparity suite is unchanged. Prior fit and board results above are not depth-mode measurements.
+
 Edit only [config/sad_profiles.json](../config/sad_profiles.json) for width, height, window, lanes and batch capacity. Edit `sad2-vga` or `sad2-1080p`, or add your own `sad2-*` key. SAD2 has **one** strip (`cores: 1`); `lanes` is the number of disparity candidates. Compile-time dimensions are not runtime START arguments. The build, C header and Windows host consume the same snapshot. Word-aligned width, a nonempty valid crop and `(2*max_pairs+2)*width*height <= 128 MiB` are required. The two packed HD output buffers alone take 4,147,200 bytes and belong in SDRAM, not 2 MiB SRAM.
 
 ```powershell
