@@ -6,4 +6,6 @@ The [stereo system](../../Stereo%20SAD.md) has a selectable single-strip SAD2 pa
 
 ## Depth image
 
+Start with the [VGA physical acceptance report and one-command test](../../../../SAD/niosv-stereo-block-matching-accelerator/docs/depth8-bench.md). The report separates software/RTL evidence from what still needs to be measured on the DE2-115.
+
 An optional byte table between the minimum comparator and the output packer converts each winner to quantized depth before writing SDRAM. Raw disparity is still available. See [the LUT, scale and invalid-pixel contract](../../../../SAD/niosv-stereo-block-matching-accelerator/docs/depth8.md). Earlier SAD1 board runs did not exercise this mode.

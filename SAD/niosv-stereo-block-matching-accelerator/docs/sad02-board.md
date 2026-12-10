@@ -4,6 +4,8 @@
 
 ## On the bench
 
+**Testing depth8 on hardware?** Start with the [tested revision, two-frame VGA oracle and evidence to return](depth8-bench.md). This is separate from the earlier fit and historical results below.
+
 **Build evidence:** the full offline RTL run passed 169 cases. On the integration host the 1080p design fitted the EP4CE115F29C7 at the configured 50 MHz; worst constrained setup/hold slacks were +0.194/+0.165 ns. Quartus then reported **115003** (Nios V/m IP not licensed on this host) and wrote **no SOF**, despite printing “Assembler was successful.” This is not a board pass. Use a Quartus installation licensed for Nios V/m, not only for Questa simulation. No commercial firmware or prebuilt SOF is published here.
 
 From the **outer repository root**, connect USB-Blaster for volatile configuration and the **separate USB DEVICE cable for all image data**, then run in Windows PowerShell:

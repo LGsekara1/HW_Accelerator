@@ -4,6 +4,8 @@ FPGA hardware acceleration experiments and Nios V software for matrix multiplica
 
 **On branch `sad0.2`:** connect the DE2-115 USB-Blaster and Cypress USB DEVICE cables, then run `powershell -ExecutionPolicy Bypass -File .\Test-SAD02.ps1` in this directory. [First-run requirements, VGA → HD tests and your own input pairs](SAD/niosv-stereo-block-matching-accelerator/docs/sad02-board.md).
 
+**First SAD2 depth bench:** [verification results and Lakindu's physical acceptance checklist](SAD/niosv-stereo-block-matching-accelerator/docs/depth8-bench.md). Run `Test-SAD02Depth.ps1 -PrepareOnly` to qualify the image without hardware, then `Test-SAD02Depth.ps1` for the two-frame VGA known-answer test.
+
 <!-- BEGIN PROJECT OVERVIEW -->
 ## Project overview
 
