@@ -1,6 +1,7 @@
 """Profile propagation and fail-closed release gates, without a board or compiler."""
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -11,6 +12,9 @@ import prepare_sad02 as prep
 from sad_profile import load_profile,render
 
 class SAD2Profile(unittest.TestCase):
+    def test_isolated_prepare_entrypoint(self):
+        subprocess.run([sys.executable, '-I', str(ROOT/'scripts/prepare_sad02.py'), '--help'], check=True, capture_output=True)
+
     def test_custom_profile(self):
         with tempfile.TemporaryDirectory() as d:
             f=Path(d)/'registry.json';p=dict(width=84,height=23,cores=1,window=3,lanes=9,max_pairs=7)

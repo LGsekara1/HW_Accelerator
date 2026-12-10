@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+# Windows launchers may inherit PYTHONSAFEPATH; import only from our own checkout.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from sad_profile import load_profile
 from terasic_pcd import pcd
 
