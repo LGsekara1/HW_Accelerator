@@ -32,7 +32,7 @@ Each eye is 307,200 bytes. At K=11, 64 disparities, the valid crop starts at `(7
 
 ### Reproduce the controller probes
 
-From the parent root with the pinned submodule initialized (`git submodule update --init`), use a temporary output directory. Requires Icarus and Verilator 5 with a C++ toolchain:
+From the `HW_Accelerator` root, use a temporary output directory. The source is included in a normal clone. Requires Icarus and Verilator 5 with a C++ toolchain:
 
 ```sh
 t=$(mktemp -d)
@@ -41,7 +41,7 @@ iverilog -g2012 -s tb_board_sdr -o "$t/sdr.vvp" "$s/hardware/de2_usb/board_sdr.s
 verilator --binary --timing -Wno-fatal --Mdir "$t/obj" --top-module tb_sram_word_service SAD/CustomIP/de2_115_sram.sv SAD/tests/tb_sram_word_service.sv && "$t/obj/Vtb_sram_word_service"
 ```
 
-The sections below preserve the original handoff and its historical observations.
+The sections below preserve the original handoff and its historical observations. References to a separate nested checkout describe the old layout, not a setup step for the current system.
 
 ## Goal
 

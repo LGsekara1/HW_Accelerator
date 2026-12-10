@@ -144,11 +144,7 @@ Use Windows, Git for Windows with Git Bash, Python 3, CMake, Quartus Prime Lite 
 ```powershell
 git clone https://github.com/LGsekara1/HW_Accelerator.git
 Set-Location HW_Accelerator
-git submodule update --init -- SAD/niosv-stereo-block-matching-accelerator
 
-# Use the verified Cypress milestone in a fresh accelerator checkout.
-git -C SAD/niosv-stereo-block-matching-accelerator fetch origin 35922ac6dcee343fabf3e58f4e7e25a704928deb
-git -C SAD/niosv-stereo-block-matching-accelerator checkout --detach 35922ac6dcee343fabf3e58f4e7e25a704928deb
 
 $install = 'C:/intelFPGA_lite/22.1std'  # Change if installed elsewhere.
 $q = "$install/quartus"
@@ -156,7 +152,7 @@ $env:QUARTUS_ROOTDIR = $q
 $env:Path = "$q/bin64;$q/sopc_builder/bin;$install/niosv/bin;$install/riscfree/toolchain/riscv32-unknown-elf/bin;$env:Path"
 ```
 
-The superproject records its accelerator checkout as a Git submodule. The explicit Cypress revision also supplies the RTL component for the SRAM build.
+This clone includes the [accelerator RTL](niosv-stereo-block-matching-accelerator/rtl), native board designs, Nios firmware, host tools and tests as regular files. Both board builds use that local source. No submodule, second clone or branch checkout is needed. The [standalone accelerator project](https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator) remains the upstream for RTL; board integration and profile changes belong here.
 
 ### 2. Build and test the SRAM board project
 
@@ -209,7 +205,7 @@ Power the board in RUN mode and adjust the cable name to match `jtagconfig`. The
 
 Use a DE2-115 fitted with the **Cypress CY7C67200**. Get the Cypress edition of the [Terasic System CD](https://download.terasic.com/downloads/cd-rom/de2-115/CD-ROM_Cypress_USB/) v3.0.6. Extract `DE2_115_demonstrations/DE2_115_USB_DEVICE/HW/software/usb_device/cy7c67200_device/pcd_asm.h`. The build validates this local vendor file and embeds the Nios V batch firmware in reset RAM.
 
-From the accelerator checkout in **Git Bash**, run:
+From `SAD/niosv-stereo-block-matching-accelerator/` in **Git Bash**, run:
 
 ```bash
 export QUARTUS_ROOTDIR='C:/intelFPGA_lite/22.1std/quartus'
@@ -241,7 +237,7 @@ pnputil /enum-devices /connected /instanceid $instance /services
 
 Replace `cypress-XXXXXX` with the actual build directory printed in Git Bash. If Windows has no matching driver, use [Zadig](https://zadig.akeo.ie/) to bind **WinUSB** to the enumerated `09FB:0DE2` USB DEVICE instance. Use **Options → List All Devices** and verify which entry disappears when you disconnect the **USB DEVICE** cable if the display name is ambiguous. The programming cable keeps its Quartus USB-Blaster driver. Reconnect USB DEVICE and confirm `Service: WinUSB`.
 
-Start the verified demo from the accelerator checkout in PowerShell:
+Start the verified demo from that same directory in PowerShell:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/cypress_demo.ps1 -Sof $sof
@@ -262,13 +258,13 @@ python scripts/interiors_jtag.py --rebuild
 - The verified Cypress run returned 100 out of 100 maps byte for byte against the CPU-checked reference. It took 204.4 seconds to upload, then 123.9 seconds to compute and return the maps, at about 0.81 maps/s during that phase. [Cypress verification record][cypress]
 - Run `python scripts/run_tests.py` from the accelerator checkout with Icarus Verilog (`iverilog` and `vvp`) on PATH for the self-checking RTL suite. [RTL verification guide][verification]
 
-[controller]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/rtl/stereo_sad_accel.sv
-[frontend]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/rtl/stereo_frontend.sv
-[engine]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/rtl/sad_engine.sv
-[backend]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/rtl/sad_search_backend.sv
-[datapath]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/rtl/stereo_sad_datapath.sv
-[design]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/docs/design.md
-[cypress]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/docs/cypress-demo.md
-[protocol]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/docs/batch-protocol.md
-[jtag]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/docs/usb-handoff.md
-[verification]: https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/blob/35922ac6dcee343fabf3e58f4e7e25a704928deb/docs/verification.md
+[controller]: niosv-stereo-block-matching-accelerator/rtl/stereo_sad_accel.sv
+[frontend]: niosv-stereo-block-matching-accelerator/rtl/stereo_frontend.sv
+[engine]: niosv-stereo-block-matching-accelerator/rtl/sad_engine.sv
+[backend]: niosv-stereo-block-matching-accelerator/rtl/sad_search_backend.sv
+[datapath]: niosv-stereo-block-matching-accelerator/rtl/stereo_sad_datapath.sv
+[design]: niosv-stereo-block-matching-accelerator/docs/design.md
+[cypress]: niosv-stereo-block-matching-accelerator/docs/cypress-demo.md
+[protocol]: niosv-stereo-block-matching-accelerator/docs/batch-protocol.md
+[jtag]: niosv-stereo-block-matching-accelerator/docs/usb-handoff.md
+[verification]: niosv-stereo-block-matching-accelerator/docs/verification.md

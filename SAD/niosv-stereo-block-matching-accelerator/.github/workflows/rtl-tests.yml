@@ -1,0 +1,81 @@
+name: RTL verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strips:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator and the image oracle
+        run: sudo apt-get update && sudo apt-get install -y verilator python3-numpy
+      - name: Verify horizontal seams, shared-port traffic and measured frame times
+        run: /usr/bin/python3 scripts/run_strip_sweep.py --out-dir build/strip-sweep
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strip-sweep
+          path: build/strip-sweep
+  full-frames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Verilator and the image oracle
+        run: sudo apt-get update && sudo apt-get install -y verilator python3-numpy
+      - name: Check every result and count clocks for both full frames and memory profiles
+        run: /usr/bin/python3 scripts/run_frame_counts.py --sim verilator
+      - name: Verify accepted-write cadence and compare with the serial schedule
+        run: /usr/bin/python3 scripts/report_pipeline.py build/frame-counts/*/verilator.json --baseline docs/pipeline-counts.csv --csv build/frame-counts/pipeline.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-frame-counts
+          path: |
+            build/frame-counts/*/verilator.json
+            build/frame-counts/*/verilator.log
+            build/frame-counts/pipeline.csv
+  simulate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95 # Full-height storage plus full-width raw-window compute checks.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Check source snapshots, benches, documentation links and diagrams
+        run: python scripts/check_walkthrough.py
+      - name: Compile and simulate standalone modules and integrated engine
+        run: python scripts/run_tests.py --timeout 1800
+      - name: Check testbench fault sensitivity
+        run: python scripts/check_test_sensitivity.py
+      - name: Replay independent raw-image oracle
+        run: python tests/independent_control/run_independent.py --self-check --iverilog /usr/bin/iverilog --vvp /usr/bin/vvp --out-dir build/independent
+      - name: Exercise teaching bench and compiled fault detection
+        run: python scripts/run_testbench_lab.py --check-faults --examples
+      - name: Upload simulation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtl-simulation-results
+          path: |
+            sim/*.txt
+            tests/rtl/*.sv
+            tests/rtl/*.svh
+            tests/lab/*.sv
+            build/lab/*.log
+            build/lab/reference.vcd
+            build/lab/datapath_examples.vcd
+            build/legacy-buffer/k*/tb.sv
+            build/mutation-checks/*/result.txt
+            build/control/**/control_*.csv
+            build/control-sensitivity/**/result.txt
+            build/control-sensitivity/evidence.json
+            build/independent/summary.json
+          if-no-files-found: warn

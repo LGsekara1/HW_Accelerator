@@ -1,0 +1,64 @@
+# Quartus generated files
+*.qws
+*.qpf.user
+*.rpt
+*.summary
+*.smsg
+*.jdi
+*.sof
+*.pof
+*.rbf
+*.qdf
+*.done
+*.pin
+*.sld
+*.sopcinfo
+db/
+incremental_db/
+output_files/
+simulation/
+qdb/
+
+# Nios software build artifacts
+Debug/
+Release/
+*.elf
+*.map
+*.obj
+*.o
+*.a
+
+# Dataset/generated output
+data/
+generated/
+*.raw
+*.pgm
+*.pfm
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Editors/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local simulation, tool installation, private backups and workspace state
+/build/
+/tools/mingw64/
+/tools/.BUILDINFO
+/tools/.MTREE
+/tools/.PKGINFO
+/sim/*.txt
+*.vcd
+*.vvp
+.obsidian/
+/transcript
+.env
+.env.*
+!.env.example
+*.pem
+*.key

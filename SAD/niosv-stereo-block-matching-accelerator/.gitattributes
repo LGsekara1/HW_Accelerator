@@ -1,0 +1,11 @@
+* text=auto
+*.sv text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.qpf text eol=lf
+*.qsf text eol=lf
+*.sdc text eol=lf
+hardware/de2_native/build.sh text eol=lf
+*.pdf binary
+*.png binary

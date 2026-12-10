@@ -1,0 +1,34 @@
+name: SAD system checkout
+on:
+  push:
+    paths: ['SAD/**', 'scripts/sync_sad_profile.py', '.github/workflows/sad-system.yml']
+  pull_request:
+    paths: ['SAD/**', 'scripts/sync_sad_profile.py', '.github/workflows/sad-system.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  system:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check a plain checkout (no submodules)
+        run: |
+          test "$(git cat-file -t HEAD:SAD/niosv-stereo-block-matching-accelerator)" = tree
+          python scripts/sync_sad_profile.py --check
+          python scripts/sync_docs.py --check
+      - name: Test the included accelerator, firmware and host together
+        working-directory: SAD/niosv-stereo-block-matching-accelerator
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y iverilog tcl
+          python -m pip install pillow
+          python scripts/check_walkthrough.py
+          python scripts/run_tests.py --suite accel --timeout 1800
+          python -m unittest discover -s tests/profile -v
+          python -m unittest discover -s host/windows -p test_batch.py -v
+          python -m unittest discover -s tests/batch -p test_wire.py -v
+          python software/batch/test_engine.py --full
+          python tests/batch/integration.py --full

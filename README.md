@@ -17,7 +17,7 @@ On 2026-12-09, the DE2-115 stereo SAD accelerator returned 100 verified VGA disp
 
 The [Cypress USB DEVICE Demo](docs/obsidian/Projects/SAD/Cypress%20USB%20DEVICE%20Demo.md) returned the same 100 verified 64-disparity maps over the native USB connection.
 
-Use the [SAD board profiles](SAD/niosv-stereo-block-matching-accelerator/config/README.md) to change core count, frame size, search geometry or batch capacity in one place.
+This repository contains the complete SAD system, including its [accelerator RTL](SAD/niosv-stereo-block-matching-accelerator/rtl); a normal clone is sufficient. Use the [SAD board profiles](SAD/niosv-stereo-block-matching-accelerator/config/README.md) to change core count, frame size, search geometry or batch capacity in one place.
 
 The [SAD SDRAM optimization handoff](docs/obsidian/Projects/SAD/SAD%20SDRAM%20Optimization%20Handoff.md) compares measured controller service rates and proposes a burst-memory experiment. The board still uses SAD1; no new image has been qualified.
 <!-- END PROJECT OVERVIEW -->

@@ -1,0 +1,4 @@
+{
+  "isp1362": {"width": 640, "height": 480, "cores": 3, "window": 11, "lanes": 32, "max_pairs": 100},
+  "cypress": {"width": 640, "height": 480, "cores": 1, "window": 11, "lanes": 64, "max_pairs": 100}
+}
