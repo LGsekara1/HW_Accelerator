@@ -8,6 +8,12 @@
 
 The [system walkthrough](SAD%20System%20Walkthrough.md) identifies the board configuration. The [accelerator walkthrough](SAD%20Accelerator.md) follows the SystemVerilog alongside the test benches. The separate accelerator checkout also contains USB system tests under `tests/usb_system/`.
 
+## SAD1 profile regression
+
+At the pinned accelerator revision `9c01da4`, [CI passed all 164 RTL cases](https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/actions/runs/48503978027). Locally, the 600-second process limit stopped the 640-pixel-wide, 32-lane packed datapath simulation after 95 earlier cases had passed. Rebuilding and running that case with CI's 1,800-second limit took 831 seconds and checked 23,936 outputs in 57,574 simulated cycles. The complete resumed local run matched CI's per-case results in order without changing RTL, stimulus or assertions. These are simulator results, not FPGA timing measurements.
+
+To reproduce just that case from the nested checkout, run `python scripts/run_tests.py --suite datapath --case 11:8:640:32 --timeout 1800`.
+
 ## Interiors 100 hardware capture
 
 On 2026-12-09, the DE2-115 processed all 100 pairs from the [Interiors 100 release](https://github.com/Chippy1520/niosv-stereo-block-matching-accelerator/releases/tag/interiors-100-v1). The host sent each pair over USB-Blaster/JTAG and placed the returned 599×470 disparity region at `(41, 10)` in a 640×480 raster. Every full raster matched the release reference byte-for-byte. The median JTAG transaction was 6.645 seconds, including image upload and map download.

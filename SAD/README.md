@@ -11,6 +11,8 @@ The project estimates horizontal disparity from rectified grayscale stereo pairs
 
 ## System architecture
 
+**Configuration:** change geometry in [one profile registry](niosv-stereo-block-matching-accelerator/config/sad_profiles.json). `cores` controls parallel FPGA strips, not disparity candidates (`lanes`). Native USB builds read the selected entry automatically. After a `parent-sram` edit, run `python scripts/sync_sad_profile.py` from the parent repo, regenerate the Platform Designer synthesis output, then rebuild the FPGA and Nios app. Use `python scripts/sync_sad_profile.py --check` to detect stale source parameters or app headers. [Parameter and build guide](niosv-stereo-block-matching-accelerator/config/README.md)
+
 [SAD.qsys](SAD.qsys) defines the SRAM board system. The Nios V/m core uses separate instruction and data managers (Harvard-style access). Platform Designer connects their AXI4 interfaces to the Avalon-MM targets through the generated interconnect. Address decoding directs each request, and arbitration shares the SRAM path among managers. The CPU programs the accelerator's control and status register (CSR) slave. The accelerator's own Avalon-MM memory master moves the frame data.
 
 ```mermaid

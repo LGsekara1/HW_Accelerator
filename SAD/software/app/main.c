@@ -10,6 +10,7 @@
 #include "alt_types.h"
 
 #include "stereo_sad.h"
+#include "sad_profile.h"
 
 /* ============================================================
  * Accelerator configuration
@@ -17,13 +18,17 @@
 
 #define SAD_BASE          STEREO_SAD_ACCEL_0_BASE
 
-#define IMAGE_WIDTH       384
-#define IMAGE_HEIGHT      288
+#define IMAGE_WIDTH       SAD_WIDTH
+#define IMAGE_HEIGHT      SAD_HEIGHT
 #define IMAGE_SIZE        (IMAGE_WIDTH * IMAGE_HEIGHT)
 
-#define BLOCK_SIZE        5
+#define BLOCK_SIZE        SAD_WINDOW
 #define HALF_BLOCK        (BLOCK_SIZE / 2)
-#define MAX_DISPARITY     40
+/* Center coordinates whose bottom-right RTL window contains every lane. */
+#define FIRST_Y           (BLOCK_SIZE - 1 - HALF_BLOCK)
+#define FIRST_X           (FIRST_Y + SAD_LANES - 1)
+#define LAST_X            (IMAGE_WIDTH - 1 - HALF_BLOCK)
+#define LAST_Y            (IMAGE_HEIGHT - 1 - HALF_BLOCK)
 
 /* ============================================================
  * External SRAM allocation
@@ -40,13 +45,8 @@
 #define HW_RESULT_SIZE    (IMAGE_SIZE * sizeof(uint32_t))
 
 /* ============================================================
- * Hardware result format
+ * Verification settings
  * ============================================================ */
-
-#define HW_VALID_MASK       0x80000000UL
-#define HW_SAD_MASK         0x00001FFFUL
-#define HW_DISPARITY_SHIFT  13
-#define HW_DISPARITY_MASK   0x3FUL
 
 #define RESULT_SENTINEL     0xDEADBEEFUL
 
@@ -111,6 +111,11 @@ static inline uint32_t sram_read32(uint32_t addr)
 
 static uint8_t generate_pixel(unsigned x, unsigned y)
 {
+#if SAD_WINDOW == 1
+    /* A random byte can tie at another lane for a 1x1 window. All supported
+     * lanes see distinct bytes on this ramp, so the expected winner is unique. */
+    return (uint8_t)(x + y);
+#else
     uint32_t v = y * IMAGE_WIDTH + x;
 
     v ^= v >> 16;
@@ -120,6 +125,7 @@ static uint8_t generate_pixel(unsigned x, unsigned y)
     v ^= v >> 16;
 
     return (uint8_t)v;
+#endif
 }
 
 /* ============================================================
@@ -431,7 +437,7 @@ static int run_accelerator(
 /* ============================================================
  * Verify complete hardware disparity map
  *
- * Compare the same valid region as software V4.
+ * Compare every full window for which all disparity candidates exist.
  * Hardware coordinates refer to bottom-right of window.
  * ============================================================ */
 
@@ -443,12 +449,12 @@ static int verify_results(unsigned expected_disparity)
     unsigned disparity_errors = 0;
     unsigned sad_errors = 0;
 
-    for (unsigned y = HALF_BLOCK;
-         y < IMAGE_HEIGHT - HALF_BLOCK;
+    for (unsigned y = FIRST_Y;
+         y <= LAST_Y;
          y++)
     {
-        for (unsigned x = HALF_BLOCK + MAX_DISPARITY;
-             x < IMAGE_WIDTH - HALF_BLOCK;
+        for (unsigned x = FIRST_X;
+             x <= LAST_X;
              x++)
         {
             unsigned hw_x = x + HALF_BLOCK;
@@ -618,10 +624,9 @@ static int execute_test(
 
     printf("\nSample results:\n");
 
-    print_sample(42, 2);
-    print_sample(100, 100);
-    print_sample(200, 150);
-    print_sample(381, 285);
+    print_sample(FIRST_X, FIRST_Y);
+    print_sample((FIRST_X + LAST_X) / 2, (FIRST_Y + LAST_Y) / 2);
+    print_sample(LAST_X, LAST_Y);
 
     return verify_results(disparity);
 }
@@ -645,7 +650,7 @@ int main(void)
     printf("Window   : %d x %d\n",
         BLOCK_SIZE, BLOCK_SIZE);
 
-    printf("Lanes    : %d\n", MAX_DISPARITY);
+    printf("Lanes    : %d\n", SAD_LANES);
 
     uint32_t id = IORD_32DIRECT(SAD_BASE, SAD_ID);
 
@@ -677,8 +682,8 @@ int main(void)
 
     const unsigned test_disparities[] = {
         0,
-        8,
-        39
+        SAD_LANES / 5,
+        SAD_LANES - 1
     };
 
     for (unsigned i = 0;
@@ -686,6 +691,8 @@ int main(void)
              sizeof(test_disparities[0]);
          i++)
     {
+        if (i && test_disparities[i] == test_disparities[i - 1])
+            continue;
         if (execute_test(
                 test_disparities[i],
                 timer_freq
