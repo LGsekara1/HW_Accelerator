@@ -9,6 +9,7 @@
 - 🔵 [MatMul](Projects/MatMul.md)
 - 🟢 [NewCustomIP](Projects/NewCustomIP.md)
 - 🟠 [Stereo SAD](Stereo%20SAD.md)
+  - [SAD SDRAM optimization handoff](Projects/SAD/SAD%20SDRAM%20Optimization%20Handoff.md)
 
 ### Nios V platform and profiling
 

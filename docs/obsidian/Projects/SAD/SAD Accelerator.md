@@ -2,6 +2,8 @@
 
 The [SAD system walkthrough](SAD%20System%20Walkthrough.md) shows how the CPU, accelerator, and SRAM fit together. The [Platform Designer component](../../../../SAD/niosv-stereo-block-matching-accelerator/hardware/platform/stereo_sad_accel_hw.tcl) starts the RTL reading path at `stereo_sad_strips.sv` in the nested checkout.
 
+For the current SDRAM-performance investigation, see the [SAD SDRAM optimization handoff](SAD%20SDRAM%20Optimization%20Handoff.md). It distinguishes the parameterized row-strip simulations from the VGA board profile and records the SAD2 integration gap.
+
 ## SystemVerilog hierarchy
 
 | RTL source | What the code does |
