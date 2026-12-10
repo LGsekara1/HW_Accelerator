@@ -12,6 +12,26 @@ import prepare_sad02 as prep
 from sad_profile import load_profile,render
 
 class SAD2Profile(unittest.TestCase):
+    def test_preflight_rejects_stale_external_bundle(self):
+        with tempfile.TemporaryDirectory() as d:
+            folder=Path(d); registry={'sad2-vga':load_profile('sad2-vga')}
+            def snapshot():
+                (folder/'sad_profiles.json').write_text(json.dumps(registry))
+                hashes={k:prep.sha(folder/k) for k in ('image.sof','sad_profiles.json')}
+                (folder/'sha256.json').write_text(json.dumps(hashes))
+            (folder/'image.sof').write_bytes(b'preflight test only')
+            cmd=[sys.executable,'-I',str(ROOT/'host/windows/sad02_board.py'),'check','sad2-vga',str(folder),'--profile','sad2-vga']
+            snapshot(); subprocess.run(cmd, check=True, capture_output=True)
+            registry['sad2-vga']['max_pairs']=1 if registry['sad2-vga']['max_pairs']!=1 else 2
+            snapshot(); result=subprocess.run(cmd,capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0); self.assertIn('differs from selected registry',result.stderr)
+
+    def test_license_warning_overrides_success_and_any_existing_sof(self):
+        with tempfile.TemporaryDirectory() as d:
+            sof=Path(d)/'image.sof';sof.write_bytes(bytes(2048))
+            with self.assertRaisesRegex(ValueError,'Nios V/m IP license'):
+                prep.assembled("Warning (115003): Can't generate programming files\nQuartus Prime Assembler was successful",sof)
+
     def test_isolated_prepare_entrypoint(self):
         subprocess.run([sys.executable, '-I', str(ROOT/'scripts/prepare_sad02.py'), '--help'], check=True, capture_output=True)
 

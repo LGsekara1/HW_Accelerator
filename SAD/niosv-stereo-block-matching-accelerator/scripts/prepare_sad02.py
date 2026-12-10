@@ -38,6 +38,12 @@ def slacks(text):
     if any(v<0 for v in vals.values()): raise ValueError(f'negative constrained timing slack: {min(vals.values()):.3f} ns; not eligible for programming')
     return {s:min(v for k,v in vals.items() if s in k) for s in ('Setup','Hold')}
 
+def assembled(asm,sof):
+    if re.search(r'Warning \(115003\)|Unlicensed IP:',asm,re.I):
+        raise ValueError('Quartus refused to generate a programming file (unlicensed IP). Configure the Nios V/m IP license in Quartus on this host; no board image was approved.')
+    if not re.search(r'Assembler was successful',asm,re.I) or not sof.is_file() or sof.stat().st_size<1024:
+        raise ValueError('no successful assembled image')
+
 def qualify(build,name,profile,dest,fp):
     build=build.resolve(); snapshot=build/'sad_profiles.json'; out=build/'output_files'
     if load_profile(name,snapshot)!=profile:raise ValueError('selected source profile differs from build snapshot')
@@ -49,7 +55,7 @@ def qualify(build,name,profile,dest,fp):
     if not re.search(r'Fitter Status\s*:\s*Successful',fit,re.I) or 'EP4CE115F29C7' not in fit:raise ValueError('fit did not succeed for DE2-115')
     timing=slacks((out/'de2_native.sta.summary').read_text(errors='replace'))
     asm=(build/'asm.log').read_text(errors='replace'); sof=out/'de2_native.sof'
-    if not re.search(r'Assembler was successful',asm,re.I) or not sof.is_file() or sof.stat().st_size<1024:raise ValueError('no successful assembled image')
+    assembled(asm,sof)
     dest.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         pack=Path(tmp)/'new';pack.mkdir();shutil.copyfile(sof,pack/'image.sof');shutil.copyfile(snapshot,pack/'sad_profiles.json')

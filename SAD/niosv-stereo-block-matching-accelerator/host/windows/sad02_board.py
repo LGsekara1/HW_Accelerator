@@ -116,6 +116,8 @@ def main():
     args = parser.parse_args()
     name = args.profile or args.mode
     p, hashes = package(args.image_dir, args.mode, name)
+    if p != batch.load_profile(name):
+        raise ValueError(f'{name}: image snapshot differs from selected registry; rebuild rather than programming stale settings')
     if not re.fullmatch(r'sad2-[a-z0-9-]+', args.mode):
         raise ValueError('select a sad2-* profile')
     if args.reference and not args.manifest:
